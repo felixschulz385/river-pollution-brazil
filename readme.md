@@ -16,7 +16,7 @@ The project has three linked arms:
 |---|---|---|---|
 | Pollution | Does upstream land-cover change degrade river water quality? | `data/assembly/sensor_panel.parquet` (station × sample date) | `docs/lines/pollution/` |
 | Health | Does upstream land-cover change affect health in downstream municipalities? | `data/assembly/adm2_panel.parquet` (municipality × year) | `docs/lines/health/` |
-| Garimpo | What drives garimpo supply, who responds, and which policy lever reduces it? | `adm2_panel` and monthly tables of the sources | `output/research/mining_economics_leads.md` |
+| Garimpo | What drives garimpo supply, who responds, and which policy lever reduces it? | `adm2_panel` and monthly tables of the sources | `docs/lines/garimpo/` |
 
 ## Repository Layout
 
@@ -31,8 +31,6 @@ The project has three linked arms:
 - `src/river_pollution_brazil/analysis/`: estimators used by the notebooks, in one package per arm
   (`pollution/`, `health/`, `garimpo/`) and `core/` for what the arms share.
 - `notebooks/`: analysis notebooks in `pollution/`, `health/` and `garimpo/`.
-- `output/research/`: the garimpo research design and evidence, and the literature
-  search.
 - `output/figures/`: figures used in this readme.
 - `scripts/`: the manual staging steps of the MapBiomas mining layer.
 - `orchestration/configs/`: the unified config `river_pollution_brazil.yaml` (the data
@@ -55,7 +53,7 @@ presentations and thesis figures) is preserved at the `thesis-archive` tag.
 | `orchestration/scripts/README.md` | Slurm submission and the remaining scripts |
 | `notebooks/README.md` | Index of the notebooks and the code behind them |
 | `docs/lines/pollution/`, `docs/lines/health/` | Charter and record (model, results, caveats) of each line |
-| `output/research/mining_economics_leads.md` | The garimpo research design: summary, leads, work plan, Evidence E1–E17, data inventory |
+| `docs/lines/garimpo/` | The garimpo line: charter, leads as pre-specs, results (Evidence E1–E17), outline, literature, work plan, data inventory |
 
 ## Environment
 

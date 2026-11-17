@@ -12,7 +12,7 @@ extra = ["README.md", "AGENTS.md", "notebooks/README.md", ".githooks/README.md",
 notebooks = ["notebooks"]
 
 # Files under `root` that need no front matter.
-exempt = []
+exempt = ["docs/lines/garimpo/notes/literature-search/ranked.md"]   # generated ranking
 
 # Doc types and the states each may be in, in life-cycle order. The order of the types is
 # the reading order of the generated tables. Profile: research.

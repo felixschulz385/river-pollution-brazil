@@ -7,7 +7,7 @@ and status are in each line's record and charter, not here.
 |---|---|---|---|
 | `pollution/` | Does upstream land-cover change degrade water quality? | `data/assembly/sensor_panel.parquet` (`station_code`, `datetime`) | [`results.md`](../docs/lines/pollution/results.md) |
 | `health/` | Does upstream land-cover change affect health downstream? | `data/assembly/adm2_panel.parquet` (`mun_id`, `year`) | [`results.md`](../docs/lines/health/results.md) |
-| `garimpo/` | What drives garimpo supply, who responds, and which lever reduces it? | `adm2_panel` and monthly source tables | [`mining_economics_leads.md`](../output/research/mining_economics_leads.md) (Summary, Evidence) |
+| `garimpo/` | What drives garimpo supply, who responds, and which lever reduces it? | `adm2_panel` and monthly source tables | [`results.md`](../docs/lines/garimpo/results.md) |
 
 In the pollution and health lines, land cover enters in 25 km rings upstream of the
 station or municipality.
@@ -38,7 +38,7 @@ Other notebooks:
   (`src/river_pollution_brazil/analysis/health/moreno_louzada.py`).
 - `garimpo/01_measurement.ipynb`: how well the C11 layer, SIVEP-Malária and the SGB
   geology measure garimpo (Evidence E3, E5, E6 of
-  `output/research/mining_economics_leads.md`).
+  `docs/lines/garimpo/results.md`).
 - `garimpo/02_price_supply.ipynb`: does garimpo respond to the gold price where there is
   gold geology? Own never-exploited gold occurrences × the log gold price on C11 garimpo
   and SIVEP garimpo cases, with an event study (Evidence E10;

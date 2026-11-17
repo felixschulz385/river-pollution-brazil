@@ -224,7 +224,7 @@ the possible exception, but the Amazon infant-mortality result has no measured w
 So the Amazon result is a robust association with non-gold mining frontiers, not a
 mercury dose. Neither mapped gold mining nor the gold price × upstream deposits design
 shows a credible downstream health effect. Details and code locations are in
-`output/research/mining_economics_leads.md` (Evidence, E2, E4 and E9).
+the garimpo line's record ([`results.md`](../garimpo/results.md), E2, E4 and E9).
 
 ## Reproduction
 

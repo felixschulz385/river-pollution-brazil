@@ -1,3 +1,11 @@
+---
+type: note
+state: record
+updated: 2026-11-02
+line: garimpo
+summary: "Systematic literature search on gold mining, enforcement and downstream health in Brazil: novelty claims checked, close papers, follow-ups; ranking in ranked.md"
+---
+
 # Literature screening: gold mining, enforcement and downstream health (Brazil)
 
 *First pass 2026-10-22, Google Scholar imports and re-screen 2026-10-23, with the `literature-search` skill.
@@ -317,10 +325,10 @@ Parfitt, the closest competitor for claim 1.
   conflict. Adjacent to lead 3 (deforestation enforcement, not mining).
 - **Assunção, Gandour & Rocha (2023, AEJ: Applied)** — DETER satellite monitoring and
   enforcement; read. Cloud cover instruments fines; a benchmark for E12 and a second
-  design for lead 3 (see the leads note's literature section).
+  design for lead 3 (see the line's [`literature.md`](../../literature.md)).
 - **Assunção, McMillan, Murphy & Souza-Rodrigues (2023, ReStud)** — the 2008 Priority
   List and optimal targeting; read. Deterrence spillovers onto neighbours, and an overlap
-  with E12's presence measure (see the leads note's literature section).
+  with E12's presence measure (see the line's [`literature.md`](../../literature.md)).
 - **Rodrigues (2025, BPSR), "Brazil's Journey Against Illegal Mining"** — documents the
   electronic invoice and the suspension of the good-faith presumption. A source for the
   2023 dates in lead 1.
@@ -394,7 +402,7 @@ Parfitt, the closest competitor for claim 1.
    (Legal Amazon, geology × price, anomalies) both claim downstream gold → infant health.
    What remains is distance-based exposure across all basins and few-cluster inference.
    The measured mercury link does not exist for the Amazon in the project's station data
-   (HPC check, 2026-10-26; see the leads note's caveats). Parfitt's foreign-shock design is a
+   (HPC check, 2026-10-26; see the limitations in [`results.md`](../../results.md)). Parfitt's foreign-shock design is a
    natural robustness check, or a benchmark to replicate in the project's network; read
    in full, it is fragile (timing, dams, the 2004 drug-route shift, p-values) and
    apparently unpublished. Romero & Saavedra show the local-income/downstream-pollution
@@ -435,4 +443,5 @@ Parfitt, the closest competitor for claim 1.
 5. Done 2026-10-26: Saavedra (2022) read. "Surrounding" means <1 km (the 8 neighbouring
    1 km cells); "untargeted" means the rest of the treated municipality. The displacement
    is in the illegal share, and is not significant in km².
-6. Done 2026-10-26: findings carried over to `mining_economics_leads.md`.
+6. Done 2026-10-26: findings carried over to the line's literature page
+   ([`literature.md`](../../literature.md)).

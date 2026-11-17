@@ -13,7 +13,7 @@ close to deposits x trend (`04_moreno_louzada`). The checks therefore add a
 deposit-specific linear trend, and the randomization over random-walk price
 paths (`core.inference.random_walk_p`) is the binding inference. The
 price-exposure SE is left out: in this setting it is close to clustering by year
-(E9 of `output/research/mining_economics_leads.md`). Tin occurrences are the
+(E9 of `docs/lines/garimpo/results.md`). Tin occurrences are the
 other-minerals placebo, and non-garimpo malaria the outcome placebo.
 """
 
