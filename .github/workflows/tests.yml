@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/ruff-action@v3
+
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}       # login shell, so the micromamba env is on PATH
+    steps:
+      - uses: actions/checkout@v4
+      # conda-lock.yml when it exists (the lock), environment.yml otherwise
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: ${{ hashFiles('conda-lock.yml') != '' && 'conda-lock.yml' || 'environment.yml' }}
+          environment-name: ci
+          cache-environment: true
+      - run: pip install -e . && pytest -q -p no:cacheprovider

@@ -73,6 +73,12 @@ pip install -e .
 After changing `environment.yml`, regenerate the lock in the same commit with the command
 at its top. On scicore the results were run in the conda env `311`, which the lock mirrors.
 
+Tests run with `pytest -q -p no:cacheprovider` and lint with `ruff check .`; the GitHub
+workflow in `.github/workflows/tests.yml` runs both on every push, the tests in an
+environment installed from the lock. A pre-commit hook blocks notebook outputs that must
+stay stripped and restricted data; enable it once per clone with `./.githooks/install.sh`
+(details in `.githooks/README.md`).
+
 The fetch pipelines that scrape web forms (DATASUS TabNet, the water-quality portal)
 need Chrome; `webdriver-manager` fetches the matching chromedriver on first use. A
 minimal Selenium image is in `orchestration/docker/Dockerfile`. The population fetch reads from
