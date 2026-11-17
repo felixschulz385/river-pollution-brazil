@@ -14,8 +14,8 @@ The project has three linked arms:
 
 | Arm | Question | Panel | Write-up |
 |---|---|---|---|
-| Pollution | Does upstream land-cover change degrade river water quality? | `data/assembly/sensor_panel.parquet` (station × sample date) | `notebooks/pollution/memo.md` |
-| Health | Does upstream land-cover change affect health in downstream municipalities? | `data/assembly/adm2_panel.parquet` (municipality × year) | `notebooks/health/memo.md` |
+| Pollution | Does upstream land-cover change degrade river water quality? | `data/assembly/sensor_panel.parquet` (station × sample date) | `docs/lines/pollution/` |
+| Health | Does upstream land-cover change affect health in downstream municipalities? | `data/assembly/adm2_panel.parquet` (municipality × year) | `docs/lines/health/` |
 | Garimpo | What drives garimpo supply, who responds, and which policy lever reduces it? | `adm2_panel` and monthly tables of the sources | `output/research/mining_economics_leads.md` |
 
 ## Repository Layout
@@ -54,7 +54,7 @@ presentations and thesis figures) is preserved at the `thesis-archive` tag.
 | `src/river_pollution_brazil/data/sources/climate/README.md` | The ERA5-Land variants and how to run them |
 | `orchestration/scripts/README.md` | Slurm submission and the remaining scripts |
 | `notebooks/README.md` | Index of the notebooks and the code behind them |
-| `notebooks/pollution/memo.md`, `notebooks/health/memo.md` | Model, results and caveats of each arm |
+| `docs/lines/pollution/`, `docs/lines/health/` | Charter and record (model, results, caveats) of each line |
 | `output/research/mining_economics_leads.md` | The garimpo research design: summary, leads, work plan, Evidence E1–E17, data inventory |
 
 ## Environment

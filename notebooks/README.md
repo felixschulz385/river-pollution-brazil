@@ -1,19 +1,20 @@
 # Analysis notebooks
 
-Three arms, each with its write-up; results and status are recorded there, not here.
+One folder per line of work, named by its slug ([`docs/lines/<slug>/`](../docs/lines/)). Results
+and status are in each line's record and charter, not here.
 
-| Arm | Question | Panel (index) | Write-up |
+| Line | Question | Panel (index) | Record |
 |---|---|---|---|
-| `pollution/` | Does upstream land-cover change degrade water quality? | `data/assembly/sensor_panel.parquet` (`station_code`, `datetime`) | [`pollution/memo.md`](pollution/memo.md) |
-| `health/` | Does upstream land-cover change affect health downstream? | `data/assembly/adm2_panel.parquet` (`mun_id`, `year`) | [`health/memo.md`](health/memo.md) |
+| `pollution/` | Does upstream land-cover change degrade water quality? | `data/assembly/sensor_panel.parquet` (`station_code`, `datetime`) | [`results.md`](../docs/lines/pollution/results.md) |
+| `health/` | Does upstream land-cover change affect health downstream? | `data/assembly/adm2_panel.parquet` (`mun_id`, `year`) | [`results.md`](../docs/lines/health/results.md) |
 | `garimpo/` | What drives garimpo supply, who responds, and which lever reduces it? | `adm2_panel` and monthly source tables | [`mining_economics_leads.md`](../output/research/mining_economics_leads.md) (Summary, Evidence) |
 
-In the pollution and health arms, land cover enters in 25 km rings upstream of the
+In the pollution and health lines, land cover enters in 25 km rings upstream of the
 station or municipality.
 
 ## Workflow
 
-The pollution and health arms have the same two steps:
+The pollution and health lines have the same two steps:
 
 1. **`01_descriptives.ipynb`**: the descriptive evidence needed to *choose* the model
    (sample, outcomes, transforms, FE, exposure definition, kernel, controls, clustering).

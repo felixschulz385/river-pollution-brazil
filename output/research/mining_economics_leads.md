@@ -1,7 +1,7 @@
 # Garimpo supply in the Brazilian Amazon: research design
 
 *Living document; status as of 2026-11-04. It builds on the project's pollution and
-health arms (`notebooks/pollution/memo.md`, `notebooks/health/memo.md`).
+health lines (`docs/lines/pollution/results.md`, `docs/lines/health/results.md`).
 The evidence behind each claim is collected in the [Evidence](#evidence) section, with
 the location of its code.*
 

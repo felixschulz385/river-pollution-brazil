@@ -1,8 +1,16 @@
-# Memo: upstream land cover and river water quality (pollution arm)
+---
+type: results
+state: final
+updated: 2026-10-26
+line: pollution
+summary: "Mostly imprecise nulls; upstream agriculture raises COD, pasture raises lead and cadmium violations, mining raises lead violations; no mercury readings in the Amazon"
+---
 
-*Status 2026-10-26. Source: [`02_analysis.ipynb`](02_analysis.ipynb), run of
-2026-10-26; model decisions in
-[`01_descriptives.ipynb`](01_descriptives.ipynb) §11.*
+# Pollution: Results
+
+*Upstream land cover and river water quality. Runs of record:
+[`02_analysis.ipynb`](../../../notebooks/pollution/02_analysis.ipynb), 2026-10-26; model
+decisions in [`01_descriptives.ipynb`](../../../notebooks/pollution/01_descriptives.ipynb) §11.*
 
 ## Question
 
@@ -111,8 +119,11 @@ imprecise nulls. There are modestly more significant results than chance would g
 - **PPML on levels.** It gives larger, positive nutrient effects (total phosphorus,
   nitrates), so nutrient results depend on the functional form.
 
-## Files
+## Reproduction
 
+- Notebooks, in order: `notebooks/pollution/01_descriptives.ipynb`, `02_analysis.ipynb`
+  (`maps.ipynb` draws the station maps), executed with
+  `sbatch orchestration/scripts/execute_notebook.sh <notebook>`.
 - Model setup: `src/river_pollution_brazil/analysis/pollution/model.py`
 - Inference: `src/river_pollution_brazil/analysis/core/inference.py`
 - Coefficients and bootstrap: `output/analysis/pollution/`

@@ -1,8 +1,17 @@
-# Memo: upstream land cover and health in downstream municipalities (health arm)
+---
+type: results
+state: final
+updated: 2026-10-27
+line: health
+summary: "No measurable health effect of broad upstream land-cover change; the Amazon infant-mortality rise where mining appears upstream is robust but not about gold"
+---
 
-*Status 2026-10-27. Source: [`02_analysis.ipynb`](02_analysis.ipynb), run of 2026-10-22, and the
-mining checks in the leads note's Evidence section;
-model decisions in [`01_descriptives.ipynb`](01_descriptives.ipynb) §9.*
+# Health: Results
+
+*Upstream land cover and health in downstream municipalities. Runs of record:
+[`02_analysis.ipynb`](../../../notebooks/health/02_analysis.ipynb), 2026-10-22, and the mining
+checks of the garimpo line's Evidence section; model decisions in
+[`01_descriptives.ipynb`](../../../notebooks/health/01_descriptives.ipynb) §9.*
 
 ## Question
 
@@ -217,8 +226,11 @@ mercury dose. Neither mapped gold mining nor the gold price × upstream deposits
 shows a credible downstream health effect. Details and code locations are in
 `output/research/mining_economics_leads.md` (Evidence, E2, E4 and E9).
 
-## Files
+## Reproduction
 
+- Notebooks, in order: `notebooks/health/01_descriptives.ipynb`, `02_analysis.ipynb`,
+  `03_garimpo_gold.ipynb`, `04_moreno_louzada.ipynb` (`upstream_mining_municipality_map.ipynb`
+  draws the map), executed with `sbatch orchestration/scripts/execute_notebook.sh <notebook>`.
 - Model setup: `src/river_pollution_brazil/analysis/health/model.py`
 - Inference: `src/river_pollution_brazil/analysis/core/inference.py` (`poisson_score_bootstrap`)
 - Coefficients and bootstrap: `output/analysis/health/`
