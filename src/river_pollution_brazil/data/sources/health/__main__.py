@@ -3,7 +3,6 @@ import logging
 
 from .core import Health
 
-
 logger = logging.getLogger(__name__)
 
 

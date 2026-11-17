@@ -7,7 +7,6 @@ import requests
 
 from .constants import PRIORITY_FILE, PRIORITY_URL, priority_path
 
-
 logger = logging.getLogger(__name__)
 
 RECORD_FILENAME = "record.json"

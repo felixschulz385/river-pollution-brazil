@@ -1,21 +1,25 @@
 import json
+import logging
 import os
 import random
-import logging
 import re
 import shutil
+import unicodedata
 import zipfile
+from datetime import datetime
 from pathlib import Path
 from time import monotonic, sleep
-from datetime import datetime
-import unicodedata
 from uuid import uuid4
 
 import duckdb
 import pandas as pd
+from selenium.common.exceptions import (
+    InvalidSessionIdException,
+    TimeoutException,
+    WebDriverException,
+)
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
-from selenium.common.exceptions import InvalidSessionIdException, TimeoutException, WebDriverException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -25,6 +29,7 @@ except ImportError:
     def tqdm(iterable, *args, **kwargs):
         return iterable
 
+from ...constants import ensure_water_quality_dirs, get_archives_dir, get_download_log_database_path
 from ..database import (
     RAW_ARCHIVES_TABLE,
     SENSOR_DOWNLOADS_TABLE,
@@ -32,7 +37,6 @@ from ..database import (
     table_exists,
     write_dataframe_table,
 )
-from ...constants import ensure_water_quality_dirs, get_archives_dir, get_download_log_database_path
 from ..webdriver import ManagedBrowser
 from .station_selection import load_queryable_stations
 

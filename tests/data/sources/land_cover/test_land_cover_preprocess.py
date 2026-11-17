@@ -6,7 +6,10 @@ import numpy as np
 import pytest
 
 from river_pollution_brazil.data.sources.land_cover.constants import LAND_COVER_TOTAL_COLUMN
-from river_pollution_brazil.data.sources.land_cover.preprocess import _accumulate_mapped_counts, process_year
+from river_pollution_brazil.data.sources.land_cover.preprocess import (
+    _accumulate_mapped_counts,
+    process_year,
+)
 
 
 def test_accumulate_mapped_counts_excludes_unmapped_nodata_from_total():

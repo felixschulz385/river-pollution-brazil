@@ -4,8 +4,8 @@ import re
 from datetime import date
 from pathlib import Path
 
-from river_pollution_brazil.data.shared.paths import processed_dir, raw_dir as _shared_raw_dir, source_root
-
+from river_pollution_brazil.data.shared.paths import processed_dir, source_root
+from river_pollution_brazil.data.shared.paths import raw_dir as _shared_raw_dir
 
 # INPE's DETER cloud masks and alerts, placed by hand in `data/cloud_cover/raw/`.
 #

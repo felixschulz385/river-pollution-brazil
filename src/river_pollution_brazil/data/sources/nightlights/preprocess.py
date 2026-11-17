@@ -8,7 +8,8 @@ import numpy as np
 import pandas as pd
 import rasterio
 from rasterio.features import rasterize
-from rasterio.windows import Window, transform as window_transform
+from rasterio.windows import Window
+from rasterio.windows import transform as window_transform
 
 from river_pollution_brazil.data.sources.biomes.constants import BRAZIL_PROJECTED_CRS
 from river_pollution_brazil.data.sources.biomes.preprocess import _load_adm2_boundaries
@@ -36,7 +37,6 @@ from .constants import (
     raw_files,
     zone_columns,
 )
-
 
 logger = logging.getLogger(__name__)
 

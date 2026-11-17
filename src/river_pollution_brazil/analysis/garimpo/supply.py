@@ -21,13 +21,26 @@ from __future__ import annotations
 
 import pandas as pd
 
-from river_pollution_brazil.analysis.core.defaults import CLUSTER, FE, PRICE, PRICE_USD, STATE_YEAR_FE
-from river_pollution_brazil.analysis.core.estimation import estimate, event_study as _event_study, interaction
-from river_pollution_brazil.analysis.core.estimation import run_table as _run_table, term_row
+from river_pollution_brazil.analysis.core.defaults import (
+    CLUSTER,
+    FE,
+    PRICE,
+    PRICE_USD,
+    STATE_YEAR_FE,
+)
+from river_pollution_brazil.analysis.core.estimation import estimate, interaction, term_row
+from river_pollution_brazil.analysis.core.estimation import event_study as _event_study
+from river_pollution_brazil.analysis.core.estimation import run_table as _run_table
 from river_pollution_brazil.analysis.core.geography import RORAIMA
 from river_pollution_brazil.analysis.core.inference import random_walk_p
 from river_pollution_brazil.analysis.garimpo.frame import (
-    ALL_GOLD_EXPOSURE, COUNT_EXPOSURE, DEPOSITS, OUTCOMES, TIN_EXPOSURE, estimation_rows, geology_frame,
+    ALL_GOLD_EXPOSURE,
+    COUNT_EXPOSURE,
+    DEPOSITS,
+    OUTCOMES,
+    TIN_EXPOSURE,
+    estimation_rows,
+    geology_frame,
 )
 
 PRE_LAW_YEARS = (2004, 2012)  # before the 2013 good-faith rule

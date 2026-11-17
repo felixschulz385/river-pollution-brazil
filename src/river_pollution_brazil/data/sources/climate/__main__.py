@@ -4,7 +4,6 @@ import logging
 from .constants import CLIMATE_ASSEMBLE_VARIANTS
 from .core import Climate
 
-
 logger = logging.getLogger(__name__)
 
 

@@ -7,7 +7,6 @@ from .constants import LAND_COVER_PRODUCT, MINING_PRODUCT, PRODUCTS, build_paths
 from .preprocess import preprocess_land_cover as _preprocess_land_cover
 from .schema import get_output_columns
 
-
 logger = logging.getLogger(__name__)
 
 

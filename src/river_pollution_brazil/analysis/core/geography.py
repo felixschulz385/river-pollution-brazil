@@ -11,7 +11,10 @@ import numpy as np
 from river_pollution_brazil.analysis.core.panels import ROOT_DIR
 from river_pollution_brazil.data.sources.biomes.constants import BRAZIL_PROJECTED_CRS
 from river_pollution_brazil.data.sources.biomes.preprocess import _load_adm2_boundaries
-from river_pollution_brazil.data.sources.geology.upstream import municipality_otto_basins, pfafstetter_upstream
+from river_pollution_brazil.data.sources.geology.upstream import (
+    municipality_otto_basins,
+    pfafstetter_upstream,
+)
 from river_pollution_brazil.data.sources.land_cover.constants import derive_mun_id_from_adm2_id
 
 GADM_PATH = ROOT_DIR / "data" / "gadm" / "raw" / "gadm41_BRA.gpkg"

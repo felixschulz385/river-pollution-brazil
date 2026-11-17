@@ -4,7 +4,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from river_pollution_brazil.data.shared.adm2_upstream_buckets import (
+    build_adm2_upstream_bucket_table,
+)
+from river_pollution_brazil.data.shared.sensor_upstream import BUCKET_INTERSECTS_ADM2_COLUMN
 from river_pollution_brazil.data.shared.slurm import resolve_n_jobs
+from river_pollution_brazil.data.sources import river_network as rn_module
 
 from .constants import (
     BUCKET_COUNT_COLUMN,
@@ -23,14 +28,10 @@ from .constants import (
     YEAR_COLUMN,
     derive_mun_id_from_adm2_id,
 )
-from river_pollution_brazil.data.sources import river_network as rn_module
 from .schema import (
     land_cover_feature_stem,
     validate_land_cover_output_columns,
 )
-from river_pollution_brazil.data.shared.adm2_upstream_buckets import build_adm2_upstream_bucket_table
-from river_pollution_brazil.data.shared.sensor_upstream import BUCKET_INTERSECTS_ADM2_COLUMN
-
 
 logger = logging.getLogger(__name__)
 

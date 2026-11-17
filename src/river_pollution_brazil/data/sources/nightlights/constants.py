@@ -3,8 +3,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from river_pollution_brazil.data.shared.paths import processed_dir, raw_dir as _shared_raw_dir, source_root
-
+from river_pollution_brazil.data.shared.paths import processed_dir, source_root
+from river_pollution_brazil.data.shared.paths import raw_dir as _shared_raw_dir
 
 # Earth Observation Group (EOG, Colorado School of Mines) annual VIIRS
 # night-light composites (VNL), downloaded by hand behind EOG's login into

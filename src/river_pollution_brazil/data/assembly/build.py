@@ -7,19 +7,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from river_pollution_brazil.data.sources.climate.constants import DISTANCE_BUCKET_COLUMN
-from river_pollution_brazil.data.sources.land_cover.composition import compute_kernel_weighted_composition
-from river_pollution_brazil.data.sources.land_cover.constants import (
-    LAND_COVER_COMPOSITION_BUCKET_MAP,
-    derive_mun_id_from_adm2_id,
-)
-from river_pollution_brazil.data.sources.land_cover.mining import compute_mining_composition
 from river_pollution_brazil.data.shared.sensor_upstream import (
     BUCKET_INTERSECTS_ADM2_COLUMN,
     DEFAULT_ADM2_DISTANCE_KERNEL,
     DEFAULT_ADM2_KERNEL_BANDWIDTH_KM,
     bucket_kernel_weights,
 )
+from river_pollution_brazil.data.sources.climate.constants import DISTANCE_BUCKET_COLUMN
+from river_pollution_brazil.data.sources.land_cover.composition import (
+    compute_kernel_weighted_composition,
+)
+from river_pollution_brazil.data.sources.land_cover.constants import (
+    LAND_COVER_COMPOSITION_BUCKET_MAP,
+    derive_mun_id_from_adm2_id,
+)
+from river_pollution_brazil.data.sources.land_cover.mining import compute_mining_composition
 
 from .constants import (
     CLIMATE_BUCKETED_SOURCE_TYPE,
@@ -35,7 +37,6 @@ from .constants import (
     YEAR_COLUMN,
 )
 from .schema import validate_required_columns
-
 
 logger = logging.getLogger(__name__)
 

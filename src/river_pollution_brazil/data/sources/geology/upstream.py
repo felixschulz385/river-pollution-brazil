@@ -20,14 +20,22 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from river_pollution_brazil.data.shared.adm2_upstream_buckets import ADJUSTED_DISTANCE_COLUMN, build_adm2_upstream_bucket_table
+from river_pollution_brazil.data.shared.adm2_upstream_buckets import (
+    ADJUSTED_DISTANCE_COLUMN,
+    build_adm2_upstream_bucket_table,
+)
 from river_pollution_brazil.data.shared.slurm import resolve_n_jobs
 from river_pollution_brazil.data.shared.spatial_tabular import deduplicate_drainage_polygons
 from river_pollution_brazil.data.sources import river_network as rn_module
 from river_pollution_brazil.data.sources.biomes.constants import BRAZIL_PROJECTED_CRS
 from river_pollution_brazil.data.sources.land_cover.constants import derive_mun_id_from_adm2_id
-from river_pollution_brazil.data.sources.protected_areas.preprocess import load_protected_areas, protected_mask
-from river_pollution_brazil.data.sources.river_network.constants import PROCESSED_DIR as RIVER_NETWORK_PROCESSED_DIR
+from river_pollution_brazil.data.sources.protected_areas.preprocess import (
+    load_protected_areas,
+    protected_mask,
+)
+from river_pollution_brazil.data.sources.river_network.constants import (
+    PROCESSED_DIR as RIVER_NETWORK_PROCESSED_DIR,
+)
 
 from .constants import (
     ALLUVIAL_HOSTS,
@@ -43,7 +51,6 @@ from .constants import (
     otto_column,
     upstream_count_column,
 )
-
 
 logger = logging.getLogger(__name__)
 

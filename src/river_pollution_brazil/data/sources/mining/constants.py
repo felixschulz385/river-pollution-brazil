@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from river_pollution_brazil.data.shared.paths import processed_dir, raw_dir as _shared_raw_dir, source_root
-
+from river_pollution_brazil.data.shared.paths import processed_dir, source_root
+from river_pollution_brazil.data.shared.paths import raw_dir as _shared_raw_dir
 
 # ANM Cadastro Mineiro (SCM) microdata: `dadosabertos.anm.gov.br/SCM/microdados/
 # microdados-scm.zip`, updated daily, 1934 onward. The ANM firewall returns 403

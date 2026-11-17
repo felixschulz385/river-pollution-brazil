@@ -34,7 +34,11 @@ from scipy import stats
 from river_pollution_brazil.analysis.core import panels
 from river_pollution_brazil.analysis.core.defaults import BOOT_REPS, CLUSTER, SEED
 from river_pollution_brazil.analysis.core.estimation import estimate
-from river_pollution_brazil.analysis.core.geography import legal_amazon, municipality_boundaries, rings
+from river_pollution_brazil.analysis.core.geography import (
+    legal_amazon,
+    municipality_boundaries,
+    rings,
+)
 from river_pollution_brazil.analysis.core.inference import wild_cluster_bootstrap
 from river_pollution_brazil.analysis.garimpo import raids as R
 

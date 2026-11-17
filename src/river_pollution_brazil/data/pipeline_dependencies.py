@@ -18,7 +18,7 @@ check still counts as "preprocessed" for gating purposes.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 
@@ -83,9 +83,9 @@ def assembly_prerequisites(root_dir: str = ".", config_path: str | Path | None =
     how `src/river_pollution_brazil/data/verification/sources.py`'s `_load_assembly_datasets_safe`
     already treats those cases.
     """
-    from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
     from river_pollution_brazil.data.assembly.constants import DEFAULT_CONFIG_PATH
     from river_pollution_brazil.data.assembly.schema import load_assembly_config
+    from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
 
     config_path = Path(config_path or DEFAULT_CONFIG_PATH)
     if not config_path.exists():

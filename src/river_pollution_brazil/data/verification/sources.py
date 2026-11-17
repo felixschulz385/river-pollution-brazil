@@ -193,7 +193,11 @@ def _gadm_check_fetched(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _gadm_check_outputs(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_ADM0_LAYER, DEFAULT_ADM2_LAYER, DEFAULT_SIMPLIFIED_GADM_PATH
+    from river_pollution_brazil.data.sources.gadm.constants import (
+        DEFAULT_ADM0_LAYER,
+        DEFAULT_ADM2_LAYER,
+        DEFAULT_SIMPLIFIED_GADM_PATH,
+    )
 
     gadm_path = Path(root_dir) / DEFAULT_SIMPLIFIED_GADM_PATH
     if not gadm_path.exists():
@@ -219,7 +223,10 @@ def _gadm_list_fetched(root_dir, force: bool = False) -> FetchListing:
 
 
 def _gadm_fingerprint_paths(root_dir) -> list[Path]:
-    from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_SIMPLIFIED_GADM_PATH, RAW_GADM_PATH
+    from river_pollution_brazil.data.sources.gadm.constants import (
+        DEFAULT_SIMPLIFIED_GADM_PATH,
+        RAW_GADM_PATH,
+    )
 
     return [Path(root_dir) / RAW_GADM_PATH, Path(root_dir) / DEFAULT_SIMPLIFIED_GADM_PATH]
 
@@ -247,9 +254,9 @@ def _river_network_check_outputs(root_dir) -> list[OutputArtifactCheck]:
         DRAINAGE_AREAS_FILENAME,
         OTTO_BASINS_FILENAME,
         PROCESSED_DIR,
-        TRENCHES_FILENAME,
         TRENCH_ADM2_TABLE_FILENAME,
         TRENCH_ID_COLUMN,
+        TRENCHES_FILENAME,
     )
     from river_pollution_brazil.data.sources.river_network.otto_basins import OTTO_BASIN_COLUMNS
 
@@ -314,7 +321,10 @@ def _river_network_check_outputs(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _river_network_check_fetched(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.river_network.constants import DEFAULT_RAW_GPKG_PATH, DEFAULT_RAW_GPKG_TRENCHES_LAYER
+    from river_pollution_brazil.data.sources.river_network.constants import (
+        DEFAULT_RAW_GPKG_PATH,
+        DEFAULT_RAW_GPKG_TRENCHES_LAYER,
+    )
 
     gpkg_path = Path(root_dir) / DEFAULT_RAW_GPKG_PATH
     if not gpkg_path.exists():
@@ -334,8 +344,8 @@ def _river_network_fingerprint_paths(root_dir) -> list[Path]:
         DRAINAGE_AREAS_FILENAME,
         OTTO_BASINS_FILENAME,
         PROCESSED_DIR,
-        TRENCHES_FILENAME,
         TRENCH_ADM2_TABLE_FILENAME,
+        TRENCHES_FILENAME,
     )
 
     river_dir = Path(root_dir) / PROCESSED_DIR
@@ -355,7 +365,10 @@ def _river_network_fingerprint_paths(root_dir) -> list[Path]:
 # --------------------------------------------------------------------------
 
 def _land_cover_list_fetched(root_dir, force: bool = False) -> FetchListing:
-    from river_pollution_brazil.data.sources.land_cover.constants import MAPBIOMAS_YEARS, build_paths
+    from river_pollution_brazil.data.sources.land_cover.constants import (
+        MAPBIOMAS_YEARS,
+        build_paths,
+    )
     from river_pollution_brazil.data.sources.land_cover.preprocess import get_files
 
     expected_years = set(MAPBIOMAS_YEARS)
@@ -483,7 +496,10 @@ def _mining_extract_checks(path: Path) -> list[CheckResult]:
 def _mining_adm2_upstream_checks(path: Path) -> list[CheckResult]:
     import pyarrow.parquet as pq
 
-    from river_pollution_brazil.data.sources.land_cover.mining import NO_MINING_CLASS, TOTAL_CLASS_STEM
+    from river_pollution_brazil.data.sources.land_cover.mining import (
+        NO_MINING_CLASS,
+        TOTAL_CLASS_STEM,
+    )
 
     phases = _mining_class_ids()
     phase_group = {class_id: group for group, ids in phases.items() for class_id in ids}
@@ -531,7 +547,10 @@ def _mining_adm2_upstream_checks(path: Path) -> list[CheckResult]:
 
 
 def _land_cover_mining_check_outputs(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.land_cover.mining import MINING_ADM2_UPSTREAM_PATH, MINING_EXTRACT_PATH
+    from river_pollution_brazil.data.sources.land_cover.mining import (
+        MINING_ADM2_UPSTREAM_PATH,
+        MINING_EXTRACT_PATH,
+    )
 
     artifacts = []
     for label, relative_path, build_checks in (
@@ -581,8 +600,10 @@ def _land_cover_fingerprint_paths(root_dir) -> list[Path]:
         DEFAULT_SENSOR_UPSTREAM_OUTPUT_PATH,
         build_paths,
     )
-
-    from river_pollution_brazil.data.sources.land_cover.mining import MINING_ADM2_UPSTREAM_PATH, MINING_EXTRACT_PATH
+    from river_pollution_brazil.data.sources.land_cover.mining import (
+        MINING_ADM2_UPSTREAM_PATH,
+        MINING_EXTRACT_PATH,
+    )
 
     paths = build_paths(root_dir)
     try:
@@ -626,7 +647,9 @@ def _sensor_data_list_fetched(root_dir, force: bool = False) -> FetchListing:
 
 def _sensor_data_check_outputs(root_dir) -> list[OutputArtifactCheck]:
     from river_pollution_brazil.data.sources.sensor_data.constants import get_processed_dir
-    from river_pollution_brazil.data.sources.sensor_data.preprocess.assembly import STREAMFLOW_DAY_COLUMN
+    from river_pollution_brazil.data.sources.sensor_data.preprocess.assembly import (
+        STREAMFLOW_DAY_COLUMN,
+    )
     from river_pollution_brazil.data.sources.sensor_data.schema import (
         ASSEMBLED_SENSOR_DATA_PARQUET,
         STREAMFLOW_MAX_VALID_DISCHARGE,
@@ -659,7 +682,10 @@ def _sensor_data_check_outputs(root_dir) -> list[OutputArtifactCheck]:
 def _sensor_data_check_fetched(root_dir) -> list[OutputArtifactCheck]:
     import geopandas as gpd
 
-    from river_pollution_brazil.data.sources.sensor_data.constants import get_archives_dir, get_raw_dir
+    from river_pollution_brazil.data.sources.sensor_data.constants import (
+        get_archives_dir,
+        get_raw_dir,
+    )
     from river_pollution_brazil.data.sources.sensor_data.fetch.data.download import (
         _cached_is_parseable_zip,
         _load_zip_verification_cache,
@@ -777,7 +803,10 @@ def _sensor_data_check_fetched(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _sensor_data_fingerprint_paths(root_dir) -> list[Path]:
-    from river_pollution_brazil.data.sources.sensor_data.constants import get_processed_dir, get_raw_dir
+    from river_pollution_brazil.data.sources.sensor_data.constants import (
+        get_processed_dir,
+        get_raw_dir,
+    )
     from river_pollution_brazil.data.sources.sensor_data.schema import (
         ASSEMBLED_SENSOR_DATA_PARQUET,
         RAW_STATIONS_PARQUET,
@@ -933,7 +962,10 @@ def _climate_check_fetched(root_dir) -> list[OutputArtifactCheck]:
     import xarray as xr
 
     from river_pollution_brazil.data.sources.climate.constants import DEFAULT_ERA5_LAND_STORE_PATH
-    from river_pollution_brazil.data.sources.climate.fetch.verify import ERA5L_VALUE_RANGES, MAX_NULL_FRACTION
+    from river_pollution_brazil.data.sources.climate.fetch.verify import (
+        ERA5L_VALUE_RANGES,
+        MAX_NULL_FRACTION,
+    )
 
     store_path = Path(root_dir) / DEFAULT_ERA5_LAND_STORE_PATH
     if not store_path.exists():
@@ -1097,7 +1129,11 @@ def _protected_areas_list_fetched(root_dir, force: bool = False) -> FetchListing
 
 def _protected_area_checks(frame) -> list[CheckResult]:
     """Columns, unique area IDs, known kinds, and areas in force by 2012 exactly when barred by then."""
-    from river_pollution_brazil.data.sources.protected_areas.constants import AREA_COLUMNS, CUTOFF_YEAR, KINDS
+    from river_pollution_brazil.data.sources.protected_areas.constants import (
+        AREA_COLUMNS,
+        CUTOFF_YEAR,
+        KINDS,
+    )
 
     checks = [
         check_required_columns(frame, list(AREA_COLUMNS)),
@@ -1194,7 +1230,13 @@ def _protected_areas_check_outputs(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _protected_areas_check_fetched(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.protected_areas.constants import FUNAI_FILENAME, LAYERS, funai_path, gpkg_path, layer_name
+    from river_pollution_brazil.data.sources.protected_areas.constants import (
+        FUNAI_FILENAME,
+        LAYERS,
+        funai_path,
+        gpkg_path,
+        layer_name,
+    )
 
     path = gpkg_path(root_dir)
     if path.exists():
@@ -1361,7 +1403,12 @@ def _malaria_list_fetched(root_dir, force: bool = False) -> FetchListing:
 
 def _malaria_monthly_checks(frame, yearly=None) -> list[CheckResult]:
     """Keys unique, every row with a case, garimpo within cases, and months summing to the yearly counts."""
-    from river_pollution_brazil.data.sources.malaria.constants import MONTH_COLUMN, MONTHLY_COLUMNS, MUN_ID_COLUMN, YEAR_COLUMN
+    from river_pollution_brazil.data.sources.malaria.constants import (
+        MONTH_COLUMN,
+        MONTHLY_COLUMNS,
+        MUN_ID_COLUMN,
+        YEAR_COLUMN,
+    )
 
     checks = [check_required_columns(frame, list(MONTHLY_COLUMNS)), _non_empty_check(frame)]
     if not set(MONTHLY_COLUMNS) <= set(frame.columns):
@@ -1455,10 +1502,10 @@ def _malaria_check_fetched(root_dir) -> list[OutputArtifactCheck]:
 
 def _malaria_fingerprint_paths(root_dir) -> list[Path]:
     from river_pollution_brazil.data.sources.malaria.constants import (
+        ALL_YEARS,
         DEFAULT_ADM2_OUTPUT_PATH,
         DEFAULT_FLOWS_OUTPUT_PATH,
         DEFAULT_MONTHLY_OUTPUT_PATH,
-        ALL_YEARS,
         year_path,
     )
 
@@ -1475,7 +1522,10 @@ def _malaria_fingerprint_paths(root_dir) -> list[Path]:
 # --------------------------------------------------------------------------
 
 def _commodity_prices_list_fetched(root_dir, force: bool = False) -> FetchListing:
-    from river_pollution_brazil.data.sources.commodity_prices.constants import bcb_path, pink_sheet_path
+    from river_pollution_brazil.data.sources.commodity_prices.constants import (
+        bcb_path,
+        pink_sheet_path,
+    )
 
     present = sum(path.exists() for path in (pink_sheet_path(root_dir), bcb_path(root_dir)))
     return FetchListing(present=present, expected=2, detail=f"{present}/2 raw files (Pink Sheet, BCB SGS 1) present.")
@@ -1509,7 +1559,10 @@ def _commodity_prices_check_outputs(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _commodity_prices_check_fetched(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.commodity_prices.constants import bcb_path, pink_sheet_path
+    from river_pollution_brazil.data.sources.commodity_prices.constants import (
+        bcb_path,
+        pink_sheet_path,
+    )
 
     artifacts = []
     for label, path in (("pink_sheet", pink_sheet_path(root_dir)), ("bcb_sgs_1", bcb_path(root_dir))):
@@ -1639,7 +1692,10 @@ def _mining_monthly_checks(frame, yearly=None) -> list[CheckResult]:
 
 
 def _mining_check_outputs(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.mining.constants import DEFAULT_ADM2_OUTPUT_PATH, DEFAULT_MONTHLY_OUTPUT_PATH
+    from river_pollution_brazil.data.sources.mining.constants import (
+        DEFAULT_ADM2_OUTPUT_PATH,
+        DEFAULT_MONTHLY_OUTPUT_PATH,
+    )
 
     yearly = _safe_read_parquet(Path(root_dir) / DEFAULT_ADM2_OUTPUT_PATH)
     return [
@@ -1650,7 +1706,11 @@ def _mining_check_outputs(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _mining_check_fetched(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.mining.constants import SCM_ARCHIVE_FILENAME, raw_dir, scm_archive_path
+    from river_pollution_brazil.data.sources.mining.constants import (
+        SCM_ARCHIVE_FILENAME,
+        raw_dir,
+        scm_archive_path,
+    )
 
     archive = scm_archive_path(root_dir)
     if archive is None:
@@ -1676,7 +1736,10 @@ def _mining_fingerprint_paths(root_dir) -> list[Path]:
 # --------------------------------------------------------------------------
 
 def _enforcement_list_fetched(root_dir, force: bool = False) -> FetchListing:
-    from river_pollution_brazil.data.sources.enforcement.constants import priority_path, snapshot_path
+    from river_pollution_brazil.data.sources.enforcement.constants import (
+        priority_path,
+        snapshot_path,
+    )
 
     snapshot = snapshot_path(root_dir)
     priority = priority_path(root_dir).exists()
@@ -1763,7 +1826,11 @@ def _enforcement_adm2_checks(frame) -> list[CheckResult]:
 
 def _enforcement_priority_checks(frame) -> list[CheckResult]:
     """Keys unique, every listed municipality in every year, flags 0/1 and never both lists at once."""
-    from river_pollution_brazil.data.sources.enforcement.constants import MUN_ID_COLUMN, PRIORITY_COLUMNS, YEAR_COLUMN
+    from river_pollution_brazil.data.sources.enforcement.constants import (
+        MUN_ID_COLUMN,
+        PRIORITY_COLUMNS,
+        YEAR_COLUMN,
+    )
 
     checks = [check_required_columns(frame, list(PRIORITY_COLUMNS)), _non_empty_check(frame)]
     if not set(PRIORITY_COLUMNS) <= set(frame.columns) or frame.empty:
@@ -1810,7 +1877,13 @@ def _enforcement_check_outputs(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _enforcement_check_fetched(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.enforcement.constants import SNAPSHOT_PREFIX, TABLES, priority_path, raw_dir, snapshot_path
+    from river_pollution_brazil.data.sources.enforcement.constants import (
+        SNAPSHOT_PREFIX,
+        TABLES,
+        priority_path,
+        raw_dir,
+        snapshot_path,
+    )
 
     priority = priority_path(root_dir)
     priority_check = (
@@ -1851,7 +1924,10 @@ def _enforcement_fingerprint_paths(root_dir) -> list[Path]:
 # --------------------------------------------------------------------------
 
 def _cloud_cover_list_fetched(root_dir, force: bool = False) -> FetchListing:
-    from river_pollution_brazil.data.sources.cloud_cover.constants import alerts_path, replication_path
+    from river_pollution_brazil.data.sources.cloud_cover.constants import (
+        alerts_path,
+        replication_path,
+    )
 
     package, alerts = replication_path(root_dir), alerts_path(root_dir)
     detail = ("openICPSR 132281 package present" if package.exists() else "No openICPSR 132281 package") + (
@@ -1957,7 +2033,12 @@ def _cloud_year_checks(frame) -> list[CheckResult]:
 
 def _alert_checks(frame, columns, periods) -> list[CheckResult]:
     """Keys unique, a complete grid, counts and areas non-negative, deforestation and mining within all alerts."""
-    from river_pollution_brazil.data.sources.cloud_cover.constants import ALERT_GROUPS, ALERT_MEASURE_COLUMNS, MUN_ID_COLUMN, alert_columns
+    from river_pollution_brazil.data.sources.cloud_cover.constants import (
+        ALERT_GROUPS,
+        ALERT_MEASURE_COLUMNS,
+        MUN_ID_COLUMN,
+        alert_columns,
+    )
 
     checks = [check_required_columns(frame, list(columns)), _non_empty_check(frame)]
     if not set(columns) <= set(frame.columns) or frame.empty:
@@ -1987,13 +2068,20 @@ def _alert_checks(frame, columns, periods) -> list[CheckResult]:
 
 
 def _alert_month_checks(frame) -> list[CheckResult]:
-    from river_pollution_brazil.data.sources.cloud_cover.constants import ALERT_MONTH_COLUMNS, MONTH_COLUMN, YEAR_COLUMN
+    from river_pollution_brazil.data.sources.cloud_cover.constants import (
+        ALERT_MONTH_COLUMNS,
+        MONTH_COLUMN,
+        YEAR_COLUMN,
+    )
 
     return _alert_checks(frame, ALERT_MONTH_COLUMNS, [YEAR_COLUMN, MONTH_COLUMN])
 
 
 def _alert_year_checks(frame) -> list[CheckResult]:
-    from river_pollution_brazil.data.sources.cloud_cover.constants import ALERT_ADM2_COLUMNS, YEAR_COLUMN
+    from river_pollution_brazil.data.sources.cloud_cover.constants import (
+        ALERT_ADM2_COLUMNS,
+        YEAR_COLUMN,
+    )
 
     return _alert_checks(frame, ALERT_ADM2_COLUMNS, [YEAR_COLUMN])
 
@@ -2016,7 +2104,11 @@ def _cloud_cover_check_outputs(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _cloud_cover_check_fetched(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.cloud_cover.constants import alerts_path, raw_dir, replication_path
+    from river_pollution_brazil.data.sources.cloud_cover.constants import (
+        alerts_path,
+        raw_dir,
+        replication_path,
+    )
 
     package, alerts = replication_path(root_dir), alerts_path(root_dir)
     return [
@@ -2050,7 +2142,12 @@ def _cloud_cover_fingerprint_paths(root_dir) -> list[Path]:
 # --------------------------------------------------------------------------
 
 def _nightlights_list_fetched(root_dir, force: bool = False) -> FetchListing:
-    from river_pollution_brazil.data.sources.nightlights.constants import AVERAGE, FIRST_YEAR, raw_dir, raw_files
+    from river_pollution_brazil.data.sources.nightlights.constants import (
+        AVERAGE,
+        FIRST_YEAR,
+        raw_dir,
+        raw_files,
+    )
 
     years = sorted({year for _, year, variant, _, _ in raw_files(raw_dir(root_dir)) if variant == AVERAGE})
     if not years:
@@ -2145,7 +2242,11 @@ def _nightlights_check_fetched(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _nightlights_fingerprint_paths(root_dir) -> list[Path]:
-    from river_pollution_brazil.data.sources.nightlights.constants import DEFAULT_ADM2_OUTPUT_PATH, raw_dir, raw_files
+    from river_pollution_brazil.data.sources.nightlights.constants import (
+        DEFAULT_ADM2_OUTPUT_PATH,
+        raw_dir,
+        raw_files,
+    )
 
     return [*(path for path, *_ in raw_files(raw_dir(root_dir))), Path(root_dir) / DEFAULT_ADM2_OUTPUT_PATH]
 
@@ -2155,8 +2256,12 @@ def _nightlights_fingerprint_paths(root_dir) -> list[Path]:
 # --------------------------------------------------------------------------
 
 def _population_list_fetched(root_dir, force: bool = False) -> FetchListing:
-    from river_pollution_brazil.data.sources.population.constants import DEFAULT_POPULATION_RAW_FILENAME
-    from river_pollution_brazil.data.sources.population.constants import raw_dir as _population_raw_dir
+    from river_pollution_brazil.data.sources.population.constants import (
+        DEFAULT_POPULATION_RAW_FILENAME,
+    )
+    from river_pollution_brazil.data.sources.population.constants import (
+        raw_dir as _population_raw_dir,
+    )
 
     path = _population_raw_dir(root_dir) / DEFAULT_POPULATION_RAW_FILENAME
     present = 1 if path.exists() else 0
@@ -2168,8 +2273,12 @@ def _population_list_fetched(root_dir, force: bool = False) -> FetchListing:
 
 
 def _population_check_outputs(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.population.constants import DEFAULT_POPULATION_OUTPUT_FILENAME
-    from river_pollution_brazil.data.sources.population.constants import processed_dir as _population_processed_dir
+    from river_pollution_brazil.data.sources.population.constants import (
+        DEFAULT_POPULATION_OUTPUT_FILENAME,
+    )
+    from river_pollution_brazil.data.sources.population.constants import (
+        processed_dir as _population_processed_dir,
+    )
 
     def build_checks(frame):
         checks = [
@@ -2193,8 +2302,12 @@ def _population_check_outputs(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _population_check_fetched(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.population.constants import DEFAULT_POPULATION_RAW_FILENAME
-    from river_pollution_brazil.data.sources.population.constants import raw_dir as _population_raw_dir
+    from river_pollution_brazil.data.sources.population.constants import (
+        DEFAULT_POPULATION_RAW_FILENAME,
+    )
+    from river_pollution_brazil.data.sources.population.constants import (
+        raw_dir as _population_raw_dir,
+    )
 
     def build_checks(frame):
         return [
@@ -2208,9 +2321,16 @@ def _population_check_fetched(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _population_fingerprint_paths(root_dir) -> list[Path]:
-    from river_pollution_brazil.data.sources.population.constants import DEFAULT_POPULATION_OUTPUT_FILENAME, DEFAULT_POPULATION_RAW_FILENAME
-    from river_pollution_brazil.data.sources.population.constants import processed_dir as _population_processed_dir
-    from river_pollution_brazil.data.sources.population.constants import raw_dir as _population_raw_dir
+    from river_pollution_brazil.data.sources.population.constants import (
+        DEFAULT_POPULATION_OUTPUT_FILENAME,
+        DEFAULT_POPULATION_RAW_FILENAME,
+    )
+    from river_pollution_brazil.data.sources.population.constants import (
+        processed_dir as _population_processed_dir,
+    )
+    from river_pollution_brazil.data.sources.population.constants import (
+        raw_dir as _population_raw_dir,
+    )
 
     return [
         _population_raw_dir(root_dir) / DEFAULT_POPULATION_RAW_FILENAME,
@@ -2233,10 +2353,10 @@ _HEALTH_KNOWN_BATCH_TABLES = (
 
 def _health_output_files() -> tuple[str, ...]:
     from river_pollution_brazil.data.sources.health.constants import (
+        BIRTHS_FILENAME,
         HOSPITALIZATIONS_FILENAME,
         HOSPITALIZATIONS_ICD10_CHAPTER_FILENAME,
         HOSPITALIZATIONS_SELECTED_MORBIDITY_LIST_FILENAME,
-        BIRTHS_FILENAME,
         INFANT_DEATHS_FILENAME,
         MORTALITY_FILENAME,
     )
@@ -2253,8 +2373,8 @@ def _health_output_files() -> tuple[str, ...]:
 
 
 def _health_birth_outcome_files() -> set[str]:
-    from river_pollution_brazil.data.sources.health.fetch.datasus import BIRTH_COLUMN_OPTIONS
     from river_pollution_brazil.data.sources.health.constants import birth_outcome_filename
+    from river_pollution_brazil.data.sources.health.fetch.datasus import BIRTH_COLUMN_OPTIONS
 
     return {birth_outcome_filename(outcome) for outcome in BIRTH_COLUMN_OPTIONS}
 
@@ -2308,8 +2428,8 @@ _HEALTH_INFANT_DEATHS_REQUIRED_COLUMNS = ["mun_id", "year", "infant_deaths", "in
 
 
 def _health_list_fetched(root_dir, force: bool = False) -> FetchListing:
-    from river_pollution_brazil.data.sources.health.constants import HEALTH_DATASET_NAME
     from river_pollution_brazil.data.shared.batches import load_manifest
+    from river_pollution_brazil.data.sources.health.constants import HEALTH_DATASET_NAME
 
     present = 0
     expected = 0
@@ -2360,7 +2480,9 @@ def _health_check_outputs(root_dir) -> list[OutputArtifactCheck]:
                 )
         return checks
 
-    from river_pollution_brazil.data.sources.health.constants import processed_dir as _health_processed_dir
+    from river_pollution_brazil.data.sources.health.constants import (
+        processed_dir as _health_processed_dir,
+    )
 
     health_dir = _health_processed_dir(root_dir)
     return [
@@ -2386,8 +2508,8 @@ def _check_datasus_csv_parseable(path: Path) -> CheckResult:
 
 
 def _health_check_fetched(root_dir) -> list[OutputArtifactCheck]:
-    from river_pollution_brazil.data.sources.health.constants import HEALTH_DATASET_NAME
     from river_pollution_brazil.data.shared.batches import batch_table_dir, load_manifest
+    from river_pollution_brazil.data.sources.health.constants import HEALTH_DATASET_NAME
 
     artifacts: list[OutputArtifactCheck] = []
     for table_name in _HEALTH_KNOWN_BATCH_TABLES:
@@ -2418,10 +2540,11 @@ def _health_check_fetched(root_dir) -> list[OutputArtifactCheck]:
 
 
 def _health_fingerprint_paths(root_dir) -> list[Path]:
-    from river_pollution_brazil.data.sources.health.constants import HEALTH_DATASET_NAME
     from river_pollution_brazil.data.shared.batches import manifest_path
-
-    from river_pollution_brazil.data.sources.health.constants import processed_dir as _health_processed_dir
+    from river_pollution_brazil.data.sources.health.constants import HEALTH_DATASET_NAME
+    from river_pollution_brazil.data.sources.health.constants import (
+        processed_dir as _health_processed_dir,
+    )
 
     health_dir = _health_processed_dir(root_dir)
     manifest_paths = [Path(manifest_path(root_dir, HEALTH_DATASET_NAME, table_name)) for table_name in _HEALTH_KNOWN_BATCH_TABLES]

@@ -5,7 +5,12 @@ import pandas as pd
 import pytest
 from shapely.geometry import Point, box
 
-from river_pollution_brazil.data.sources.geology.constants import OTTO_GROUPS, UPSTREAM_COLUMNS, otto_column, upstream_count_column
+from river_pollution_brazil.data.sources.geology.constants import (
+    OTTO_GROUPS,
+    UPSTREAM_COLUMNS,
+    otto_column,
+    upstream_count_column,
+)
 from river_pollution_brazil.data.sources.geology.upstream import (
     assign_trench,
     load_occurrence_groups,

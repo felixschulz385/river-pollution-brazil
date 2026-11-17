@@ -8,6 +8,12 @@ import rioxarray as rxr
 from joblib import Parallel, delayed
 
 from river_pollution_brazil.data.shared.slurm import resolve_n_jobs
+from river_pollution_brazil.data.shared.spatial_tabular import (
+    crop_unique_counts,
+    deduplicate_drainage_polygons,
+    is_extent_mismatch_error,
+)
+from river_pollution_brazil.data.sources import river_network as rn_module
 
 from .constants import (
     DEFAULT_ASSEMBLY_LAND_COVER_PATH,
@@ -16,14 +22,7 @@ from .constants import (
     TRENCH_ID_COLUMN,
     YEAR_COLUMN,
 )
-from river_pollution_brazil.data.sources import river_network as rn_module
 from .schema import subclass_summary_id
-from river_pollution_brazil.data.shared.spatial_tabular import (
-    crop_unique_counts,
-    deduplicate_drainage_polygons,
-    is_extent_mismatch_error,
-)
-
 
 logger = logging.getLogger(__name__)
 
@@ -268,7 +267,6 @@ def process_year(
                     else:
                         n_errors += 1
                         logger.warning("Error cropping polygon %s: %s", trench_id, e)
-                    values, counts = np.array([]), np.array([])
 
                 if (idx + 1) % 100000 == 0:
                     logger.info(

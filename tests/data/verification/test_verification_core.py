@@ -4,7 +4,11 @@ import json
 
 from river_pollution_brazil.data.verification.checks import CheckResult
 from river_pollution_brazil.data.verification.core import Verification
-from river_pollution_brazil.data.verification.sources import FetchListing, OutputArtifactCheck, SourceAdapter
+from river_pollution_brazil.data.verification.sources import (
+    FetchListing,
+    OutputArtifactCheck,
+    SourceAdapter,
+)
 
 
 def _crashing_adapter(*, crash_in: str) -> SourceAdapter:

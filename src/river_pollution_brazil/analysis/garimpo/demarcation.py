@@ -31,7 +31,10 @@ from river_pollution_brazil.analysis.core.geography import legal_amazon, municip
 from river_pollution_brazil.analysis.core.panels import ROOT_DIR
 from river_pollution_brazil.data.sources.geology.constants import gpkg_path as geology_gpkg_path
 from river_pollution_brazil.data.sources.geology.preprocess import load_gold_occurrences
-from river_pollution_brazil.data.sources.protected_areas.constants import DEFAULT_TRENCHES_OUTPUT_PATH, INDIGENOUS
+from river_pollution_brazil.data.sources.protected_areas.constants import (
+    DEFAULT_TRENCHES_OUTPUT_PATH,
+    INDIGENOUS,
+)
 from river_pollution_brazil.data.sources.protected_areas.preprocess import load_protected_areas
 
 YEARS = (1985, 2019)

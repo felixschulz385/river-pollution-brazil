@@ -3,7 +3,6 @@ import logging
 
 from .core import Biomes
 
-
 logger = logging.getLogger(__name__)
 
 

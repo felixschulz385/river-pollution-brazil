@@ -6,7 +6,6 @@ from .build import write_dataset as _write_dataset
 from .constants import DEFAULT_CONFIG_PATH
 from .schema import get_dataset_config
 
-
 logger = logging.getLogger(__name__)
 
 

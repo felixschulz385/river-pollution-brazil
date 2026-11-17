@@ -6,13 +6,16 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from river_pollution_brazil.data.sources.river_network.constants import DRAINAGE_AREAS_FILENAME as _RIVER_NETWORK_DRAINAGE_AREAS_FILENAME
-from river_pollution_brazil.data.sources.river_network.constants import PROCESSED_DIR as _RIVER_NETWORK_PROCESSED_DIR
-from river_pollution_brazil.data.sources.sensor_data.constants import (
+from river_pollution_brazil.data.sources.river_network.constants import (
+    DRAINAGE_AREAS_FILENAME as _RIVER_NETWORK_DRAINAGE_AREAS_FILENAME,
+)
+from river_pollution_brazil.data.sources.river_network.constants import (
+    PROCESSED_DIR as _RIVER_NETWORK_PROCESSED_DIR,
+)
+from river_pollution_brazil.data.sources.sensor_data.constants import (  # noqa: F401 - re-exported
     DEFAULT_STATIONS_TRENCHES_PATH,
     DEFAULT_WATER_QUALITY_PATH,
 )
-
 
 MAPBIOMAS_COLLECTION = "collection_10"
 MAPBIOMAS_FILENAME_TEMPLATE = "brazil_coverage_{year}.tif"

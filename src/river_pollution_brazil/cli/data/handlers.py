@@ -95,7 +95,12 @@ def _submit_slurm(args: argparse.Namespace, job_key: str, log_dir: str, product:
     With a `--product` (e.g. land_cover's `mining`), the spec
     `<job_key>.<product>` is used when it exists, else `job_key`.
     """
-    from river_pollution_brazil.data.shared.slurm import SlurmJobSpecError, load_job_spec, render_sbatch_script, submit_job
+    from river_pollution_brazil.data.shared.slurm import (
+        SlurmJobSpecError,
+        load_job_spec,
+        render_sbatch_script,
+        submit_job,
+    )
 
     overrides = {name: getattr(args, f"slurm_{name}") for name in SLURM_OVERRIDES}
     spec = None

@@ -5,10 +5,16 @@ import pandas as pd
 import pytest
 from shapely.geometry import box
 
-from river_pollution_brazil.data.sources.enforcement.constants import PRIORITY_COLUMNS, priority_path
-from river_pollution_brazil.data.sources.enforcement.preprocess import build_priority_list, fold_name, priority_list_adm2
+from river_pollution_brazil.data.sources.enforcement.constants import (
+    PRIORITY_COLUMNS,
+    priority_path,
+)
+from river_pollution_brazil.data.sources.enforcement.preprocess import (
+    build_priority_list,
+    fold_name,
+    priority_list_adm2,
+)
 from river_pollution_brazil.data.verification.sources import _enforcement_priority_checks
-
 
 GADM = [
     ("Buritis", "1100452"),  # also a municipality in MG

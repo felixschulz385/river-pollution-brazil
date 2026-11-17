@@ -100,7 +100,7 @@ def test_assemble_adm2_upstream_bins_by_distance_like_land_cover(
 
     monkeypatch.setattr(assembly, "RiverNetwork", _FakeRiverNetwork)
 
-    result = assembly._assemble_adm2_upstream_duckdb(
+    assembly._assemble_adm2_upstream_duckdb(
         climate_path=climate_path,
         climate_columns=["2t"],
         river_network_path=str(tmp_path / "river_network"),

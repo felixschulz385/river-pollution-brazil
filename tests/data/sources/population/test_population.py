@@ -3,8 +3,6 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-import code
-
 from river_pollution_brazil.data.sources.population.preprocess import (
     normalize_age_group,
     normalize_text,

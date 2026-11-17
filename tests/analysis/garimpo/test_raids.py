@@ -8,7 +8,6 @@ import pytest
 
 from river_pollution_brazil.analysis.garimpo import raids as R
 
-
 RAIDED = {"150005": "2020-06-01", "150020": "2022-03-01"}
 
 

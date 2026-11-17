@@ -7,7 +7,11 @@ import pandas as pd
 from river_pollution_brazil.data.sources.biomes.constants import BRAZIL_PROJECTED_CRS
 from river_pollution_brazil.data.sources.biomes.preprocess import _load_adm2_boundaries
 from river_pollution_brazil.data.sources.land_cover.constants import derive_mun_id_from_adm2_id
-from river_pollution_brazil.data.sources.protected_areas.preprocess import covered_share, load_protected_areas, protected_mask
+from river_pollution_brazil.data.sources.protected_areas.preprocess import (
+    covered_share,
+    load_protected_areas,
+    protected_mask,
+)
 
 from .constants import (
     ADM2_COLUMNS,
@@ -31,7 +35,6 @@ from .constants import (
     TIN_UNEXPLOITED_COLUMN,
     gpkg_path,
 )
-
 
 logger = logging.getLogger(__name__)
 

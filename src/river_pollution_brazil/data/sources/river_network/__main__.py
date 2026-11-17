@@ -3,10 +3,9 @@ import logging
 
 from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_SIMPLIFIED_GADM_PATH
 
-from .core import RiverNetwork
 from .constants import DEFAULT_RAW_GPKG_PATH, PROCESSED_DIR
+from .core import RiverNetwork
 from .otto_basins import write_otto_basin_table
-
 
 logger = logging.getLogger(__name__)
 

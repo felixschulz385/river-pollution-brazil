@@ -11,11 +11,9 @@ the estimation frame used by `output/notebooks/health/02_analysis.ipynb`.
 from __future__ import annotations
 
 import numpy as np
-import pandas as pd
 
 from river_pollution_brazil.analysis.core import panels
 from river_pollution_brazil.analysis.pollution import model as pollution
-
 
 # --- Window -------------------------------------------------------------------
 

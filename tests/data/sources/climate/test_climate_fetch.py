@@ -8,25 +8,37 @@ import xarray as xr
 
 from river_pollution_brazil.cli.main import main as data_cli_main
 from river_pollution_brazil.data.sources.climate.core import Climate
-from river_pollution_brazil.data.sources.climate.fetch.common import ClimateCredentialsError, ERA5_YEARS, load_cds_credentials
 from river_pollution_brazil.data.sources.climate.fetch.common import (
+    ERA5_YEARS,
+    ClimateCredentialsError,
+    load_cds_credentials,
     load_download_manifest,
     manifest_path_for,
     retrieve_batched_dataset,
 )
 from river_pollution_brazil.data.sources.climate.fetch.era5_land_daily import (
     DATASET as DAILY_DATASET,
+)
+from river_pollution_brazil.data.sources.climate.fetch.era5_land_daily import (
     build_era5_land_daily_request,
     fetch_era5_land_daily,
 )
 from river_pollution_brazil.data.sources.climate.fetch.era5_land_hourly import (
     DATASET as HOURLY_DATASET,
+)
+from river_pollution_brazil.data.sources.climate.fetch.era5_land_hourly import (
     VARIABLES as HOURLY_VARIABLES,
+)
+from river_pollution_brazil.data.sources.climate.fetch.era5_land_hourly import (
     build_era5_land_hourly_boundary_request,
     build_era5_land_hourly_request,
     fetch_era5_land_hourly,
 )
-from river_pollution_brazil.data.sources.climate.fetch.verify import ERA5L_VALUE_RANGES, VerificationResult, verify_era5_grib_batch
+from river_pollution_brazil.data.sources.climate.fetch.verify import (
+    ERA5L_VALUE_RANGES,
+    VerificationResult,
+    verify_era5_grib_batch,
+)
 
 
 def _write_cdsapi(root: Path, contents: str) -> None:

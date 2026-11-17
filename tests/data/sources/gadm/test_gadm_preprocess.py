@@ -4,7 +4,11 @@ import geopandas as gpd
 import pyogrio
 from shapely.geometry import Point
 
-from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_ADM0_LAYER, DEFAULT_ADM2_LAYER, DEFAULT_SIMPLIFY_TOLERANCE
+from river_pollution_brazil.data.sources.gadm.constants import (
+    DEFAULT_ADM0_LAYER,
+    DEFAULT_ADM2_LAYER,
+    DEFAULT_SIMPLIFY_TOLERANCE,
+)
 from river_pollution_brazil.data.sources.gadm.preprocess import simplify_gadm
 
 

@@ -5,14 +5,23 @@ from __future__ import annotations
 import argparse
 import importlib
 
-from river_pollution_brazil.cli.common import add_config_arg, add_logging_args, add_slurm_arg, add_source_arg
+from river_pollution_brazil.cli.common import (
+    add_config_arg,
+    add_logging_args,
+    add_slurm_arg,
+    add_source_arg,
+)
 from river_pollution_brazil.cli.data import handlers
 from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
 
 
 def register(domains: argparse._SubParsersAction) -> None:
-    from river_pollution_brazil.data.assembly.__main__ import configure_parser as configure_assembly_parser
-    from river_pollution_brazil.data.verification.__main__ import configure_parser as configure_verification_parser
+    from river_pollution_brazil.data.assembly.__main__ import (
+        configure_parser as configure_assembly_parser,
+    )
+    from river_pollution_brazil.data.verification.__main__ import (
+        configure_parser as configure_verification_parser,
+    )
 
     data = domains.add_parser("data", help="data sources: list, fetch, preprocess, assemble, summary, verify")
     verbs = data.add_subparsers(dest="verb", metavar="VERB", required=True)

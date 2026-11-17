@@ -6,11 +6,23 @@ import pandas as pd
 from joblib import Parallel, delayed
 from tqdm import tqdm
 
+from river_pollution_brazil.data.shared.sensor_upstream import (
+    assign_distance_buckets,
+    bucket_label,
+    build_system_trench_lookup,
+    build_trench_system_position_lookup,
+    combine_station_upstream_distances,
+    normalize_network_frame,
+    resolve_upstream_trench_distances,
+    shift_upstream_distances,
+    validate_network_index_tables,
+)
 from river_pollution_brazil.data.shared.slurm import resolve_n_jobs
+from river_pollution_brazil.data.sources import river_network as rn_module
 
 from .constants import (
-    ADM2_ASSEMBLY_VARIANT,
     ADJUSTED_DISTANCE_COLUMN,
+    ADM2_ASSEMBLY_VARIANT,
     ASSEMBLY_VARIANTS,
     BUCKET_COUNT_COLUMN,
     BUCKET_REACHABLE_COUNT_COLUMN,
@@ -34,25 +46,12 @@ from .constants import (
     UPSTREAM_DISTANCE_COLUMN,
     YEAR_COLUMN,
 )
-from river_pollution_brazil.data.sources import river_network as rn_module
 from .schema import (
     build_trench_length_lookup,
     land_cover_assembly_columns,
     land_cover_feature_stem,
     validate_required_columns,
 )
-from river_pollution_brazil.data.shared.sensor_upstream import (
-    assign_distance_buckets,
-    bucket_label,
-    build_system_trench_lookup,
-    build_trench_system_position_lookup,
-    combine_station_upstream_distances,
-    normalize_network_frame,
-    resolve_upstream_trench_distances,
-    shift_upstream_distances,
-    validate_network_index_tables,
-)
-
 
 logger = logging.getLogger(__name__)
 

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from river_pollution_brazil.data.shared.paths import processed_dir, raw_dir as _shared_raw_dir, source_root
-
+from river_pollution_brazil.data.shared.paths import processed_dir, source_root
+from river_pollution_brazil.data.shared.paths import raw_dir as _shared_raw_dir
 
 # IBAMA Fiscalização open data (`dadosabertos.ibama.gov.br`, CKAN). The portal
 # blocks requests from outside Brazil, so the files are downloaded by hand and

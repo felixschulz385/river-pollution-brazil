@@ -36,15 +36,23 @@ import numpy as np
 import pandas as pd
 
 from river_pollution_brazil.analysis.core.defaults import CLUSTER, FE, PRICE, STATE_YEAR_FE
-from river_pollution_brazil.analysis.core.estimation import estimate, event_study as _event_study, interaction
-from river_pollution_brazil.analysis.core.estimation import run_table as _run_table, term_row
+from river_pollution_brazil.analysis.core.estimation import estimate, interaction, term_row
+from river_pollution_brazil.analysis.core.estimation import event_study as _event_study
+from river_pollution_brazil.analysis.core.estimation import run_table as _run_table
 from river_pollution_brazil.analysis.core.geography import RORAIMA
 from river_pollution_brazil.analysis.core.inference import permutation_p
 from river_pollution_brazil.analysis.core.panels import ROOT_DIR
 from river_pollution_brazil.analysis.garimpo import frame as F
 from river_pollution_brazil.analysis.garimpo.frame import (
-    ALL_GOLD_EXPOSURE, DEPOSITS, IGD, PRICE_CONTROL, TIN_IGD, YEARS,
-    add_price_control, estimation_rows, laundering_frame,
+    ALL_GOLD_EXPOSURE,
+    DEPOSITS,
+    IGD,
+    PRICE_CONTROL,
+    TIN_IGD,
+    YEARS,
+    add_price_control,
+    estimation_rows,
+    laundering_frame,
 )
 from river_pollution_brazil.data.sources.mining.constants import DEFAULT_MONTHLY_OUTPUT_PATH
 

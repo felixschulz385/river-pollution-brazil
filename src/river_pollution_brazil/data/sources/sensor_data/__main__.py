@@ -3,7 +3,6 @@ import logging
 
 from .core import SensorData
 
-
 logger = logging.getLogger(__name__)
 
 

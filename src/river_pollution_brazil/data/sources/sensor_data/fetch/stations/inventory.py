@@ -2,10 +2,13 @@ import logging
 import time
 from xml.etree import ElementTree as ET
 
-import pandas as pd
 import geopandas as gpd
+import pandas as pd
 import requests
 
+from ...constants import (
+    ensure_water_quality_dirs,
+)
 from ..database import (
     RAW_STATIONS_TABLE,
     STATIONS_TABLE,
@@ -13,10 +16,6 @@ from ..database import (
     table_exists,
     write_geodataframe_table,
 )
-from ...constants import (
-    ensure_water_quality_dirs,
-)
-
 
 logger = logging.getLogger(__name__)
 

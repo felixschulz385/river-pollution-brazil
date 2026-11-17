@@ -1,7 +1,12 @@
 from pathlib import Path
 
 from river_pollution_brazil.data.shared.paths import processed_dir
-from .schema import ASSEMBLED_SENSOR_DATA_PARQUET, STATIONS_TRENCHES_PARQUET, WATER_QUALITY_CLEANING_SUBDIR
+
+from .schema import (
+    ASSEMBLED_SENSOR_DATA_PARQUET,
+    STATIONS_TRENCHES_PARQUET,
+    WATER_QUALITY_CLEANING_SUBDIR,
+)
 
 # Downloaded station archive .zip files live in their own subfolder of raw/,
 # separate from the sensor_data.duckdb/sensor_downloads.duckdb files that

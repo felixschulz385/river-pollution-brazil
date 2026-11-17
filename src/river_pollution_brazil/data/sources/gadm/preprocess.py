@@ -11,7 +11,6 @@ from .constants import (
     RAW_GADM_PATH,
 )
 
-
 logger = logging.getLogger(__name__)
 
 

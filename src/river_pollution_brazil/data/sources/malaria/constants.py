@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from river_pollution_brazil.data.shared.paths import processed_dir, raw_dir as _shared_raw_dir, source_root
-
+from river_pollution_brazil.data.shared.paths import processed_dir, source_root
+from river_pollution_brazil.data.shared.paths import raw_dir as _shared_raw_dir
 
 # SIVEP-Malária notifications 2004-2024, record level (Saldanha, CC BY 4.0).
 # Coded fields are stored as their labels (e.g. `cod_ocup` "Garimpagem").

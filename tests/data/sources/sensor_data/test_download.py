@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import pandas as pd
 from selenium.common.exceptions import InvalidSessionIdException
 
 from river_pollution_brazil.data.sources.sensor_data.fetch.data import download as download_module

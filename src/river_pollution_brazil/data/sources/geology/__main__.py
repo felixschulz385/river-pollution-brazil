@@ -4,7 +4,6 @@ import logging
 from .constants import ADM2_PRODUCT, PRODUCTS, UPSTREAM_PRODUCT
 from .core import Geology
 
-
 logger = logging.getLogger(__name__)
 
 

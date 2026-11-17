@@ -11,13 +11,14 @@ from river_pollution_brazil.data.sources.sensor_data.fetch.database import (
     read_geodataframe_table,
     write_geodataframe_table,
 )
-from river_pollution_brazil.data.sources.sensor_data.fetch.stations import inventory as inventory_module
+from river_pollution_brazil.data.sources.sensor_data.fetch.stations import (
+    inventory as inventory_module,
+)
 from river_pollution_brazil.data.sources.sensor_data.fetch.stations.inventory import (
     fetch_station_inventory,
     filter_station_inventory,
     preprocess_station_inventory,
 )
-
 
 _SAMPLE_INVENTORY_XML = b"""<?xml version="1.0" encoding="utf-8"?>
 <NewDataSet>

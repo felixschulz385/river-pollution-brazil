@@ -1,11 +1,13 @@
 import argparse
 import logging
 
+from river_pollution_brazil.data.sources.river_network.constants import (
+    PROCESSED_DIR as RIVER_NETWORK_PROCESSED_DIR,
+)
+
 from .constants import ADM2_ASSEMBLY_VARIANT, ASSEMBLY_VARIANTS, LAND_COVER_PRODUCT, PRODUCTS
 from .core import LandCover
 from .preprocess import configure_logging
-from river_pollution_brazil.data.sources.river_network.constants import PROCESSED_DIR as RIVER_NETWORK_PROCESSED_DIR
-
 
 logger = logging.getLogger(__name__)
 

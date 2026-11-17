@@ -5,7 +5,11 @@ import pandas as pd
 import pytest
 
 from river_pollution_brazil.data.sources.commodity_prices.constants import PINK_SHEET_SHEET
-from river_pollution_brazil.data.sources.commodity_prices.preprocess import gold_price_tables, monthly_exchange_rate, read_pink_sheet_gold
+from river_pollution_brazil.data.sources.commodity_prices.preprocess import (
+    gold_price_tables,
+    monthly_exchange_rate,
+    read_pink_sheet_gold,
+)
 
 
 def test_read_pink_sheet_gold_finds_the_column_below_the_title_block(tmp_path):

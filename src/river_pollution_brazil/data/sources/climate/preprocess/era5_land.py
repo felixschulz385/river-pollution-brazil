@@ -1,15 +1,15 @@
 from __future__ import annotations
 
 import atexit
-import os
+import gc
 import json
 import logging
-from pathlib import Path
+import os
 import pickle
 import re
-import gc
 import shutil
 import tempfile
+from pathlib import Path
 from time import sleep
 
 import dask
@@ -22,8 +22,10 @@ import rioxarray  # noqa: F401
 import xarray as xr
 from joblib import Parallel, delayed
 
+from river_pollution_brazil.data.shared.spatial_tabular import deduplicate_drainage_polygons
+from river_pollution_brazil.data.sources.river_network import RiverNetwork
+
 from ..constants import (
-    BOUNDARY_HOURS,
     BRAZIL_UTC_OFFSET_HOURS,
     DATE_COLUMN,
     DEFAULT_ERA5_LAND_STORE_PATH,
@@ -38,17 +40,13 @@ from ..constants import (
 )
 from ..fetch.common import (
     _timestamp,
+    _wait_for_lock_release,
     _worker_wait,
     climate_file_lock,
     load_download_manifest,
     lock_path_for,
     manifest_path_for,
-    _wait_for_lock_release,
-    write_download_manifest,
 )
-from river_pollution_brazil.data.sources.river_network import RiverNetwork
-from river_pollution_brazil.data.shared.spatial_tabular import deduplicate_drainage_polygons
-
 
 logger = logging.getLogger(__name__)
 

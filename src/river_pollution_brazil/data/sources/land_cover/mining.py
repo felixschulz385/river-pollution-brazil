@@ -18,10 +18,12 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from river_pollution_brazil.data.shared.sensor_upstream import INV_SQRT_DISTANCE_KERNEL, bucket_kernel_weights
+from river_pollution_brazil.data.shared.sensor_upstream import (
+    INV_SQRT_DISTANCE_KERNEL,
+    bucket_kernel_weights,
+)
 
 from .constants import LAND_COVER_COMPOSITION_BUCKET_MAP
-
 
 MINING_DATADIR = "data/land_cover/raw/mapbiomas11_mining"
 MINING_TILES_DIR = "data/land_cover/raw/mapbiomas11_mining_tiles"

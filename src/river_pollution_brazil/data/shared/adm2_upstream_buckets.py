@@ -41,7 +41,6 @@ from river_pollution_brazil.data.shared.sensor_upstream import (
 )
 from river_pollution_brazil.data.shared.spatial_tabular import deduplicate_drainage_polygons
 
-
 logger = logging.getLogger(__name__)
 
 UPSTREAM_DISTANCE_COLUMN = "upstream_distance"

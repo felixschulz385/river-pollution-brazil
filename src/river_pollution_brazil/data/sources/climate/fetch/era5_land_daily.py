@@ -2,7 +2,6 @@ from ..constants import BRAZIL_UTC_OFFSET_HOURS, ERA5_LAND_SUBTYPE_DATASETS
 from .common import ERA5_AREA, days_in_month, retrieve_yearly_dataset_in_monthly_batches
 from .verify import verify_era5_grib_batch
 
-
 DATASET = ERA5_LAND_SUBTYPE_DATASETS["era5_land_daily"]
 VARIABLES = [
     "2m_temperature",

@@ -6,7 +6,6 @@ from river_pollution_brazil.config import settings
 from .constants import SOURCES
 from .core import Verification
 
-
 logger = logging.getLogger(__name__)
 
 STATUS_STYLES = {

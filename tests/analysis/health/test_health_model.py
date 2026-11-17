@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from river_pollution_brazil.analysis.health import model as H
 from river_pollution_brazil.analysis.core import panels
+from river_pollution_brazil.analysis.health import model as H
 
 
 def _upstream(mun_ids, value, suffix=""):

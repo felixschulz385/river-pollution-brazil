@@ -30,11 +30,19 @@ clusters and the wild-cluster bootstrap.
 from __future__ import annotations
 
 from river_pollution_brazil.analysis.core.defaults import CLUSTER, FE, STATE_YEAR_FE
-from river_pollution_brazil.analysis.core.estimation import estimate, interaction, run_table as _run_table, term_row
+from river_pollution_brazil.analysis.core.estimation import estimate, interaction, term_row
+from river_pollution_brazil.analysis.core.estimation import run_table as _run_table
 from river_pollution_brazil.analysis.core.geography import RORAIMA
 from river_pollution_brazil.analysis.garimpo import shift as G
-from river_pollution_brazil.analysis.garimpo.frame import C11_YEARS, PRICE_CONTROL, PRESENCE, YEARS, add_price_control, enforcement_frame
-from river_pollution_brazil.analysis.garimpo.frame import estimation_rows
+from river_pollution_brazil.analysis.garimpo.frame import (
+    C11_YEARS,
+    PRESENCE,
+    PRICE_CONTROL,
+    YEARS,
+    add_price_control,
+    enforcement_frame,
+    estimation_rows,
+)
 
 CLIMATE_YEARS = (2000, 2024)
 SAMPLE = "garimpo_municipality"

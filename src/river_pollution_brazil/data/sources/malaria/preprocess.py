@@ -32,7 +32,6 @@ from .constants import (
     year_path,
 )
 
-
 logger = logging.getLogger(__name__)
 
 

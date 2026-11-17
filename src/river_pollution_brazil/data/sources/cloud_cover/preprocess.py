@@ -7,7 +7,6 @@ import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pyogrio
@@ -20,8 +19,8 @@ from .constants import (
     ALERT_ADM2_COLUMNS,
     ALERT_FIELDS,
     ALERT_GROUPS,
-    ALERTS_FIRST_MONTH,
     ALERT_MONTH_COLUMNS,
+    ALERTS_FIRST_MONTH,
     AREA_CRS,
     CLOUD_ADM2_COLUMNS,
     CLOUD_IMPUTED_COLUMN,
@@ -49,7 +48,6 @@ from .constants import (
     layer_crs,
     replication_path,
 )
-
 
 logger = logging.getLogger(__name__)
 

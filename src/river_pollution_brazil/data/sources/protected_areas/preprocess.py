@@ -2,8 +2,8 @@ import logging
 from pathlib import Path
 
 import geopandas as gpd
-import shapely
 import pandas as pd
+import shapely
 
 from river_pollution_brazil.data.sources.biomes.constants import BRAZIL_PROJECTED_CRS
 from river_pollution_brazil.data.sources.biomes.preprocess import _load_adm2_boundaries
@@ -35,7 +35,6 @@ from .constants import (
     gpkg_path,
     layer_name,
 )
-
 
 logger = logging.getLogger(__name__)
 
@@ -259,7 +258,10 @@ def trench_overlaps(areas, drainage):
 def build_trench_overlaps(root_dir=".", areas_path=None, drainage_path=None, output_path=None):
     """Write the share of each trench's drainage polygon inside each area (the `trenches` product)."""
     from river_pollution_brazil.data.shared.spatial_tabular import deduplicate_drainage_polygons
-    from river_pollution_brazil.data.sources.river_network.constants import DRAINAGE_AREAS_FILENAME, PROCESSED_DIR
+    from river_pollution_brazil.data.sources.river_network.constants import (
+        DRAINAGE_AREAS_FILENAME,
+        PROCESSED_DIR,
+    )
 
     areas = load_protected_areas(root_dir, areas_path)
     drainage_path = Path(root_dir) / (drainage_path or Path(PROCESSED_DIR) / DRAINAGE_AREAS_FILENAME)

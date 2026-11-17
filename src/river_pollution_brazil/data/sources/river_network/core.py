@@ -55,6 +55,7 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
 
+from river_pollution_brazil.data.shared.sensor_upstream import sparse_row
 from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_SIMPLIFIED_GADM_PATH
 from river_pollution_brazil.data.sources.land_cover.constants import non_municipality_adm2_mask
 
@@ -83,8 +84,6 @@ from .constants import (
     UPSTREAM_NODE_INDEX_COLUMN,
 )
 from .otto_basins import write_otto_basin_table
-from river_pollution_brazil.data.shared.sensor_upstream import sparse_row
-
 
 logger = logging.getLogger(__name__)
 

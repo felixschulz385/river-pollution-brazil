@@ -4,8 +4,8 @@ import zipfile
 import requests
 
 from river_pollution_brazil.data.shared.batches import atomic_write_bytes
-from .constants import BIOMES_ARCHIVE_URL, archive_path, raw_dir
 
+from .constants import BIOMES_ARCHIVE_URL, archive_path, raw_dir
 
 logger = logging.getLogger(__name__)
 

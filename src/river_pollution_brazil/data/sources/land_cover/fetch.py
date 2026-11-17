@@ -6,7 +6,6 @@ import requests
 
 from .constants import MAPBIOMAS_COVERAGE_URL_TEMPLATE, MAPBIOMAS_FILENAME_TEMPLATE, MAPBIOMAS_YEARS
 
-
 logger = logging.getLogger(__name__)
 
 

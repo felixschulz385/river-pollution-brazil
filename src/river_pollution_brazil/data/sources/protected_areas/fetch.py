@@ -7,7 +7,6 @@ import requests
 
 from .constants import FIELDS, LAYERS, WFS_URL, gpkg_path, layer_name
 
-
 logger = logging.getLogger(__name__)
 
 

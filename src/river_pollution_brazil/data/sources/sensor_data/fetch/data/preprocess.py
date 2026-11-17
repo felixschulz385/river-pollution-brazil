@@ -27,17 +27,17 @@ except ImportError:
     def tqdm(iterable=None, *args, **kwargs):
         return _TqdmFallback(iterable, *args, **kwargs)
 
-from ..database import (
-    RAW_ARCHIVES_TABLE,
-    SENSOR_ARCHIVE_FILES_TABLE,
-    append_dataframe_table,
-    write_dataframe_table,
-)
 from ...constants import (
     ensure_water_quality_dirs,
     get_archives_dir,
     get_download_log_database_path,
     get_sensor_database_path,
+)
+from ..database import (
+    RAW_ARCHIVES_TABLE,
+    SENSOR_ARCHIVE_FILES_TABLE,
+    append_dataframe_table,
+    write_dataframe_table,
 )
 from .access_reader import read_archive_payload
 

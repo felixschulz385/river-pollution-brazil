@@ -9,7 +9,10 @@ import pytest
 pf = pytest.importorskip("pyfixest")
 pytest.importorskip("wildboottest")
 
-from river_pollution_brazil.analysis.core.inference import poisson_score_bootstrap, wild_cluster_bootstrap
+from river_pollution_brazil.analysis.core.inference import (  # noqa: E402 - after the skips
+    poisson_score_bootstrap,
+    wild_cluster_bootstrap,
+)
 
 
 def _panel(effect=0.0, n_basins=30, stations_per_basin=4, samples=12, seed=0):

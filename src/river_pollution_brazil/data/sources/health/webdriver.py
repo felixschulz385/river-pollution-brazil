@@ -1,4 +1,6 @@
-from river_pollution_brazil.data.shared.webdriver import create_chrome_driver as _create_chrome_driver
+from river_pollution_brazil.data.shared.webdriver import (
+    create_chrome_driver as _create_chrome_driver,
+)
 
 
 def create_chrome_driver(headless=False, download_dir=None):

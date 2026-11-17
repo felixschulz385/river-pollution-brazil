@@ -12,10 +12,16 @@ import numpy as np
 import pandas as pd
 
 from river_pollution_brazil.config import settings
-from river_pollution_brazil.data.sources.land_cover.composition import compute_kernel_weighted_composition
-from river_pollution_brazil.data.sources.land_cover.constants import LAND_COVER_COMPOSITION_BUCKET_MAP
-from river_pollution_brazil.data.sources.land_cover.mining import MINING_ADM2_UPSTREAM_PATH, compute_mining_composition
-
+from river_pollution_brazil.data.sources.land_cover.composition import (
+    compute_kernel_weighted_composition,
+)
+from river_pollution_brazil.data.sources.land_cover.constants import (
+    LAND_COVER_COMPOSITION_BUCKET_MAP,
+)
+from river_pollution_brazil.data.sources.land_cover.mining import (
+    MINING_ADM2_UPSTREAM_PATH,
+    compute_mining_composition,
+)
 
 # The data root (the directory holding `data/`), from the unified config.
 ROOT_DIR = settings.load().root_dir

@@ -31,7 +31,6 @@ from .constants import (
     TRENCHES_FILENAME,
 )
 
-
 logger = logging.getLogger(__name__)
 
 OTTO_BASIN_LEVELS = (1, 2, 3, 4, 5, 6)

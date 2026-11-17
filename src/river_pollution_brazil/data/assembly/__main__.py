@@ -6,7 +6,6 @@ from river_pollution_brazil.config import settings
 from .constants import DEFAULT_CONFIG_PATH
 from .core import Assembly
 
-
 logger = logging.getLogger(__name__)
 
 

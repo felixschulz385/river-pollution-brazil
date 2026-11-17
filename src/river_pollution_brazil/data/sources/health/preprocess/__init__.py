@@ -17,7 +17,9 @@ def __getattr__(name):
 
         return _preprocess_mortality_age_tables
     if name == "preprocess_hospitalization_tables":
-        from .preprocess import preprocess_hospitalization_tables as _preprocess_hospitalization_tables
+        from .preprocess import (
+            preprocess_hospitalization_tables as _preprocess_hospitalization_tables,
+        )
 
         return _preprocess_hospitalization_tables
     if name == "preprocess_birth_outcome_tables":

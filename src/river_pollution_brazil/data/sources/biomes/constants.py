@@ -2,9 +2,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from river_pollution_brazil.data.shared.paths import processed_dir, raw_dir as _shared_raw_dir, source_root
-from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_SIMPLIFIED_GADM_PATH as DEFAULT_GADM_PATH
-
+from river_pollution_brazil.data.shared.paths import processed_dir, source_root
+from river_pollution_brazil.data.shared.paths import raw_dir as _shared_raw_dir
+from river_pollution_brazil.data.sources.gadm.constants import (  # noqa: F401 - re-exported
+    DEFAULT_SIMPLIFIED_GADM_PATH as DEFAULT_GADM_PATH,
+)
 
 BIOMES_ARCHIVE_URL = (
     "https://geoftp.ibge.gov.br/informacoes_ambientais/estudos_ambientais/biomas/"

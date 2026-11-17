@@ -3,7 +3,6 @@ import logging
 
 from .core import Mining
 
-
 logger = logging.getLogger(__name__)
 
 

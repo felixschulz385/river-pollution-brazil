@@ -2,8 +2,13 @@ from __future__ import annotations
 
 import pandas as pd
 
-from river_pollution_brazil.data.sources.sensor_data.fetch.data.station_selection import load_queryable_stations
-from river_pollution_brazil.data.sources.sensor_data.fetch.database import STATIONS_TABLE, write_dataframe_table
+from river_pollution_brazil.data.sources.sensor_data.fetch.data.station_selection import (
+    load_queryable_stations,
+)
+from river_pollution_brazil.data.sources.sensor_data.fetch.database import (
+    STATIONS_TABLE,
+    write_dataframe_table,
+)
 
 
 def test_load_queryable_stations_sources_codes_from_stations_table_alone(tmp_path):

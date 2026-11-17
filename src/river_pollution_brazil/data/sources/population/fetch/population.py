@@ -5,7 +5,6 @@ from pathlib import Path
 from ..constants import DEFAULT_POPULATION_RAW_FILENAME
 from ..constants import raw_dir as _raw_dir
 
-
 POPULATION_QUERY = """
 SELECT
     dados.ano AS ano,

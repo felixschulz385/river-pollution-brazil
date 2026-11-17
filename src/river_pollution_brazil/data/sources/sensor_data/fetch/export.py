@@ -7,7 +7,6 @@ files written here, not the DuckDB tables directly.
 
 from __future__ import annotations
 
-from .database import STATIONS_TABLE, read_dataframe_table, read_geodataframe_table, table_exists
 from ..constants import ensure_water_quality_dirs, get_raw_dir
 from ..schema import (
     RAW_STATIONS_PARQUET,
@@ -16,6 +15,7 @@ from ..schema import (
     STREAMFLOW_SOURCE_TABLES,
     WATER_QUALITY_SOURCE_TABLES,
 )
+from .database import STATIONS_TABLE, read_dataframe_table, read_geodataframe_table, table_exists
 
 
 def _first_available_table(root_dir: str, table_names) -> str:

@@ -3,7 +3,6 @@ import logging
 
 from .core import Nightlights
 
-
 logger = logging.getLogger(__name__)
 
 

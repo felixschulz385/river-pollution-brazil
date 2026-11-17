@@ -8,10 +8,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from river_pollution_brazil.data.sources.enforcement.constants import ADM2_COLUMNS, RECORD_COLUMNS, snapshot_path
+from river_pollution_brazil.data.sources.enforcement.constants import (
+    ADM2_COLUMNS,
+    RECORD_COLUMNS,
+    snapshot_path,
+)
 from river_pollution_brazil.data.sources.enforcement.preprocess import build_enforcement
-from river_pollution_brazil.data.verification.sources import _enforcement_adm2_checks, _enforcement_record_checks
-
+from river_pollution_brazil.data.verification.sources import (
+    _enforcement_adm2_checks,
+    _enforcement_record_checks,
+)
 
 FINE_HEADER = [
     "SEQ_AUTO_INFRACAO", "NUM_AUTO_INFRACAO", "SER_AUTO_INFRACAO", "SIT_CANCELADO", "DAT_HORA_AUTO_INFRACAO",

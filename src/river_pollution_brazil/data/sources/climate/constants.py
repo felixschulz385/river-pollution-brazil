@@ -1,14 +1,13 @@
-from pathlib import Path
-
 import numpy as np
 
 from river_pollution_brazil.data.shared.paths import processed_dir, raw_dir
-from river_pollution_brazil.data.sources.river_network.constants import PROCESSED_DIR as _RIVER_NETWORK_PROCESSED_DIR
-from river_pollution_brazil.data.sources.sensor_data.constants import (
+from river_pollution_brazil.data.sources.river_network.constants import (
+    PROCESSED_DIR as _RIVER_NETWORK_PROCESSED_DIR,
+)
+from river_pollution_brazil.data.sources.sensor_data.constants import (  # noqa: F401 - re-exported
     DEFAULT_STATIONS_TRENCHES_PATH,
     DEFAULT_WATER_QUALITY_PATH,
 )
-
 
 TRENCH_ID_COLUMN = "trench_id"
 DATE_COLUMN = "date"

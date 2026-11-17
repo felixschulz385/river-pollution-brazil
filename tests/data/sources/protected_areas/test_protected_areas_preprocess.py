@@ -8,14 +8,17 @@ import pytest
 from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Point, Polygon, box
 
 from river_pollution_brazil.data.sources.protected_areas import preprocess
-from river_pollution_brazil.data.sources.protected_areas.constants import AREA_COLUMNS, ADM2_COLUMNS
-from river_pollution_brazil.data.sources.protected_areas.preprocess import build_protected_areas, protected_mask, trench_overlaps
+from river_pollution_brazil.data.sources.protected_areas.constants import ADM2_COLUMNS, AREA_COLUMNS
+from river_pollution_brazil.data.sources.protected_areas.preprocess import (
+    build_protected_areas,
+    protected_mask,
+    trench_overlaps,
+)
 from river_pollution_brazil.data.verification.sources import (
     _protected_area_checks,
     _protected_areas_adm2_checks,
     _protected_areas_trench_checks,
 )
-
 
 LAYERS = {"conservation_unit": ("ws:conservation_units_legal_amazon", "ws:conservation_units_amazon_biome")}
 

@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-
 # All pipeline data sources this module can verify. Order matters for the
 # summary table's default row order. `gadm` is a shared, manually-placed
 # input (not owned by any one source) read directly by river_network,

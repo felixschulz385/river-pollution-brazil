@@ -5,7 +5,11 @@ import hashlib
 import pytest
 
 from river_pollution_brazil.data.sources.malaria import fetch as fetch_module
-from river_pollution_brazil.data.sources.malaria.constants import METADATA_FILENAMES, YEAR_FILENAME_TEMPLATE, raw_dir
+from river_pollution_brazil.data.sources.malaria.constants import (
+    METADATA_FILENAMES,
+    YEAR_FILENAME_TEMPLATE,
+    raw_dir,
+)
 
 CONTENT = b"sivep-bytes" * 200
 
@@ -84,7 +88,11 @@ def _fake_preliminary_get(md5s, calls):
 
 
 def test_preliminary_fetch_writes_a_dated_snapshot_once_per_record_version(tmp_path, monkeypatch):
-    from river_pollution_brazil.data.sources.malaria.constants import PRELIMINARY_YEARS, preliminary_snapshot, year_path
+    from river_pollution_brazil.data.sources.malaria.constants import (
+        PRELIMINARY_YEARS,
+        preliminary_snapshot,
+        year_path,
+    )
 
     calls = []
     md5 = hashlib.md5(CONTENT).hexdigest()

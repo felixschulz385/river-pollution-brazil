@@ -5,9 +5,17 @@ import zipfile
 import pandas as pd
 import pytest
 
-from river_pollution_brazil.data.sources.mining.constants import ADM2_COLUMNS, DEFAULT_MONTHLY_OUTPUT_PATH, MONTHLY_COLUMNS, scm_archive_path
+from river_pollution_brazil.data.sources.mining.constants import (
+    ADM2_COLUMNS,
+    DEFAULT_MONTHLY_OUTPUT_PATH,
+    MONTHLY_COLUMNS,
+    scm_archive_path,
+)
 from river_pollution_brazil.data.sources.mining.preprocess import build_adm2_permits
-from river_pollution_brazil.data.verification.sources import _mining_monthly_checks, _mining_permit_checks
+from river_pollution_brazil.data.verification.sources import (
+    _mining_monthly_checks,
+    _mining_permit_checks,
+)
 
 
 def _write_archive(path):

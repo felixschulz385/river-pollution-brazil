@@ -1,6 +1,9 @@
 import duckdb
 
-from river_pollution_brazil.data.shared.sensor_upstream import INV_SQRT_DISTANCE_KERNEL, bucket_kernel_weights
+from river_pollution_brazil.data.shared.sensor_upstream import (
+    INV_SQRT_DISTANCE_KERNEL,
+    bucket_kernel_weights,
+)
 
 from .constants import (
     LAND_COVER_ALR_CLASSES,

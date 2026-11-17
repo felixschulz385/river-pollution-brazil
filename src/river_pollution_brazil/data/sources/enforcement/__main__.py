@@ -4,7 +4,6 @@ import logging
 from .constants import IBAMA_PRODUCT, PRIORITY_PRODUCT, PRODUCTS
 from .core import Enforcement
 
-
 logger = logging.getLogger(__name__)
 
 

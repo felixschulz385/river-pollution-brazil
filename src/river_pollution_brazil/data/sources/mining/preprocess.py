@@ -3,7 +3,6 @@ import logging
 import zipfile
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from .constants import (
@@ -30,7 +29,6 @@ from .constants import (
     measure_column,
     scm_archive_path,
 )
-
 
 logger = logging.getLogger(__name__)
 

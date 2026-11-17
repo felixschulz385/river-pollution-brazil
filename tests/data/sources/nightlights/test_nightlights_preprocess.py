@@ -14,7 +14,6 @@ from river_pollution_brazil.data.sources.nightlights.constants import ADM2_COLUM
 from river_pollution_brazil.data.sources.nightlights.preprocess import build_nightlights
 from river_pollution_brazil.data.verification.sources import _nightlights_adm2_checks
 
-
 PIXEL = 0.01
 TRANSFORM = from_origin(-56.5, -4.5, PIXEL, PIXEL)
 SHAPE = (200, 300)  # -56.5 to -53.5, -6.5 to -4.5

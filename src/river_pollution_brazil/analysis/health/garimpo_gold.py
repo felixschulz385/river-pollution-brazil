@@ -32,7 +32,6 @@ from river_pollution_brazil.analysis.core.defaults import BOOT_REPS, CLUSTER
 from river_pollution_brazil.analysis.core.inference import poisson_score_bootstrap
 from river_pollution_brazil.analysis.health import model as H
 
-
 GOLD_RADII = (50, H.MAX_UPSTREAM_KM)
 # C11 mining groups (`land_cover.mining.MINING_GROUPS`); all but garimpo gold
 # enter as one "other mining" control.

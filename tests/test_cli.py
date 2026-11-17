@@ -92,7 +92,11 @@ def test_preprocess_passes_through_silently_once_prerequisites_are_satisfied(tmp
     from shapely.geometry import Point
 
     from river_pollution_brazil.data.sources.biomes.constants import archive_path
-    from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_ADM0_LAYER, DEFAULT_ADM2_LAYER, DEFAULT_SIMPLIFIED_GADM_PATH
+    from river_pollution_brazil.data.sources.gadm.constants import (
+        DEFAULT_ADM0_LAYER,
+        DEFAULT_ADM2_LAYER,
+        DEFAULT_SIMPLIFIED_GADM_PATH,
+    )
     from river_pollution_brazil.data.sources.sensor_data.constants import get_raw_dir
     from river_pollution_brazil.data.sources.sensor_data.schema import RAW_STATIONS_PARQUET
 

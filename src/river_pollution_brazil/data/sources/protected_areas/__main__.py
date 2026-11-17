@@ -4,7 +4,6 @@ import logging
 from .constants import AREAS_PRODUCT, PRODUCTS, TRENCHES_PRODUCT
 from .core import ProtectedAreas
 
-
 logger = logging.getLogger(__name__)
 
 

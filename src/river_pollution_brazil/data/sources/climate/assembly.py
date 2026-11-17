@@ -1,22 +1,43 @@
 import logging
 import os
-from pathlib import Path
 import shutil
 import tempfile
 import threading
+from pathlib import Path
 
 import duckdb
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
+import river_pollution_brazil.data.sources.river_network as rn_module
+from river_pollution_brazil.data.shared.adm2_upstream_buckets import (
+    build_adm2_upstream_bucket_table,
+)
 from river_pollution_brazil.data.shared.paths import scratch_root
+from river_pollution_brazil.data.shared.sensor_upstream import (
+    BUCKET_INTERSECTS_ADM2_COLUMN,
+    assign_distance_buckets,
+    bucket_label,
+    build_system_trench_lookup,
+    build_trench_system_position_lookup,
+    combine_station_upstream_distances,
+    normalize_network_frame,
+    prepare_entity_links,
+    prepare_observation_targets,
+    resolve_upstream_trench_distances,
+    shift_upstream_distances,
+    validate_network_index_tables,
+)
 from river_pollution_brazil.data.shared.slurm import resolve_n_jobs
+from river_pollution_brazil.data.sources.land_cover.schema import (
+    build_trench_length_lookup as _build_trench_length_lookup,
+)
+from river_pollution_brazil.data.sources.river_network import RiverNetwork
 
 from .constants import (
     ADJUSTED_DISTANCE_COLUMN,
     ADM2_ID_COLUMN,
-    ADM2_UPSTREAM_YEARLY_VARIANT,
     CLIMATE_ASSEMBLE_VARIANTS,
     CLIMATE_VARIABLE_COLUMN,
     DATE_COLUMN,
@@ -43,25 +64,6 @@ from .schema import (
     ANNUAL_MIN_VARIABLES,
     SENSOR_WINDOW_LABELS,
 )
-from river_pollution_brazil.data.sources.land_cover.schema import build_trench_length_lookup as _build_trench_length_lookup
-from river_pollution_brazil.data.sources.river_network import RiverNetwork
-import river_pollution_brazil.data.sources.river_network as rn_module
-from river_pollution_brazil.data.shared.adm2_upstream_buckets import build_adm2_upstream_bucket_table
-from river_pollution_brazil.data.shared.sensor_upstream import (
-    BUCKET_INTERSECTS_ADM2_COLUMN,
-    assign_distance_buckets,
-    bucket_label,
-    build_system_trench_lookup,
-    build_trench_system_position_lookup,
-    combine_station_upstream_distances,
-    normalize_network_frame,
-    prepare_entity_links,
-    prepare_observation_targets,
-    resolve_upstream_trench_distances,
-    shift_upstream_distances,
-    validate_network_index_tables,
-)
-
 
 logger = logging.getLogger(__name__)
 

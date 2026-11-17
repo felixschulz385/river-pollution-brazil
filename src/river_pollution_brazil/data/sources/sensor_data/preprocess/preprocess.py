@@ -2,8 +2,6 @@ import json
 import logging
 
 from ..constants import get_raw_dir, get_water_quality_cleaning_dir
-from .clean import clean_measurement_values, resolve_measurement_columns
-from .rename import rename_portuguese_fields
 from ..schema import (
     ASSEMBLED_SENSOR_DATA_PARQUET,
     AUXILIARY_WATER_QUALITY_COLUMNS,
@@ -27,6 +25,8 @@ from ..schema import (
     STREAMFLOW_SUSPICIOUS_CONSTANT_RUN_DAYS,
     TRANSFORMATION_RECOMMENDATIONS_JSON,
 )
+from .clean import clean_measurement_values, resolve_measurement_columns
+from .rename import rename_portuguese_fields
 
 logger = logging.getLogger(__name__)
 

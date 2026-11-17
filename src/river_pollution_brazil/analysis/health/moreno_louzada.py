@@ -24,8 +24,15 @@ import pandas as pd
 from scipy import stats
 
 from river_pollution_brazil.analysis.core import panels
-from river_pollution_brazil.analysis.core.defaults import CLUSTER, FE, PRICE, PRICE_USD, STATE_YEAR_FE
-from river_pollution_brazil.analysis.core.estimation import estimate, interaction, run_table as _run_table, term_row
+from river_pollution_brazil.analysis.core.defaults import (
+    CLUSTER,
+    FE,
+    PRICE,
+    PRICE_USD,
+    STATE_YEAR_FE,
+)
+from river_pollution_brazil.analysis.core.estimation import estimate, interaction, term_row
+from river_pollution_brazil.analysis.core.estimation import run_table as _run_table
 from river_pollution_brazil.analysis.core.geography import legal_amazon, upstream_municipalities
 from river_pollution_brazil.analysis.core.inference import price_exposure_se, random_walk_p
 

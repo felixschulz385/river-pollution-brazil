@@ -7,8 +7,14 @@ import pandas as pd
 import pytest
 
 from river_pollution_brazil.analysis.core.defaults import CLUSTER
-from river_pollution_brazil.analysis.core.estimation import event_study, interaction, run_table, stacked_event_study, term_row
-from river_pollution_brazil.analysis.core.estimation import estimate
+from river_pollution_brazil.analysis.core.estimation import (
+    estimate,
+    event_study,
+    interaction,
+    run_table,
+    stacked_event_study,
+    term_row,
+)
 
 
 def _panel(n=40, years=range(2010, 2021), seed=0):

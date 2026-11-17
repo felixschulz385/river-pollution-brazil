@@ -14,7 +14,6 @@ import pandas as pd
 
 from river_pollution_brazil.analysis.core import panels
 
-
 # --- Sample -------------------------------------------------------------------
 
 # A station identifies a land-cover effect under station FE only with enough

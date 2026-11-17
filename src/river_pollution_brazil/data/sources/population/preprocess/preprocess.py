@@ -6,10 +6,11 @@ from pathlib import Path
 
 import pandas as pd
 
+from river_pollution_brazil.data.sources.land_cover.constants import derive_mun_id_from_adm2_id
+
 from ..constants import DEFAULT_POPULATION_OUTPUT_FILENAME, DEFAULT_POPULATION_RAW_FILENAME
 from ..constants import processed_dir as _processed_dir
 from ..constants import raw_dir as _raw_dir
-from river_pollution_brazil.data.sources.land_cover.constants import derive_mun_id_from_adm2_id
 
 
 def normalize_text(value: str) -> str:

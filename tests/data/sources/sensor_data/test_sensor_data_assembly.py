@@ -9,9 +9,9 @@ from shapely.geometry import LineString, Point, Polygon
 
 from river_pollution_brazil.data.sources.sensor_data.preprocess import assembly as assembly_module
 from river_pollution_brazil.data.sources.sensor_data.preprocess.assembly import (
+    DATE_COLUMN,
     DISCHARGE_COLUMN,
     STATION_CODE_COLUMN,
-    DATE_COLUMN,
     _aggregate_streamflow_matches,
     _filter_stations_to_brazil,
     _join_stations_to_trenches,

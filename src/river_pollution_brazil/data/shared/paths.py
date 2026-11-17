@@ -10,7 +10,6 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-
 # Bulky, disposable working files (DuckDB spill, Parquet part files, ...) go
 # here rather than the system temp dir. On the cluster a job's cwd is the
 # project directory and ``scratch_nobackup`` there is the large, fast,

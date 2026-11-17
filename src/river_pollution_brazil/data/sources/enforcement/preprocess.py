@@ -9,6 +9,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from river_pollution_brazil.data.sources.gadm.constants import (
+    DEFAULT_ADM2_LAYER,
+    DEFAULT_SIMPLIFIED_GADM_PATH,
+)
+
 from .constants import (
     ACTION_MEASURES,
     ACTIONS,
@@ -41,8 +46,6 @@ from .constants import (
     priority_path,
     snapshot_path,
 )
-from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_ADM2_LAYER, DEFAULT_SIMPLIFIED_GADM_PATH
-
 
 logger = logging.getLogger(__name__)
 

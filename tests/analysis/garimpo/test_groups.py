@@ -34,7 +34,10 @@ def _frame(n_municipalities=60, years=range(2000, 2025), seed=11):
     frame = pd.DataFrame(rows).sort_values(["mun_id", "year"]).reset_index(drop=True)
     dry = P.deficit(frame, "local_tp")
     dry_lag = dry.groupby(frame["mun_id"]).shift().fillna(0.0)
-    noise = lambda: rng.normal(0, 0.1, len(frame))
+
+    def noise():
+        return rng.normal(0, 0.1, len(frame))
+
     site = frame["garimpo_site"]
     frame["log1p_garimpo_local"] = site * (2.0 + 0.3 * dry_lag + 0.2 * dry + noise())
     frame["log1p_garimpo_incoming"] = site * (2.0 + 0.5 * frame[L.DEPOSITS] * frame[L.PRICE] + 0.2 * dry + noise())

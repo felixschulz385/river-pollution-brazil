@@ -39,7 +39,11 @@ import numpy as np
 import pandas as pd
 
 from river_pollution_brazil.analysis.core.estimation import estimate, stacked_event_study
-from river_pollution_brazil.analysis.core.geography import borders, legal_amazon, municipality_boundaries
+from river_pollution_brazil.analysis.core.geography import (
+    borders,
+    legal_amazon,
+    municipality_boundaries,
+)
 from river_pollution_brazil.analysis.core.panels import ROOT_DIR
 from river_pollution_brazil.data.sources.enforcement.constants import DEFAULT_RECORDS_OUTPUT_PATH
 from river_pollution_brazil.data.sources.malaria.constants import DEFAULT_MONTHLY_OUTPUT_PATH

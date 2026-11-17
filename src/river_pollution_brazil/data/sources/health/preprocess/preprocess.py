@@ -1,13 +1,19 @@
+import csv
 import logging
 import os
-import csv
 import unicodedata
 
 import pandas as pd
 from pandas.api.types import is_numeric_dtype
+
 from river_pollution_brazil.data.shared.batches import load_manifest
-from river_pollution_brazil.data.sources.health.fetch.datasus import SIH_CHANNEL_METRICS, SIH_SELECTED_MORBIDITY_CHANNELS
-from river_pollution_brazil.data.sources.health.fetch.datasus import SIH_ALL_METRICS_KEY, tabnet_year_from_code
+from river_pollution_brazil.data.sources.health.fetch.datasus import (
+    SIH_ALL_METRICS_KEY,
+    SIH_CHANNEL_METRICS,
+    SIH_SELECTED_MORBIDITY_CHANNELS,
+    tabnet_year_from_code,
+)
+
 from ..constants import (
     BIRTHS_FILENAME,
     HEALTH_DATASET_NAME,

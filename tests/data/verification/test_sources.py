@@ -3,11 +3,9 @@ from __future__ import annotations
 import json
 
 import pandas as pd
-import pytest
 
 from river_pollution_brazil.data.sources.sensor_data.schema import ASSEMBLED_SENSOR_DATA_PARQUET
 from river_pollution_brazil.data.verification.sources import SOURCE_ADAPTERS
-
 
 # --------------------------------------------------------------------------
 # river_network
@@ -104,7 +102,10 @@ def test_river_network_check_fetched_valid_gpkg(tmp_path):
     import geopandas as gpd
     from shapely.geometry import Point
 
-    from river_pollution_brazil.data.sources.river_network.constants import DEFAULT_RAW_GPKG_PATH, DEFAULT_RAW_GPKG_TRENCHES_LAYER
+    from river_pollution_brazil.data.sources.river_network.constants import (
+        DEFAULT_RAW_GPKG_PATH,
+        DEFAULT_RAW_GPKG_TRENCHES_LAYER,
+    )
 
     gpkg_path = tmp_path / DEFAULT_RAW_GPKG_PATH
     gpkg_path.parent.mkdir(parents=True, exist_ok=True)
@@ -171,7 +172,11 @@ def test_gadm_check_outputs_valid_simplified_file_is_ok(tmp_path):
     import geopandas as gpd
     from shapely.geometry import Point
 
-    from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_ADM0_LAYER, DEFAULT_ADM2_LAYER, DEFAULT_SIMPLIFIED_GADM_PATH
+    from river_pollution_brazil.data.sources.gadm.constants import (
+        DEFAULT_ADM0_LAYER,
+        DEFAULT_ADM2_LAYER,
+        DEFAULT_SIMPLIFIED_GADM_PATH,
+    )
 
     gadm_path = tmp_path / DEFAULT_SIMPLIFIED_GADM_PATH
     gadm_path.parent.mkdir(parents=True, exist_ok=True)
@@ -557,7 +562,11 @@ def test_sensor_data_check_fetched_valid_raw_exports_and_archive(tmp_path):
     import zipfile
 
     import geopandas as gpd
-    from river_pollution_brazil.data.sources.sensor_data.constants import get_archives_dir, get_raw_dir
+
+    from river_pollution_brazil.data.sources.sensor_data.constants import (
+        get_archives_dir,
+        get_raw_dir,
+    )
     from river_pollution_brazil.data.sources.sensor_data.schema import (
         RAW_STATIONS_PARQUET,
         RAW_STREAMFLOW_PARQUET,
@@ -860,7 +869,9 @@ def test_population_check_fetched_valid_raw_columns(tmp_path):
     """The raw parquet keeps the BigQuery query's original (Portuguese)
     column names -- these are renamed only during preprocessing, so
     check_fetched must check the raw names, not the final output's."""
-    from river_pollution_brazil.data.sources.population.constants import raw_dir as _population_raw_dir
+    from river_pollution_brazil.data.sources.population.constants import (
+        raw_dir as _population_raw_dir,
+    )
 
     raw_dir = _population_raw_dir(tmp_path)
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -884,7 +895,9 @@ def test_population_check_fetched_valid_raw_columns(tmp_path):
 
 
 def test_population_check_fetched_flags_negative_populacao(tmp_path):
-    from river_pollution_brazil.data.sources.population.constants import raw_dir as _population_raw_dir
+    from river_pollution_brazil.data.sources.population.constants import (
+        raw_dir as _population_raw_dir,
+    )
 
     raw_dir = _population_raw_dir(tmp_path)
     raw_dir.mkdir(parents=True, exist_ok=True)

@@ -5,8 +5,10 @@ from pathlib import Path
 import pandas as pd
 
 from river_pollution_brazil.data.sources.malaria.constants import year_path
-from river_pollution_brazil.data.sources.malaria.preprocess import build_malaria_panels, municipality_ids
-
+from river_pollution_brazil.data.sources.malaria.preprocess import (
+    build_malaria_panels,
+    municipality_ids,
+)
 
 ITAITUBA, JACAREACANGA, BOA_VISTA, ALTO_ALEGRE = 150360, 150375, 140010, 140005
 

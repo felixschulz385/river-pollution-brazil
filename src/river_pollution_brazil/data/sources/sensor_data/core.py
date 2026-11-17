@@ -1,4 +1,6 @@
-from river_pollution_brazil.data.sources.river_network.constants import PROCESSED_DIR as RIVER_NETWORK_PROCESSED_DIR
+from river_pollution_brazil.data.sources.river_network.constants import (
+    PROCESSED_DIR as RIVER_NETWORK_PROCESSED_DIR,
+)
 
 
 class SensorData:

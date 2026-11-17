@@ -4,7 +4,6 @@ import logging
 from .constants import ALERTS_PRODUCT, CLOUDS_PRODUCT, PRODUCTS
 from .core import CloudCover
 
-
 logger = logging.getLogger(__name__)
 
 

@@ -6,7 +6,6 @@ import requests
 
 from .constants import OCCURRENCE_FIELDS, SGB_LAYERS, SGB_REST_URL, gpkg_path
 
-
 logger = logging.getLogger(__name__)
 
 

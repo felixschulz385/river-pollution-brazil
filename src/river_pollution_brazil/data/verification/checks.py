@@ -109,7 +109,9 @@ def check_file_nonempty(path: Path, *, min_size_bytes: int = 1, name: str = "fil
 
 def check_zip_integrity(path: Path, *, name: str = "zip_integrity") -> CheckResult:
     """Fail if `path` isn't a structurally intact ZIP archive."""
-    from river_pollution_brazil.data.sources.sensor_data.fetch.data.download import _is_parseable_zip
+    from river_pollution_brazil.data.sources.sensor_data.fetch.data.download import (
+        _is_parseable_zip,
+    )
 
     ok = _is_parseable_zip(path)
     return CheckResult(name=name, ok=ok, message="Valid ZIP archive." if ok else "Not a parseable ZIP archive.")
