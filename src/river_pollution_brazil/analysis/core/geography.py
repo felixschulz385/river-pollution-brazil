@@ -8,15 +8,15 @@ from pathlib import Path
 import geopandas as gpd
 import numpy as np
 
-from river_pollution_brazil.analysis.core.panels import PROJECT_ROOT
+from river_pollution_brazil.analysis.core.panels import ROOT_DIR
 from river_pollution_brazil.data.sources.biomes.constants import BRAZIL_PROJECTED_CRS
 from river_pollution_brazil.data.sources.biomes.preprocess import _load_adm2_boundaries
 from river_pollution_brazil.data.sources.geology.upstream import municipality_otto_basins, pfafstetter_upstream
 from river_pollution_brazil.data.sources.land_cover.constants import derive_mun_id_from_adm2_id
 
-GADM_PATH = PROJECT_ROOT / "data" / "gadm" / "raw" / "gadm41_BRA.gpkg"
+GADM_PATH = ROOT_DIR / "data" / "gadm" / "raw" / "gadm41_BRA.gpkg"
 GADM_LAYER, GADM_ID_COLUMN = "ADM_ADM_2", "CC_2"
-RIVER_NETWORK_PATH = PROJECT_ROOT / "data" / "river_network" / "processed"
+RIVER_NETWORK_PATH = ROOT_DIR / "data" / "river_network" / "processed"
 
 # The Legal Amazon: eight states in full and Maranhão west of 44°W (IBGE counts
 # a municipality any part of which lies west of the meridian: 181 of 217).
@@ -37,7 +37,7 @@ def legal_amazon(path=GADM_PATH):
     return set(mun_id[state.isin(LEGAL_AMAZON_STATES) | (state.eq(MARANHAO) & west)])
 
 
-def municipality_boundaries(root_dir=PROJECT_ROOT):
+def municipality_boundaries(root_dir=ROOT_DIR):
     """The simplified GADM municipality polygons with `adm2_id` and `mun_id`."""
     boundaries = _load_adm2_boundaries(Path(root_dir))
     boundaries["mun_id"] = boundaries["adm2_id"].map(derive_mun_id_from_adm2_id)

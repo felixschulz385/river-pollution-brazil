@@ -84,7 +84,7 @@ Other notebooks:
 
 `src/river_pollution_brazil/analysis/core/` holds what the arms share:
 - `panels.py`: panel loaders (restricted to the 1985–2024 exposure window) and variable
-  groups derived from `setup/assembly_datasets.yaml`, including the health column
+  groups derived from the `datasets` of the unified config, including the health column
   groups; `ring_land_cover()` recomputes land cover from a subset of the 25 km rings
   (sensor or ADM2).
 - `defaults.py`: Otto-3 clustering, the municipality-year FE, bootstrap draws and seed,

@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import logging
 
+from river_pollution_brazil.config.settings import DEFAULT_CONFIG_PATH
+
 
 def setup_logging(level: str = "INFO", debug: bool = False) -> None:
     """Configure root logging once for CLI and batch execution."""
@@ -24,6 +26,10 @@ def add_logging_args(parser: argparse.ArgumentParser) -> None:
         help="Logging level (default: INFO).",
     )
     parser.add_argument("--debug", action="store_true", help="Shorthand for --log-level DEBUG.")
+
+
+def add_config_arg(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--config", default=str(DEFAULT_CONFIG_PATH), help="The unified configuration file.")
 
 
 def add_source_arg(parser: argparse.ArgumentParser, choices: list[str]) -> None:

@@ -14,11 +14,11 @@ river_pollution_brazil data assemble   --dataset <id> --slurm
 
 `--slurm` renders and submits an `sbatch` job whose body is the same
 command minus `--slurm`. Resource specs (partition/time/mem/cpus/conda env)
-live in `setup/slurm_jobs.yaml`, keyed by `<source>.<verb>[.<phase>]`.
+live in `orchestration/configs/slurm_jobs.yaml`, keyed by `<source>.<verb>[.<phase>]`.
 
 The remaining scripts in this directory are unrelated to `river_pollution_brazil data`:
 `execute_notebook.sh` executes analysis notebooks in place
-(`sbatch setup/slurm_scripts/execute_notebook.sh <notebook.ipynb> [...]`);
+(`sbatch orchestration/scripts/execute_notebook.sh <notebook.ipynb> [...]`);
 `vscode-server.sh` starts a dev server. `compute_extraction_matrices.sh`,
 `compute_reachability_graph.sh`, `extract_drainage_polygons.sh`, and
 `fix_drainage_polygons.sh` are orphaned/non-functional legacy scripts, kept

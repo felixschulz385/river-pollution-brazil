@@ -178,3 +178,13 @@ def test_fetch_of_a_manual_source_exits_with_one():
     from river_pollution_brazil.cli.main import main
 
     assert main(["data", "fetch", "--source", "gadm", "--skip-dependency-check"]) == 1
+
+
+def test_config_sets_the_data_root_of_a_command(tmp_path):
+    config = tmp_path / "project.yaml"
+    config.write_text(f"root_dir: {tmp_path / 'root'}\n")
+
+    result = _run_cli(["data", "verify", "--source", "assembly", "--config", str(config)])
+
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / "root" / "data" / "assembly" / ".verification.json").exists()

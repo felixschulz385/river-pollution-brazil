@@ -1,6 +1,8 @@
 import argparse
 import logging
 
+from river_pollution_brazil.config import settings
+
 from .constants import SOURCES
 from .core import Verification
 
@@ -31,7 +33,8 @@ def configure_parser(parser, include_action=True):
     """Add verification CLI arguments to ``parser``."""
     if include_action:
         parser.add_argument("action", choices=["verify", "summary"])
-    parser.add_argument("--root-dir", default=".")
+    parser.add_argument("--root-dir", default=None, help="Override the config's root_dir for this run.")
+    parser.add_argument("--config", default=str(settings.DEFAULT_CONFIG_PATH), help="The unified configuration file.")
     parser.add_argument("--source", default=None, choices=list(SOURCES))
     parser.add_argument("--force", action="store_true")
     return parser
@@ -164,7 +167,7 @@ def _render_table(reports):
 
     # assembly isn't a fetch source -- it's the final join step consuming the
     # other 7, and its "fetched" number means "declared upstream source files
-    # present" (setup/assembly_datasets.yaml), not raw ingestion. Keeping it
+    # present" (the unified config's `datasets`), not raw ingestion. Keeping it
     # in the same table as e.g. climate's GRIB-file completeness conflates
     # two different things, so it gets its own table below.
     assembly_reports = {name: report for name, report in reports.items() if name == "assembly"}
@@ -190,14 +193,14 @@ def _render_table(reports):
                 fetched_column="Upstream sources present/expected",
                 show_stage=False,
                 show_fetch_columns=False,
-                caption="Rolls up completeness of setup/assembly_datasets.yaml's declared upstream source paths, not raw fetched files.",
+                caption="Rolls up completeness of the declared upstream source paths of the assembly datasets, not raw fetched files.",
             )
         )
 
 
 def run(args):
     """Execute the requested verification action for parsed ``args``."""
-    agent = Verification(root_dir=args.root_dir)
+    agent = Verification(root_dir=settings.load(args.config, root_dir=args.root_dir).root_dir)
     if args.action == "verify":
         reports = agent.verify(source=args.source, force=args.force)
         for name, report in reports.items():

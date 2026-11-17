@@ -72,8 +72,8 @@ PIPELINE_DEPENDENCIES: dict[tuple[str, str], StagePrerequisites] = {
 ASSEMBLY_NODE = "assembly"
 
 
-def assembly_prerequisites(root_dir: str = ".") -> StagePrerequisites:
-    """Derive assembly's prerequisite sources from `setup/assembly_datasets.yaml`.
+def assembly_prerequisites(root_dir: str = ".", config_path: str | Path | None = None) -> StagePrerequisites:
+    """Derive assembly's prerequisite sources from the config's `datasets` (default: the unified config).
 
     Every source name that appears as a `data/<source>/...` path prefix among
     the config's declared source paths is required to be preprocessed --
@@ -87,7 +87,7 @@ def assembly_prerequisites(root_dir: str = ".") -> StagePrerequisites:
     from river_pollution_brazil.data.assembly.constants import DEFAULT_CONFIG_PATH
     from river_pollution_brazil.data.assembly.schema import load_assembly_config
 
-    config_path = Path(root_dir) / DEFAULT_CONFIG_PATH
+    config_path = Path(config_path or DEFAULT_CONFIG_PATH)
     if not config_path.exists():
         return StagePrerequisites()
     try:
@@ -105,9 +105,9 @@ def assembly_prerequisites(root_dir: str = ".") -> StagePrerequisites:
     return StagePrerequisites(requires_preprocessed=tuple(sorted(referenced)))
 
 
-def _prerequisites_for(source: str, verb: str, root_dir: str) -> StagePrerequisites:
+def _prerequisites_for(source: str, verb: str, root_dir: str, config_path=None) -> StagePrerequisites:
     if source == ASSEMBLY_NODE:
-        return assembly_prerequisites(root_dir)
+        return assembly_prerequisites(root_dir, config_path)
     return PIPELINE_DEPENDENCIES.get((source, verb), StagePrerequisites())
 
 
@@ -133,7 +133,7 @@ def _self_fetch_problem(source: str, root_dir: str, verification) -> str | None:
     return f"'{source}' has no raw data present locally -- it must be placed manually (see readme.md)."
 
 
-def unmet_prerequisites(source: str, verb: str, root_dir: str = ".") -> list[str]:
+def unmet_prerequisites(source: str, verb: str, root_dir: str = ".", config_path=None) -> list[str]:
     """Human-readable descriptions of everything blocking `(source, verb)`."""
     from river_pollution_brazil.data.verification.core import Verification
 
@@ -145,7 +145,7 @@ def unmet_prerequisites(source: str, verb: str, root_dir: str = ".") -> list[str
         if self_problem is not None:
             problems.append(self_problem)
 
-    prereqs = _prerequisites_for(source, verb, root_dir)
+    prereqs = _prerequisites_for(source, verb, root_dir, config_path)
     prereq_names = set(prereqs.requires_fetched) | set(prereqs.requires_preprocessed)
     reports = {name: verification.verify(source=name)[name] for name in prereq_names}
 
@@ -164,7 +164,7 @@ def unmet_prerequisites(source: str, verb: str, root_dir: str = ".") -> list[str
     return problems
 
 
-def build_chain(source: str, verb: str, root_dir: str = ".") -> list[tuple[str, str]]:
+def build_chain(source: str, verb: str, root_dir: str = ".", config_path=None) -> list[tuple[str, str]]:
     """A topologically-ordered `[(source, verb), ...]` run plan ending with
     `(source, verb)` itself, covering every transitively unmet prerequisite.
 
@@ -194,7 +194,7 @@ def build_chain(source: str, verb: str, root_dir: str = ".") -> list[tuple[str, 
                     raise ValueError(self_problem)
                 resolve(node_source, "fetch", next_path)
 
-        prereqs = _prerequisites_for(node_source, node_verb, root_dir)
+        prereqs = _prerequisites_for(node_source, node_verb, root_dir, config_path)
         for name in prereqs.requires_fetched:
             report = verification.verify(source=name)[name]
             if report.fetch_status != "not_present_locally":

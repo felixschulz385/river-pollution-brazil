@@ -2,9 +2,8 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
-from pathlib import Path
 
-import yaml
+from river_pollution_brazil.config import settings
 
 from .constants import (
     ASSEMBLY_MODES,
@@ -179,8 +178,7 @@ def _parse_dataset(raw_dataset):
 
 def load_assembly_config(config_path):
     """Parse the assembly datasets config file into `AssemblyDataset` records."""
-    with open(Path(config_path)) as config_file:
-        raw_config = yaml.safe_load(config_file) or {}
+    raw_config = settings.read(config_path)
     raw_datasets = raw_config.get("datasets", [])
     datasets = [_parse_dataset(raw_dataset) for raw_dataset in raw_datasets]
     id_counts = Counter(dataset.id for dataset in datasets)

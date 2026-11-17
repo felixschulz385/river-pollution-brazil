@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib
 
-from river_pollution_brazil.cli.common import add_logging_args, add_slurm_arg, add_source_arg
+from river_pollution_brazil.cli.common import add_config_arg, add_logging_args, add_slurm_arg, add_source_arg
 from river_pollution_brazil.cli.data import handlers
 from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
 
@@ -33,6 +33,7 @@ def register(domains: argparse._SubParsersAction) -> None:
         epilog="--source and --slurm must precede source-specific flags.",
     )
     add_source_arg(fetch, sorted(SOURCE_REGISTRY))
+    add_config_arg(fetch)
     add_slurm_arg(fetch)
     _add_dependency_flags(fetch)
     add_logging_args(fetch)
@@ -50,6 +51,7 @@ def register(domains: argparse._SubParsersAction) -> None:
         default=None,
         help="For sources with a two-stage preprocess: raw extraction vs. roll-up into upstream panels.",
     )
+    add_config_arg(preprocess)
     add_slurm_arg(preprocess)
     _add_dependency_flags(preprocess)
     add_logging_args(preprocess)

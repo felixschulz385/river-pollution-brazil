@@ -40,7 +40,7 @@ from river_pollution_brazil.analysis.core.estimation import estimate, event_stud
 from river_pollution_brazil.analysis.core.estimation import run_table as _run_table, term_row
 from river_pollution_brazil.analysis.core.geography import RORAIMA
 from river_pollution_brazil.analysis.core.inference import permutation_p
-from river_pollution_brazil.analysis.core.panels import PROJECT_ROOT
+from river_pollution_brazil.analysis.core.panels import ROOT_DIR
 from river_pollution_brazil.analysis.garimpo import frame as F
 from river_pollution_brazil.analysis.garimpo.frame import (
     ALL_GOLD_EXPOSURE, DEPOSITS, IGD, PRICE_CONTROL, TIN_IGD, YEARS,
@@ -201,7 +201,7 @@ def sample_table(frame):
 
 def quarterly_requests(frame, path=None, quarters=QUARTERS):
     """Municipality x quarter gold PLG requests (zeros filled) for `frame`'s municipalities, with their exposures."""
-    path = path or PROJECT_ROOT / DEFAULT_MONTHLY_OUTPUT_PATH
+    path = path or ROOT_DIR / DEFAULT_MONTHLY_OUTPUT_PATH
     monthly = pd.read_parquet(path, columns=["mun_id", "month", "plg_requests_gold"])
     municipalities = frame.drop_duplicates("mun_id").set_index("mun_id")[
         [*EXPOSURES, TIN_IGD, DEPOSITS, ALL_GOLD_EXPOSURE, CLUSTER]

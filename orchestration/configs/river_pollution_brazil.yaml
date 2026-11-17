@@ -1,4 +1,13 @@
-# Declares analysis-ready output datasets built by `river_pollution_brazil.data.assembly`.
+# The unified configuration, read once by `river_pollution_brazil.config.settings.load`.
+# Every `river_pollution_brazil data` verb reads it through `--config` (default: this
+# file). Per-machine values go in river_pollution_brazil.local.yaml next to it
+# (git-ignored, applied on top; see the .example file).
+
+# The directory holding `data/` (and `scratch_nobackup/`), relative to the project
+# root unless absolute. `--root-dir` overrides it for one run.
+root_dir: .
+
+# `datasets`: the analysis-ready output datasets built by `river_pollution_brazil data assemble`.
 #
 # Each dataset lists the final table's `index` columns and, per source, the
 # join keys used to attach that source plus the variables pulled from it.

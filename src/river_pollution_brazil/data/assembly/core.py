@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 
 from .build import assemble_dataset as _assemble_dataset
 from .build import write_dataset as _write_dataset
@@ -27,6 +28,7 @@ class Assembly:
             resolved_config_path,
         )
         merged = _assemble_dataset(dataset_config, root_dir=self.root_dir)
-        resolved_output_path = output_path or dataset_config.output_path
+        # The config's output path is under the data root; an explicit one is taken as given.
+        resolved_output_path = output_path or Path(self.root_dir) / dataset_config.output_path
         _write_dataset(merged, resolved_output_path)
         return merged

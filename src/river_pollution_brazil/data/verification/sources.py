@@ -2437,7 +2437,7 @@ def _load_assembly_datasets_safe(root_dir):
     from river_pollution_brazil.data.assembly.constants import DEFAULT_CONFIG_PATH
     from river_pollution_brazil.data.assembly.schema import load_assembly_config
 
-    config_path = Path(root_dir) / DEFAULT_CONFIG_PATH
+    config_path = Path(DEFAULT_CONFIG_PATH)
     if not config_path.exists():
         return config_path, None, None
     try:

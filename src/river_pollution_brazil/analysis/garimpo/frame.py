@@ -157,7 +157,7 @@ def standardised(values):
     return (values - values.mean()) / values.std()
 
 
-def enforcement_frame(path=None, last_year=LAST_YEAR, root_dir=panels.PROJECT_ROOT):
+def enforcement_frame(path=None, last_year=LAST_YEAR, root_dir=panels.ROOT_DIR):
     """`laundering_frame` with enforcement presence, the extra outcomes, groups and FE keys, extended to
     `last_year` (`extend_frame`)."""
     frame = laundering_frame(path)
@@ -223,7 +223,7 @@ def extension_rows(frame, tables, price, last_year=LAST_YEAR):
     return rows
 
 
-def extend_frame(frame, last_year=LAST_YEAR, root_dir=panels.PROJECT_ROOT):
+def extend_frame(frame, last_year=LAST_YEAR, root_dir=panels.ROOT_DIR):
     """The frame with `extension_rows` appended from the processed tables (no-op if it already reaches
     `last_year`)."""
     if frame["year"].max() >= last_year:

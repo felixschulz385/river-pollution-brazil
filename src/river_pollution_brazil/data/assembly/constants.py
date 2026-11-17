@@ -1,8 +1,11 @@
+from river_pollution_brazil.config import settings
+
 SENSOR_MODE = "sensor"
 ADM2_MODE = "adm2"
 ASSEMBLY_MODES = (SENSOR_MODE, ADM2_MODE)
 
-DEFAULT_CONFIG_PATH = "setup/assembly_datasets.yaml"
+# The unified config, whose `datasets` block declares what `data assemble` builds.
+DEFAULT_CONFIG_PATH = str(settings.DEFAULT_CONFIG_PATH)
 
 LAND_COVER_BUCKETED_SOURCE_TYPE = "land_cover_bucketed"
 # Same long bucket schema, read from the C11 mining-substances aggregate and

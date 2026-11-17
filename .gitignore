@@ -55,3 +55,6 @@ setup/miniforge3/*
 **/scratch
 scratch_nobackup/
 src/river_pollution_brazil/data/output/manual_*/
+
+# Per-machine configuration (orchestration/configs/*.local.yaml.example is tracked)
+*.local.yaml

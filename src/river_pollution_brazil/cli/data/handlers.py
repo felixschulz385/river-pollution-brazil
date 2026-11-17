@@ -7,6 +7,7 @@ import importlib
 import logging
 import sys
 
+from river_pollution_brazil.config import settings
 from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
 
 logger = logging.getLogger(__name__)
@@ -126,16 +127,7 @@ def _dispatch_source_step(source: str, verb: str, root_dir: str) -> None:
         logger.info("Chain: completed %s %s (%s) successfully", source, verb, action)
 
 
-def _extract_root_dir(remainder: list[str]) -> str:
-    """Pull --root-dir out of `data fetch`/`data preprocess`'s forwarded
-    remainder args (each source's own parser defines it, e.g.
-    `land_cover/__main__.py`), defaulting to "." like every source module
-    already does, so the dependency check looks at the same root the actual
-    run will use."""
-    return _extract_flag(remainder, "--root-dir") or "."
-
-
-def _enforce_dependencies(source: str, verb: str, root_dir: str, *, chain: bool) -> bool:
+def _enforce_dependencies(source: str, verb: str, root_dir: str, *, chain: bool, config_path=None) -> bool:
     """Check `(source, verb)`'s prerequisites. Returns True if the caller
     should stop (hard-blocked). When `chain` is True, runs every unmet
     prerequisite step first (locally, regardless of --slurm) instead of
@@ -143,7 +135,7 @@ def _enforce_dependencies(source: str, verb: str, root_dir: str, *, chain: bool)
     manual-placement source's (river_network's) raw data is missing."""
     from river_pollution_brazil.data.pipeline_dependencies import build_chain, unmet_prerequisites
 
-    unmet = unmet_prerequisites(source, verb, root_dir=root_dir)
+    unmet = unmet_prerequisites(source, verb, root_dir=root_dir, config_path=config_path)
     if not unmet:
         return False
 
@@ -156,7 +148,7 @@ def _enforce_dependencies(source: str, verb: str, root_dir: str, *, chain: bool)
         )
         return True
 
-    chain_steps = build_chain(source, verb, root_dir=root_dir)
+    chain_steps = build_chain(source, verb, root_dir=root_dir, config_path=config_path)
     for chain_source, chain_verb in chain_steps[:-1]:
         logger.info("Chain: running %s %s (prerequisite of %s %s)", chain_source, chain_verb, source, verb)
         _dispatch_source_step(chain_source, chain_verb, root_dir)
@@ -175,10 +167,17 @@ def run_source_verb(args: argparse.Namespace) -> int:
         logger.error("%s", exc)
         return 1
 
+    # The data root is the config's unless the forwarded source flags carry
+    # --root-dir; either way the source module receives it explicitly, so the
+    # dependency check and the run look at the same root.
+    root_flag = _extract_flag(args.remainder, "--root-dir")
+    root_dir = str(settings.load(args.config, root_dir=root_flag).root_dir)
+    if root_flag is None:
+        args.remainder = [*args.remainder, "--root-dir", root_dir]
+
     if not args.skip_dependency_check:
-        root_dir = _extract_root_dir(args.remainder)
         try:
-            if _enforce_dependencies(source, verb, root_dir, chain=args.chain):
+            if _enforce_dependencies(source, verb, root_dir, chain=args.chain, config_path=args.config):
                 return 1
         except ValueError as exc:
             logger.error("%s", exc)
@@ -200,10 +199,10 @@ def run_assemble(args: argparse.Namespace) -> int:
     from river_pollution_brazil.data.assembly.__main__ import run as run_assembly
     from river_pollution_brazil.data.pipeline_dependencies import ASSEMBLY_NODE
 
+    root_dir = str(settings.load(args.config, root_dir=args.root_dir).root_dir)
     if not args.skip_dependency_check:
-        root_dir = getattr(args, "root_dir", ".")
         try:
-            if _enforce_dependencies(ASSEMBLY_NODE, "assemble", root_dir, chain=args.chain):
+            if _enforce_dependencies(ASSEMBLY_NODE, "assemble", root_dir, chain=args.chain, config_path=args.config):
                 return 1
         except ValueError as exc:
             logger.error("%s", exc)

@@ -196,7 +196,7 @@ def test_assembly_prerequisites_derived_from_fixture_config(tmp_path, monkeypatc
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(_FIXTURE_ASSEMBLY_YAML)
     monkeypatch.setattr(
-        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path)
     )
 
     prereqs = assembly_prerequisites(root_dir=tmp_path)
@@ -206,11 +206,11 @@ def test_assembly_prerequisites_derived_from_fixture_config(tmp_path, monkeypatc
 
 
 def test_assembly_prerequisites_missing_config_yields_no_prerequisites(tmp_path):
-    assert assembly_prerequisites(root_dir=tmp_path) == StagePrerequisites()
+    assert assembly_prerequisites(root_dir=tmp_path, config_path=tmp_path / "missing.yaml") == StagePrerequisites()
 
 
 def test_assembly_prerequisites_against_real_config_includes_health():
-    """Regression-locks today's actual setup/assembly_datasets.yaml: adm2_panel
+    """Regression-locks the actual unified config: adm2_panel
     reads the processed health tables, so health is an assembly prerequisite."""
     prereqs = assembly_prerequisites(root_dir=".")
 
@@ -268,7 +268,7 @@ def test_build_chain_assembly_pulls_in_preprocess_steps_for_every_prerequisite(t
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(_FIXTURE_ASSEMBLY_YAML)
     monkeypatch.setattr(
-        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path)
     )
     _stub_verification(
         monkeypatch,

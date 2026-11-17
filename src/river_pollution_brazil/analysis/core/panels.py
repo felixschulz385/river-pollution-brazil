@@ -2,32 +2,31 @@
 
 Shared by the notebooks under `output/notebooks/` so that the pollution
 (sensor-indexed) and health (ADM2-indexed) workflows read the same columns
-the same way. Variable groups are derived from `setup/assembly_datasets.yaml`
+the same way. Variable groups are derived from the unified config's `datasets`
 where possible rather than hard-coded, so they track the assembly config.
 """
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import numpy as np
 import pandas as pd
-import yaml
 
+from river_pollution_brazil.config import settings
 from river_pollution_brazil.data.sources.land_cover.composition import compute_kernel_weighted_composition
 from river_pollution_brazil.data.sources.land_cover.constants import LAND_COVER_COMPOSITION_BUCKET_MAP
 from river_pollution_brazil.data.sources.land_cover.mining import MINING_ADM2_UPSTREAM_PATH, compute_mining_composition
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
-ASSEMBLY_CONFIG_PATH = PROJECT_ROOT / "setup" / "assembly_datasets.yaml"
-SENSOR_PANEL_PATH = PROJECT_ROOT / "data" / "assembly" / "sensor_panel.parquet"
-ADM2_PANEL_PATH = PROJECT_ROOT / "data" / "assembly" / "adm2_panel.parquet"
-HEALTH_PROCESSED_DIR = PROJECT_ROOT / "data" / "health" / "processed"
-LAND_COVER_AGGREGATE_DIR = PROJECT_ROOT / "data" / "land_cover" / "processed" / "aggregate"
+# The data root (the directory holding `data/`), from the unified config.
+ROOT_DIR = settings.load().root_dir
+ASSEMBLY_CONFIG_PATH = settings.DEFAULT_CONFIG_PATH
+SENSOR_PANEL_PATH = ROOT_DIR / "data" / "assembly" / "sensor_panel.parquet"
+ADM2_PANEL_PATH = ROOT_DIR / "data" / "assembly" / "adm2_panel.parquet"
+HEALTH_PROCESSED_DIR = ROOT_DIR / "data" / "health" / "processed"
+LAND_COVER_AGGREGATE_DIR = ROOT_DIR / "data" / "land_cover" / "processed" / "aggregate"
 LAND_COVER_SENSOR_BUCKETED_PATH = LAND_COVER_AGGREGATE_DIR / "land_cover_sensor_upstream.parquet"
 LAND_COVER_ADM2_BUCKETED_PATH = LAND_COVER_AGGREGATE_DIR / "land_cover_adm2_upstream.parquet"
-MINING_ADM2_BUCKETED_PATH = PROJECT_ROOT / MINING_ADM2_UPSTREAM_PATH
+MINING_ADM2_BUCKETED_PATH = ROOT_DIR / MINING_ADM2_UPSTREAM_PATH
 
 # Years covered by both the land-cover (MapBiomas) and climate (ERA5-Land)
 # upstream aggregates; outside this window the exposure/controls are missing.
@@ -88,8 +87,7 @@ def sensor_climate_columns(variables=None, windows=None):
 
 
 def _assembly_source_variables(dataset_id, source_name):
-    with open(ASSEMBLY_CONFIG_PATH) as config_file:
-        config = yaml.safe_load(config_file)
+    config = settings.read(ASSEMBLY_CONFIG_PATH)
     for dataset in config["datasets"]:
         if dataset["id"] != dataset_id:
             continue

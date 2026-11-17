@@ -40,7 +40,7 @@ import pandas as pd
 
 from river_pollution_brazil.analysis.core.estimation import estimate, stacked_event_study
 from river_pollution_brazil.analysis.core.geography import borders, legal_amazon, municipality_boundaries
-from river_pollution_brazil.analysis.core.panels import PROJECT_ROOT
+from river_pollution_brazil.analysis.core.panels import ROOT_DIR
 from river_pollution_brazil.data.sources.enforcement.constants import DEFAULT_RECORDS_OUTPUT_PATH
 from river_pollution_brazil.data.sources.malaria.constants import DEFAULT_MONTHLY_OUTPUT_PATH
 
@@ -205,7 +205,7 @@ def displacement_ratio(own, neighbours):
     return -neighbours["estimate"] * per_episode / own["estimate"]
 
 
-def load_inputs(root_dir=PROJECT_ROOT, sample_years=SAMPLE_YEARS):
+def load_inputs(root_dir=ROOT_DIR, sample_years=SAMPLE_YEARS):
     """The monthly case panel of the sample municipalities (from `MONTHS[0]` to SIVEP's last month), the raid
     months and the border map."""
     root = Path(root_dir)

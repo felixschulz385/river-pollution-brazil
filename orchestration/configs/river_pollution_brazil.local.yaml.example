@@ -1,0 +1,3 @@
+# Copy to river_pollution_brazil.local.yaml (git-ignored) and set this machine's values;
+# they are applied on top of river_pollution_brazil.yaml.
+root_dir: /path/to/river-pollution-brazil

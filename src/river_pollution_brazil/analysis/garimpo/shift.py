@@ -46,7 +46,7 @@ from river_pollution_brazil.analysis.core.estimation import estimate, event_stud
 from river_pollution_brazil.analysis.core.estimation import run_table as _run_table, term_row
 from river_pollution_brazil.analysis.core.geography import RORAIMA
 from river_pollution_brazil.analysis.core.inference import PERMUTATION_DRAWS, permutation_p
-from river_pollution_brazil.analysis.core.panels import PROJECT_ROOT
+from river_pollution_brazil.analysis.core.panels import ROOT_DIR
 from river_pollution_brazil.analysis.garimpo import frame as F
 from river_pollution_brazil.analysis.garimpo.frame import (
     ALL_GOLD_EXPOSURE, FRONTIER, GROUPS, IGD_OTHER, IGD_RORAIMA, LAST_YEAR, PRESENCE, PRICE_CONTROL, PRIORITY,
@@ -85,7 +85,7 @@ GROUP_COLUMNS = {
 }
 
 
-def build_frame(path=None, last_year=LAST_YEAR, root_dir=PROJECT_ROOT):
+def build_frame(path=None, last_year=LAST_YEAR, root_dir=ROOT_DIR):
     """Lead 1's Legal Amazon panel with enforcement presence, the extra outcomes, groups and FE keys, extended to
     `last_year` (`frame.enforcement_frame`)."""
     return enforcement_frame(path, last_year, root_dir)

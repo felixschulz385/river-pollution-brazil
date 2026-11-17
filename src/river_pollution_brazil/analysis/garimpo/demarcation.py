@@ -28,7 +28,7 @@ import pandas as pd
 
 from river_pollution_brazil.analysis.core.estimation import estimate, stacked_event_study
 from river_pollution_brazil.analysis.core.geography import legal_amazon, municipality_boundaries
-from river_pollution_brazil.analysis.core.panels import PROJECT_ROOT
+from river_pollution_brazil.analysis.core.panels import ROOT_DIR
 from river_pollution_brazil.data.sources.geology.constants import gpkg_path as geology_gpkg_path
 from river_pollution_brazil.data.sources.geology.preprocess import load_gold_occurrences
 from river_pollution_brazil.data.sources.protected_areas.constants import DEFAULT_TRENCHES_OUTPUT_PATH, INDIGENOUS
@@ -87,7 +87,7 @@ def build_panel(land_years, lands, years=YEARS, municipalities=None):
     return panel.reset_index(drop=True)
 
 
-def load_panel(root_dir=PROJECT_ROOT, years=YEARS):
+def load_panel(root_dir=ROOT_DIR, years=YEARS):
     """The Legal Amazon land-year panel from the processed areas, trench overlaps, C11 trench table and geology."""
     root = Path(root_dir)
     areas = load_protected_areas(root)

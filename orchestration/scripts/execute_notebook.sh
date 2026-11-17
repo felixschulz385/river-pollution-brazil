@@ -8,14 +8,14 @@
 #SBATCH --mem=64G
 
 # Execute notebooks in place, in order, so their outputs are committed with them:
-#   sbatch setup/slurm_scripts/execute_notebook.sh output/notebooks/health/03_garimpo_gold.ipynb [...]
+#   sbatch orchestration/scripts/execute_notebook.sh output/notebooks/health/03_garimpo_gold.ipynb [...]
 # Submit from the project root (the log directory is relative to it). Raise
 # --time/--mem on the sbatch command line for heavier notebooks.
 
 set -euo pipefail
 
 if [ "$#" -eq 0 ]; then
-  echo "Usage: sbatch setup/slurm_scripts/execute_notebook.sh <notebook.ipynb> [...]" >&2
+  echo "Usage: sbatch orchestration/scripts/execute_notebook.sh <notebook.ipynb> [...]" >&2
   exit 2
 fi
 

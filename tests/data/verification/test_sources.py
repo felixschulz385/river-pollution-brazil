@@ -1090,7 +1090,10 @@ datasets:
 """
 
 
-def test_assembly_list_fetched_missing_config(tmp_path):
+def test_assembly_list_fetched_missing_config(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(tmp_path / "missing.yaml")
+    )
     adapter = SOURCE_ADAPTERS["assembly"]
 
     listing = adapter.list_fetched(tmp_path)
@@ -1103,7 +1106,7 @@ def test_assembly_check_outputs_missing_required_column(tmp_path, monkeypatch):
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(ASSEMBLY_CONFIG_YAML)
     monkeypatch.setattr(
-        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path)
     )
 
     output_dir = tmp_path / "data" / "assembly"
@@ -1124,7 +1127,7 @@ def test_assembly_check_outputs_passes_when_columns_present(tmp_path, monkeypatc
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(ASSEMBLY_CONFIG_YAML)
     monkeypatch.setattr(
-        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path)
     )
 
     output_dir = tmp_path / "data" / "assembly"
@@ -1149,7 +1152,7 @@ def test_assembly_check_outputs_tolerates_sparse_but_not_all_null_column(tmp_pat
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(ASSEMBLY_CONFIG_YAML)
     monkeypatch.setattr(
-        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path)
     )
 
     output_dir = tmp_path / "data" / "assembly"
@@ -1177,7 +1180,7 @@ def test_assembly_check_outputs_fails_entirely_null_column(tmp_path, monkeypatch
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(ASSEMBLY_CONFIG_YAML)
     monkeypatch.setattr(
-        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path)
     )
 
     output_dir = tmp_path / "data" / "assembly"

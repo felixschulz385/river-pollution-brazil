@@ -1,6 +1,6 @@
 """Render and submit Slurm jobs equivalent to a `river_pollution_brazil data` invocation.
 
-Resource specs live in `setup/slurm_jobs.yaml`, keyed by `<source>.<verb>`
+Resource specs live in `orchestration/configs/slurm_jobs.yaml`, keyed by `<source>.<verb>`
 or `<source>.<verb>.<phase>` (see that file for the `defaults` block merged
 into every entry). The job body is just the same CLI invocation the user
 ran, minus `--slurm` -- there's a single source of truth for "what the job
@@ -18,13 +18,15 @@ from typing import Sequence
 
 import yaml
 
+from river_pollution_brazil.config import settings
+
 _ENV_VAR_NAME_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
-DEFAULT_JOB_CONFIG_PATH = Path(__file__).resolve().parents[4] / "setup" / "slurm_jobs.yaml"
+DEFAULT_JOB_CONFIG_PATH = settings.SLURM_JOBS_PATH
 
 
 class SlurmJobSpecError(Exception):
-    """Raised when `setup/slurm_jobs.yaml` has no entry for a requested key."""
+    """Raised when `orchestration/configs/slurm_jobs.yaml` has no entry for a requested key."""
 
 
 def load_job_spec(key: str, config_path: Path = DEFAULT_JOB_CONFIG_PATH) -> dict:

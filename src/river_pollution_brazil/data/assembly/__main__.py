@@ -1,6 +1,8 @@
 import argparse
 import logging
 
+from river_pollution_brazil.config import settings
+
 from .constants import DEFAULT_CONFIG_PATH
 from .core import Assembly
 
@@ -22,8 +24,8 @@ def configure_parser(parser, include_action=True):
     """Add assembly CLI arguments to `parser`."""
     if include_action:
         parser.add_argument("action", choices=["assemble"])
-    parser.add_argument("--root-dir", default=".")
-    parser.add_argument("--config", default=DEFAULT_CONFIG_PATH)
+    parser.add_argument("--root-dir", default=None, help="Override the config's root_dir for this run.")
+    parser.add_argument("--config", default=DEFAULT_CONFIG_PATH, help="The unified configuration file.")
     parser.add_argument("--dataset", required=True, help="Dataset id from the assembly config.")
     parser.add_argument("--output", default=None, help="Override the config's output path.")
     return parser
@@ -31,7 +33,8 @@ def configure_parser(parser, include_action=True):
 
 def run(args):
     """Execute the requested assembly action for parsed `args`."""
-    agent = Assembly(root_dir=args.root_dir, config_path=args.config)
+    context = settings.load(args.config, root_dir=args.root_dir)
+    agent = Assembly(root_dir=context.root_dir, config_path=context.config_path)
     agent.assemble(dataset_id=args.dataset, output_path=args.output)
 
 

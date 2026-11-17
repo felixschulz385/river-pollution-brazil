@@ -23,11 +23,11 @@ The project has three linked arms:
 - `src/river_pollution_brazil/cli/`: the command line (`river_pollution_brazil <domain> <verb>`, also `python -m river_pollution_brazil`).
 - `src/river_pollution_brazil/data/`: data pipelines.
   - `sources/<source>/`: one package per data source (fetch, preprocess).
-  - `assembly/`: joins processed sources into the panels defined in
-    `setup/assembly_datasets.yaml`.
+  - `assembly/`: joins processed sources into the panels defined in the unified config.
   - `verification/`: checks of each source's outputs.
   - `shared/`: paths, Slurm submission, upstream aggregation, web drivers.
   - `output_file_formats.md`: the format of every processed table.
+- `src/river_pollution_brazil/config/`: reads the unified config (below).
 - `src/river_pollution_brazil/analysis/`: estimators used by the notebooks, in one package per arm
   (`pollution/`, `health/`, `garimpo/`) and `core/` for what the arms share.
 - `output/notebooks/`: analysis notebooks in `pollution/`, `health/` and `garimpo/`.
@@ -35,8 +35,10 @@ The project has three linked arms:
   search.
 - `output/figures/`: figures used in this readme.
 - `scripts/`: the manual staging steps of the MapBiomas mining layer.
-- `setup/`: Slurm job specs and scripts, the panel definitions, a Docker image for
-  Selenium.
+- `orchestration/configs/`: the unified config `river_pollution_brazil.yaml` (the data
+  root and the panel definitions) and the Slurm resource specs `slurm_jobs.yaml`.
+- `orchestration/scripts/`: Slurm scripts outside the CLI (notebook execution).
+- `orchestration/docker/`: a Docker image for Selenium.
 - `tests/`: tests mirroring `src/`.
 - `data/`, `log/`, `output/analysis/`: data, job logs and analysis tables; not tracked.
 
@@ -50,7 +52,7 @@ presentations and thesis figures) is preserved at the `thesis-archive` tag.
 | `readme.md` | Setup, the CLI, how to fetch and preprocess each source |
 | `src/river_pollution_brazil/data/output_file_formats.md` | Columns, keys and construction of every processed table |
 | `src/river_pollution_brazil/data/sources/climate/README.md` | The ERA5-Land variants and how to run them |
-| `setup/slurm_scripts/README.md` | Slurm submission and the remaining scripts |
+| `orchestration/scripts/README.md` | Slurm submission and the remaining scripts |
 | `output/notebooks/README.md` | Index of the notebooks and the code behind them |
 | `output/notebooks/pollution/memo.md`, `output/notebooks/health/memo.md` | Model, results and caveats of each arm |
 | `output/research/mining_economics_leads.md` | The garimpo research design: summary, leads, work plan, Evidence E1–E17, data inventory |
@@ -66,7 +68,7 @@ pip install -e .
 
 The fetch pipelines that scrape web forms (DATASUS TabNet, the water-quality portal)
 need Chrome; `webdriver-manager` fetches the matching chromedriver on first use. A
-minimal Selenium image is in `setup/docker/Dockerfile`. The population fetch reads from
+minimal Selenium image is in `orchestration/docker/Dockerfile`. The population fetch reads from
 Google BigQuery and needs Google Cloud credentials.
 
 ## Running on the HPC (scicore)
@@ -77,9 +79,9 @@ Google BigQuery and needs Google Cloud credentials.
   manifests (`data/<source>/raw/<table>/manifest.jsonl`), so long fetches can run in
   the background and be restarted.
 - **Everything heavy goes to Slurm:** add `--slurm` to `data preprocess` and
-  `data assemble` (resource specs in `setup/slurm_jobs.yaml`, keyed
+  `data assemble` (resource specs in `orchestration/configs/slurm_jobs.yaml`, keyed
   `<source>.<verb>[.<phase>][.<product>]`), and execute notebooks with
-  `sbatch setup/slurm_scripts/execute_notebook.sh <notebook.ipynb>`.
+  `sbatch orchestration/scripts/execute_notebook.sh <notebook.ipynb>`.
 
 ## Command-Line Interface
 
@@ -113,11 +115,17 @@ preprocessed first), printing which prerequisites are missing and how to fix the
 `--chain` to run whatever is missing first, in the correct order, or
 `--skip-dependency-check` to bypass the check.
 
+Every command reads the unified config, `orchestration/configs/river_pollution_brazil.yaml`
+(`--config` points at another). Its `root_dir` is the directory holding `data/`, the
+project root by default; set this machine's value in a git-ignored
+`river_pollution_brazil.local.yaml` next to it (see the `.example` file), or pass
+`--root-dir` for one run. The analysis code reads the same root.
+
 Every verb takes `--log-level` and `--debug`. The command exits with 0 on success and 1
 on any error.
 
 Add `--slurm` to `fetch`/`preprocess`/`assemble` to submit the same invocation as a
-Slurm job instead of running it locally (see `setup/slurm_scripts/README.md`).
+Slurm job instead of running it locally (see `orchestration/scripts/README.md`).
 Prerequisite steps run via `--chain` always run locally; only the requested step is
 submitted as a job.
 
@@ -486,7 +494,7 @@ to the arm of its outcome: the health effects of gold mining are in `health`.
 Slurm:
 
 ```bash
-sbatch setup/slurm_scripts/execute_notebook.sh output/notebooks/garimpo/06_raids.ipynb
+sbatch orchestration/scripts/execute_notebook.sh output/notebooks/garimpo/06_raids.ipynb
 ```
 
 Tables go to `output/analysis/<arm>/` (not tracked); the executed notebooks carry them.

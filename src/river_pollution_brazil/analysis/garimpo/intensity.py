@@ -147,7 +147,7 @@ def pooled(data, outcome, fe=FE, bootstrap=True):
     return rows
 
 
-def load_inputs(root_dir=panels.PROJECT_ROOT):
+def load_inputs(root_dir=panels.ROOT_DIR):
     """E14's monthly panel, raid months and border map, the rings, and each municipality's Otto-3 basin."""
     panel, raids, adjacency = R.load_inputs(root_dir)
     boundaries = municipality_boundaries(root_dir)
