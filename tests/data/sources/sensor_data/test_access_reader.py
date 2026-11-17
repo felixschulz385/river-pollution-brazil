@@ -3,7 +3,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from src.data.sources.sensor_data.fetch.data import access_reader
+from river_pollution_brazil.data.sources.sensor_data.fetch.data import access_reader
 
 
 class _FakeCursor:

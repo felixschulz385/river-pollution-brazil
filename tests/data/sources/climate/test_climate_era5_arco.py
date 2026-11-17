@@ -7,11 +7,11 @@ import pandas as pd
 import pytest
 import xarray as xr
 
-from src.data.sources.climate.fetch.era5_land_arco import (
+from river_pollution_brazil.data.sources.climate.fetch.era5_land_arco import (
     arco_store_url,
     open_arco_group_dataset,
 )
-from src.data.sources.climate.preprocess.era5_land_arco import (
+from river_pollution_brazil.data.sources.climate.preprocess.era5_land_arco import (
     _assert_matches_geobox,
     _is_month_processed,
     _load_arco_progress,
@@ -167,15 +167,15 @@ def test_preprocess_era5_land_arco_defers_month_without_boundary_hours(
         "spatial_ref": None,
     }
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land_arco.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land_arco.load_or_create_geobox_state",
         lambda root_dir=".": geobox_state,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land_arco.ARCO_GROUPS",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land_arco.ARCO_GROUPS",
         {"sfc-2m-temperature": {"id": "007", "vars": ["t2m", "d2m"]}},
     )
 
@@ -193,7 +193,7 @@ def test_preprocess_era5_land_arco_defers_month_without_boundary_hours(
         },
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land_arco.open_arco_group_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land_arco.open_arco_group_dataset",
         lambda group, root_dir=".", chunks="geo": fixture,
     )
 
@@ -213,15 +213,15 @@ def test_preprocess_era5_land_arco_writes_store_and_marks_progress(
         "spatial_ref": None,
     }
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land_arco.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land_arco.load_or_create_geobox_state",
         lambda root_dir=".": geobox_state,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land_arco.ARCO_GROUPS",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land_arco.ARCO_GROUPS",
         {"sfc-2m-temperature": {"id": "007", "vars": ["t2m", "d2m"]}},
     )
 
@@ -244,7 +244,7 @@ def test_preprocess_era5_land_arco_writes_store_and_marks_progress(
     )
 
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land_arco.open_arco_group_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land_arco.open_arco_group_dataset",
         lambda group, root_dir=".", chunks="geo": fixture,
     )
 
@@ -270,7 +270,7 @@ def test_preprocess_era5_land_arco_writes_store_and_marks_progress(
     # Re-running should skip the already-processed month rather than re-opening the group.
     calls = []
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land_arco.open_arco_group_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land_arco.open_arco_group_dataset",
         lambda group, root_dir=".", chunks="geo": calls.append(group) or fixture,
     )
     preprocess_era5_land_arco(root_dir=tmp_path, start="1985-01-01", end="1985-01-31")

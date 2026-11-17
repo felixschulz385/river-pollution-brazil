@@ -43,8 +43,7 @@ dependencies = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["src*"]
+where = ["src"]
 
 [build-system]
 requires = ["setuptools>=68"]

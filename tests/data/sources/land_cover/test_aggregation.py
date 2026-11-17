@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
 
-from src.data.sources.land_cover import aggregation
+from river_pollution_brazil.data.sources.land_cover import aggregation
 
 
 class _FakeRiverNetwork:

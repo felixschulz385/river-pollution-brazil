@@ -5,7 +5,7 @@ import pytest
 
 import code
 
-from src.data.sources.population.preprocess import (
+from river_pollution_brazil.data.sources.population.preprocess import (
     normalize_age_group,
     normalize_text,
     preprocess_population_data,

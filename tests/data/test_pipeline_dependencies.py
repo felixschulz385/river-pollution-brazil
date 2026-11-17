@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import pytest
 
-from src.data.pipeline_dependencies import (
+from river_pollution_brazil.data.pipeline_dependencies import (
     ASSEMBLY_NODE,
     StagePrerequisites,
     assembly_prerequisites,
     build_chain,
     unmet_prerequisites,
 )
-from src.data.verification.core import SourceReport
+from river_pollution_brazil.data.verification.core import SourceReport
 
 
 def _stub_verification(monkeypatch, states: dict[str, dict]):
@@ -34,7 +34,7 @@ def _stub_verification(monkeypatch, states: dict[str, dict]):
             )
             return {source: report}
 
-    monkeypatch.setattr("src.data.verification.core.Verification", _StubVerification)
+    monkeypatch.setattr("river_pollution_brazil.data.verification.core.Verification", _StubVerification)
 
 
 # --------------------------------------------------------------------------
@@ -196,7 +196,7 @@ def test_assembly_prerequisites_derived_from_fixture_config(tmp_path, monkeypatc
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(_FIXTURE_ASSEMBLY_YAML)
     monkeypatch.setattr(
-        "src.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
     )
 
     prereqs = assembly_prerequisites(root_dir=tmp_path)
@@ -268,7 +268,7 @@ def test_build_chain_assembly_pulls_in_preprocess_steps_for_every_prerequisite(t
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(_FIXTURE_ASSEMBLY_YAML)
     monkeypatch.setattr(
-        "src.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
     )
     _stub_verification(
         monkeypatch,

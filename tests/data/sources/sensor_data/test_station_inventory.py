@@ -5,14 +5,14 @@ import pandas as pd
 import pytest
 import requests
 
-from src.data.sources.sensor_data.fetch.database import (
+from river_pollution_brazil.data.sources.sensor_data.fetch.database import (
     RAW_STATIONS_TABLE,
     STATIONS_TABLE,
     read_geodataframe_table,
     write_geodataframe_table,
 )
-from src.data.sources.sensor_data.fetch.stations import inventory as inventory_module
-from src.data.sources.sensor_data.fetch.stations.inventory import (
+from river_pollution_brazil.data.sources.sensor_data.fetch.stations import inventory as inventory_module
+from river_pollution_brazil.data.sources.sensor_data.fetch.stations.inventory import (
     fetch_station_inventory,
     filter_station_inventory,
     preprocess_station_inventory,

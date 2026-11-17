@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import time
 
-from src.data.verification.fingerprint import compute_fingerprint
+from river_pollution_brazil.data.verification.fingerprint import compute_fingerprint
 
 
 def test_fingerprint_stable_when_files_unchanged(tmp_path):

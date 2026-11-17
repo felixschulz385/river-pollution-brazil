@@ -2,21 +2,14 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-import sys
-
 import numpy as np
 import pandas as pd
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from src.analysis.core.estimation import interaction
-from src.analysis.core.inference import permutation_p
-from src.analysis.garimpo import frame as F
-from src.analysis.garimpo import laundering as L
+from river_pollution_brazil.analysis.core.estimation import interaction
+from river_pollution_brazil.analysis.core.inference import permutation_p
+from river_pollution_brazil.analysis.garimpo import frame as F
+from river_pollution_brazil.analysis.garimpo import laundering as L
 
 
 def _frame(n_municipalities=60, years=range(2004, 2025), effect=1.0, seed=2):

@@ -3,7 +3,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from src.data.sources.sensor_data.fetch.database import (
+from river_pollution_brazil.data.sources.sensor_data.fetch.database import (
     append_dataframe_table,
     read_dataframe_table,
 )

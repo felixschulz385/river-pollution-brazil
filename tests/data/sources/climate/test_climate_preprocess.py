@@ -8,8 +8,8 @@ import pandas as pd
 import pytest
 import xarray as xr
 
-from src.data.sources.climate.constants import BOUNDARY_HOURS
-from src.data.sources.climate.preprocess.era5_land import (
+from river_pollution_brazil.data.sources.climate.constants import BOUNDARY_HOURS
+from river_pollution_brazil.data.sources.climate.preprocess.era5_land import (
     ERA5L_VAR_CONFIG,
     ERA5_OUTPUT_TIME_INDEX,
     _drop_incomplete_boundary_day,
@@ -25,7 +25,7 @@ from src.data.sources.climate.preprocess.era5_land import (
     resample_era5l_hourly_to_daily,
     write_dataset_region,
 )
-from src.data.sources.climate.fetch.common import load_download_manifest, write_download_manifest
+from river_pollution_brazil.data.sources.climate.fetch.common import load_download_manifest, write_download_manifest
 
 
 def _fake_open_era5_dataset_for_month(path) -> xr.Dataset:
@@ -246,15 +246,15 @@ def test_load_or_create_geobox_state_persists_first_dataset_geometry(
     fake_geobox = FakeGeoBox(latitude=[-10.0, -11.0], longitude=[-50.0, -49.0])
 
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land._open_era5_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset",
         lambda path: dataset,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land._extract_geobox_from_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land._extract_geobox_from_dataset",
         lambda ds: fake_geobox,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land._extract_spatial_ref_from_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land._extract_spatial_ref_from_dataset",
         lambda ds: 4326,
     )
 
@@ -280,7 +280,7 @@ def test_bootstrap_era5_store_creates_coords_only_store_and_missing_variables(
     }
 
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
 
@@ -306,7 +306,7 @@ def test_bootstrap_era5_store_appends_only_missing_variables(
         "spatial_ref": None,
     }
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
 
@@ -344,7 +344,7 @@ def test_bootstrap_era5_store_skips_lock_and_geobox_load_when_store_already_comp
         "spatial_ref": 4326,
     }
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
     store_path = bootstrap_era5_store(root_dir=tmp_path)
@@ -355,11 +355,11 @@ def test_bootstrap_era5_store_skips_lock_and_geobox_load_when_store_already_comp
     # would otherwise serialize every concurrent worker on this no-op call).
     calls = []
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: calls.append(1) or geobox_state,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.climate_file_lock",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.climate_file_lock",
         lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("lock should not be acquired")),
     )
 
@@ -471,7 +471,7 @@ def test_write_dataset_region_writes_to_matching_month_slice(
         "spatial_ref": None,
     }
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
     store_path = bootstrap_era5_store(root_dir=tmp_path)
@@ -552,11 +552,11 @@ def test_preprocess_era5_land_defers_hourly_file_until_boundary_downloaded(
         "spatial_ref": None,
     }
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land._open_era5_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset",
         _fake_open_era5_dataset_for_month,
     )
 
@@ -583,11 +583,11 @@ def test_preprocess_era5_land_processes_files_and_leaves_store_reusable(
         "spatial_ref": None,
     }
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land._open_era5_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset",
         _fake_open_era5_dataset_for_month,
     )
     for month in ("01", "02"):
@@ -634,11 +634,11 @@ def test_preprocess_era5_land_deletes_raw_file_and_updates_manifest(
         "spatial_ref": None,
     }
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land._open_era5_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset",
         _fake_open_era5_dataset_for_month,
     )
 
@@ -672,11 +672,11 @@ def test_preprocess_worker_waits_for_new_downloaded_files(
         "spatial_ref": None,
     }
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.load_or_create_geobox_state",
         lambda root_dir=".", sample_path=None: geobox_state,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land._open_era5_dataset",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset",
         _fake_open_era5_dataset_for_month,
     )
 
@@ -695,9 +695,9 @@ def test_preprocess_worker_waits_for_new_downloaded_files(
             )
             _write_boundary_fixture(raw_dir, "1985", "01")
 
-    monkeypatch.setattr("src.data.sources.climate.preprocess.era5_land._worker_wait", fake_wait)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.preprocess.era5_land._worker_wait", fake_wait)
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land._active_download_requests_exist",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land._active_download_requests_exist",
         lambda root_dir=".", subtype="era5_land_hourly": waits["count"] == 0,
     )
 

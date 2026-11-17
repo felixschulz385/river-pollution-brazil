@@ -2,20 +2,13 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-import sys
-
 import numpy as np
 import pandas as pd
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from src.analysis.core.defaults import CLUSTER
-from src.analysis.core.estimation import event_study, interaction, run_table, stacked_event_study, term_row
-from src.analysis.core.estimation import estimate
+from river_pollution_brazil.analysis.core.defaults import CLUSTER
+from river_pollution_brazil.analysis.core.estimation import event_study, interaction, run_table, stacked_event_study, term_row
+from river_pollution_brazil.analysis.core.estimation import estimate
 
 
 def _panel(n=40, years=range(2010, 2021), seed=0):

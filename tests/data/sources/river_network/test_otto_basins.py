@@ -8,15 +8,15 @@ import geopandas as gpd
 import pandas as pd
 from shapely.geometry import Point
 
-from src.data.sources.river_network.__main__ import configure_parser, run
-from src.data.sources.river_network.constants import (
+from river_pollution_brazil.data.sources.river_network.__main__ import configure_parser, run
+from river_pollution_brazil.data.sources.river_network.constants import (
     ADM2_OTTO_BASINS_FILENAME,
     DRAINAGE_AREAS_FILENAME,
     OTTO_BASINS_FILENAME,
     TRENCH_ADM2_TABLE_FILENAME,
     TRENCHES_FILENAME,
 )
-from src.data.sources.river_network.otto_basins import (
+from river_pollution_brazil.data.sources.river_network.otto_basins import (
     OTTO_BASIN_COLUMNS,
     build_adm2_otto_basin_table,
     build_otto_basin_table,
@@ -110,8 +110,8 @@ def test_otto_basins_action_skips_the_full_network_pipeline() -> None:
     configure_parser(parser)
     args = parser.parse_args(["otto-basins", "--gpkg-path", "bho.gpkg", "--output-dir", "out"])
 
-    with patch("src.data.sources.river_network.__main__.write_otto_basin_table") as write_table, patch(
-        "src.data.sources.river_network.__main__.RiverNetwork"
+    with patch("river_pollution_brazil.data.sources.river_network.__main__.write_otto_basin_table") as write_table, patch(
+        "river_pollution_brazil.data.sources.river_network.__main__.RiverNetwork"
     ) as network_cls:
         run(args)
 

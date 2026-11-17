@@ -2,21 +2,14 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-import sys
-
 import numpy as np
 import pandas as pd
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from src.analysis.core.estimation import estimate, interaction
-from src.analysis.core.inference import random_walk_p
-from src.analysis.garimpo import frame as F
-from src.analysis.garimpo import supply as S
+from river_pollution_brazil.analysis.core.estimation import estimate, interaction
+from river_pollution_brazil.analysis.core.inference import random_walk_p
+from river_pollution_brazil.analysis.garimpo import frame as F
+from river_pollution_brazil.analysis.garimpo import supply as S
 
 
 def _frame(n_municipalities=40, years=range(2004, 2025), seed=1):

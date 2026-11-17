@@ -6,15 +6,15 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.data.sources.land_cover.mining import (
+from river_pollution_brazil.data.sources.land_cover.mining import (
     build_mining_legend,
     compute_mining_composition,
     mining_column_names,
     mining_group,
     pixel_area_km2,
 )
-from src.data.sources.land_cover.preprocess import _accumulate_mapped_counts, create_mappers
-from src.data.sources.land_cover.schema import get_output_columns
+from river_pollution_brazil.data.sources.land_cover.preprocess import _accumulate_mapped_counts, create_mappers
+from river_pollution_brazil.data.sources.land_cover.schema import get_output_columns
 
 
 @pytest.mark.parametrize(

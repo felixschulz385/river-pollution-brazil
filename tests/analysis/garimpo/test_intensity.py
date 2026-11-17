@@ -2,19 +2,12 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-import sys
-
 import numpy as np
 import pandas as pd
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from src.analysis.garimpo import intensity as I
-from src.analysis.garimpo import raids as R
+from river_pollution_brazil.analysis.garimpo import intensity as I
+from river_pollution_brazil.analysis.garimpo import raids as R
 
 
 def test_window_and_neighbour_sums():

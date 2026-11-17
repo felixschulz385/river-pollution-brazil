@@ -5,8 +5,8 @@ import json
 import pandas as pd
 import pytest
 
-from src.data.sources.sensor_data.schema import ASSEMBLED_SENSOR_DATA_PARQUET
-from src.data.verification.sources import SOURCE_ADAPTERS
+from river_pollution_brazil.data.sources.sensor_data.schema import ASSEMBLED_SENSOR_DATA_PARQUET
+from river_pollution_brazil.data.verification.sources import SOURCE_ADAPTERS
 
 
 # --------------------------------------------------------------------------
@@ -104,7 +104,7 @@ def test_river_network_check_fetched_valid_gpkg(tmp_path):
     import geopandas as gpd
     from shapely.geometry import Point
 
-    from src.data.sources.river_network.constants import DEFAULT_RAW_GPKG_PATH, DEFAULT_RAW_GPKG_TRENCHES_LAYER
+    from river_pollution_brazil.data.sources.river_network.constants import DEFAULT_RAW_GPKG_PATH, DEFAULT_RAW_GPKG_TRENCHES_LAYER
 
     gpkg_path = tmp_path / DEFAULT_RAW_GPKG_PATH
     gpkg_path.parent.mkdir(parents=True, exist_ok=True)
@@ -142,13 +142,13 @@ def test_gadm_check_outputs_missing(tmp_path):
 
 def test_gadm_check_fetched_valid_raw_file_is_ok_but_output_still_missing(tmp_path):
     """check_fetched checks the raw file; check_outputs checks the simplified
-    preprocessing output -- gadm's own preprocess step (src/data/sources/gadm)
+    preprocessing output -- gadm's own preprocess step (src/river_pollution_brazil/data/sources/gadm)
     is what produces the latter, so a valid raw file alone doesn't satisfy
     check_outputs."""
     import geopandas as gpd
     from shapely.geometry import Point
 
-    from src.data.sources.gadm.constants import DEFAULT_ADM2_LAYER, RAW_GADM_PATH
+    from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_ADM2_LAYER, RAW_GADM_PATH
 
     gadm_path = tmp_path / RAW_GADM_PATH
     gadm_path.parent.mkdir(parents=True, exist_ok=True)
@@ -171,7 +171,7 @@ def test_gadm_check_outputs_valid_simplified_file_is_ok(tmp_path):
     import geopandas as gpd
     from shapely.geometry import Point
 
-    from src.data.sources.gadm.constants import DEFAULT_ADM0_LAYER, DEFAULT_ADM2_LAYER, DEFAULT_SIMPLIFIED_GADM_PATH
+    from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_ADM0_LAYER, DEFAULT_ADM2_LAYER, DEFAULT_SIMPLIFIED_GADM_PATH
 
     gadm_path = tmp_path / DEFAULT_SIMPLIFIED_GADM_PATH
     gadm_path.parent.mkdir(parents=True, exist_ok=True)
@@ -408,7 +408,7 @@ def test_land_cover_check_fetched_flags_corrupt_tile(tmp_path):
 def test_land_cover_check_fetched_caches_unchanged_tiles(tmp_path):
     """The (size, mtime_ns)-keyed cache must skip re-checking a tile whose
     file hasn't changed since the last run."""
-    from src.data.verification import checks as checks_module
+    from river_pollution_brazil.data.verification import checks as checks_module
 
     datadir = tmp_path / "data" / "land_cover" / "raw" / "lc_mapbiomas10_30"
     datadir.mkdir(parents=True)
@@ -425,7 +425,7 @@ def test_land_cover_check_fetched_caches_unchanged_tiles(tmp_path):
         call_count += 1
         return original(path, **kwargs)
 
-    import src.data.verification.sources as sources_module
+    import river_pollution_brazil.data.verification.sources as sources_module
 
     sources_module.check_raster_header_readable = counting_check
     try:
@@ -441,8 +441,8 @@ def test_land_cover_check_fetched_caches_unchanged_tiles(tmp_path):
 # --------------------------------------------------------------------------
 
 def test_sensor_data_list_fetched_counts_raw_export_parquets(tmp_path):
-    from src.data.sources.sensor_data.constants import get_raw_dir
-    from src.data.sources.sensor_data.schema import RAW_STATIONS_PARQUET
+    from river_pollution_brazil.data.sources.sensor_data.constants import get_raw_dir
+    from river_pollution_brazil.data.sources.sensor_data.schema import RAW_STATIONS_PARQUET
 
     adapter = SOURCE_ADAPTERS["sensor_data"]
 
@@ -520,8 +520,8 @@ def test_sensor_data_check_fetched_unreadable_stations_parquet_reports_failed_no
     or written by an older export without geometry) must surface as a failed
     check, not propagate an exception and crash verification -- see the module
     docstring's "must degrade gracefully... never raised" contract."""
-    from src.data.sources.sensor_data.constants import get_raw_dir
-    from src.data.sources.sensor_data.schema import RAW_STATIONS_PARQUET
+    from river_pollution_brazil.data.sources.sensor_data.constants import get_raw_dir
+    from river_pollution_brazil.data.sources.sensor_data.schema import RAW_STATIONS_PARQUET
 
     raw = get_raw_dir(tmp_path)
     raw.mkdir(parents=True, exist_ok=True)
@@ -539,7 +539,7 @@ def test_sensor_data_check_fetched_unreadable_stations_parquet_reports_failed_no
 def test_sensor_data_check_fetched_empty_raw_dir_reports_absent(tmp_path):
     """archives_dir can exist on disk (created but holding zero .zip archives) --
     exists must reflect that no archive was actually found."""
-    from src.data.sources.sensor_data.constants import get_archives_dir
+    from river_pollution_brazil.data.sources.sensor_data.constants import get_archives_dir
 
     archives_dir = get_archives_dir(tmp_path)
     archives_dir.mkdir(parents=True, exist_ok=True)
@@ -557,8 +557,8 @@ def test_sensor_data_check_fetched_valid_raw_exports_and_archive(tmp_path):
     import zipfile
 
     import geopandas as gpd
-    from src.data.sources.sensor_data.constants import get_archives_dir, get_raw_dir
-    from src.data.sources.sensor_data.schema import (
+    from river_pollution_brazil.data.sources.sensor_data.constants import get_archives_dir, get_raw_dir
+    from river_pollution_brazil.data.sources.sensor_data.schema import (
         RAW_STATIONS_PARQUET,
         RAW_STREAMFLOW_PARQUET,
         RAW_WATER_QUALITY_PARQUET,
@@ -598,7 +598,7 @@ def test_sensor_data_check_fetched_valid_raw_exports_and_archive(tmp_path):
 
 
 def test_sensor_data_check_fetched_flags_corrupt_archive(tmp_path):
-    from src.data.sources.sensor_data.constants import get_archives_dir
+    from river_pollution_brazil.data.sources.sensor_data.constants import get_archives_dir
 
     archives_dir = get_archives_dir(tmp_path)
     archives_dir.mkdir(parents=True, exist_ok=True)
@@ -631,7 +631,7 @@ def test_climate_list_fetched_counts_zarr_store_variables_not_raw_files(tmp_path
     once it's folded in -- fetch completeness must be read from which
     variable arrays exist in that store, not from raw-file/manifest
     presence per fetch variant."""
-    from src.data.sources.climate.constants import DEFAULT_ERA5_LAND_STORE_PATH
+    from river_pollution_brazil.data.sources.climate.constants import DEFAULT_ERA5_LAND_STORE_PATH
 
     adapter = SOURCE_ADAPTERS["climate"]
     store_path = tmp_path / DEFAULT_ERA5_LAND_STORE_PATH
@@ -695,7 +695,7 @@ def test_climate_check_fetched_flags_out_of_range_value(tmp_path):
     import numpy as np
     import xarray as xr
 
-    from src.data.sources.climate.constants import DEFAULT_ERA5_LAND_STORE_PATH
+    from river_pollution_brazil.data.sources.climate.constants import DEFAULT_ERA5_LAND_STORE_PATH
 
     store_path = tmp_path / DEFAULT_ERA5_LAND_STORE_PATH
     time = pd.date_range("2020-01-01", periods=3, freq="D")
@@ -720,7 +720,7 @@ def test_climate_check_fetched_applies_stored_unit_conversion(tmp_path):
     import numpy as np
     import xarray as xr
 
-    from src.data.sources.climate.constants import DEFAULT_ERA5_LAND_STORE_PATH
+    from river_pollution_brazil.data.sources.climate.constants import DEFAULT_ERA5_LAND_STORE_PATH
 
     store_path = tmp_path / DEFAULT_ERA5_LAND_STORE_PATH
     time = pd.date_range("2020-01-01", periods=3, freq="D")
@@ -785,7 +785,7 @@ def test_biomes_check_fetched_missing(tmp_path):
 def test_biomes_check_fetched_valid_archive(tmp_path):
     import zipfile
 
-    from src.data.sources.biomes.constants import archive_path
+    from river_pollution_brazil.data.sources.biomes.constants import archive_path
 
     path = archive_path(tmp_path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -800,7 +800,7 @@ def test_biomes_check_fetched_valid_archive(tmp_path):
 
 
 def test_biomes_check_fetched_flags_corrupt_archive(tmp_path):
-    from src.data.sources.biomes.constants import archive_path
+    from river_pollution_brazil.data.sources.biomes.constants import archive_path
 
     path = archive_path(tmp_path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -860,7 +860,7 @@ def test_population_check_fetched_valid_raw_columns(tmp_path):
     """The raw parquet keeps the BigQuery query's original (Portuguese)
     column names -- these are renamed only during preprocessing, so
     check_fetched must check the raw names, not the final output's."""
-    from src.data.sources.population.constants import raw_dir as _population_raw_dir
+    from river_pollution_brazil.data.sources.population.constants import raw_dir as _population_raw_dir
 
     raw_dir = _population_raw_dir(tmp_path)
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -884,7 +884,7 @@ def test_population_check_fetched_valid_raw_columns(tmp_path):
 
 
 def test_population_check_fetched_flags_negative_populacao(tmp_path):
-    from src.data.sources.population.constants import raw_dir as _population_raw_dir
+    from river_pollution_brazil.data.sources.population.constants import raw_dir as _population_raw_dir
 
     raw_dir = _population_raw_dir(tmp_path)
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -1103,7 +1103,7 @@ def test_assembly_check_outputs_missing_required_column(tmp_path, monkeypatch):
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(ASSEMBLY_CONFIG_YAML)
     monkeypatch.setattr(
-        "src.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
     )
 
     output_dir = tmp_path / "data" / "assembly"
@@ -1124,7 +1124,7 @@ def test_assembly_check_outputs_passes_when_columns_present(tmp_path, monkeypatc
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(ASSEMBLY_CONFIG_YAML)
     monkeypatch.setattr(
-        "src.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
     )
 
     output_dir = tmp_path / "data" / "assembly"
@@ -1149,7 +1149,7 @@ def test_assembly_check_outputs_tolerates_sparse_but_not_all_null_column(tmp_pat
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(ASSEMBLY_CONFIG_YAML)
     monkeypatch.setattr(
-        "src.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
     )
 
     output_dir = tmp_path / "data" / "assembly"
@@ -1177,7 +1177,7 @@ def test_assembly_check_outputs_fails_entirely_null_column(tmp_path, monkeypatch
     config_path = tmp_path / "assembly_datasets.yaml"
     config_path.write_text(ASSEMBLY_CONFIG_YAML)
     monkeypatch.setattr(
-        "src.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
+        "river_pollution_brazil.data.assembly.constants.DEFAULT_CONFIG_PATH", str(config_path.relative_to(tmp_path))
     )
 
     output_dir = tmp_path / "data" / "assembly"

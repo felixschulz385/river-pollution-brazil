@@ -7,16 +7,16 @@ The per-source data-pipeline jobs that used to live here as hand-written
 `generate_river_network.sh`) are now submitted directly by the CLI:
 
 ```bash
-python -m src.cli data fetch      --source <source> --slurm [source flags...]
-python -m src.cli data preprocess --source <source> --phase <extract|aggregate> --slurm [source flags...]
-python -m src.cli data assemble   --dataset <id> --slurm
+python -m river_pollution_brazil.cli data fetch      --source <source> --slurm [source flags...]
+python -m river_pollution_brazil.cli data preprocess --source <source> --phase <extract|aggregate> --slurm [source flags...]
+python -m river_pollution_brazil.cli data assemble   --dataset <id> --slurm
 ```
 
 `--slurm` renders and submits an `sbatch` job whose body is the same
 command minus `--slurm`. Resource specs (partition/time/mem/cpus/conda env)
 live in `setup/slurm_jobs.yaml`, keyed by `<source>.<verb>[.<phase>]`.
 
-The remaining scripts in this directory are unrelated to `src.cli data`:
+The remaining scripts in this directory are unrelated to `river_pollution_brazil.cli data`:
 `execute_notebook.sh` executes analysis notebooks in place
 (`sbatch setup/slurm_scripts/execute_notebook.sh <notebook.ipynb> [...]`);
 `vscode-server.sh` starts a dev server. `compute_extraction_matrices.sh`,

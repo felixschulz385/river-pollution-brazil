@@ -6,27 +6,27 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from src.cli import main as data_cli_main
-from src.data.sources.climate.core import Climate
-from src.data.sources.climate.fetch.common import ClimateCredentialsError, ERA5_YEARS, load_cds_credentials
-from src.data.sources.climate.fetch.common import (
+from river_pollution_brazil.cli import main as data_cli_main
+from river_pollution_brazil.data.sources.climate.core import Climate
+from river_pollution_brazil.data.sources.climate.fetch.common import ClimateCredentialsError, ERA5_YEARS, load_cds_credentials
+from river_pollution_brazil.data.sources.climate.fetch.common import (
     load_download_manifest,
     manifest_path_for,
     retrieve_batched_dataset,
 )
-from src.data.sources.climate.fetch.era5_land_daily import (
+from river_pollution_brazil.data.sources.climate.fetch.era5_land_daily import (
     DATASET as DAILY_DATASET,
     build_era5_land_daily_request,
     fetch_era5_land_daily,
 )
-from src.data.sources.climate.fetch.era5_land_hourly import (
+from river_pollution_brazil.data.sources.climate.fetch.era5_land_hourly import (
     DATASET as HOURLY_DATASET,
     VARIABLES as HOURLY_VARIABLES,
     build_era5_land_hourly_boundary_request,
     build_era5_land_hourly_request,
     fetch_era5_land_hourly,
 )
-from src.data.sources.climate.fetch.verify import ERA5L_VALUE_RANGES, VerificationResult, verify_era5_grib_batch
+from river_pollution_brazil.data.sources.climate.fetch.verify import ERA5L_VALUE_RANGES, VerificationResult, verify_era5_grib_batch
 
 
 def _write_cdsapi(root: Path, contents: str) -> None:
@@ -45,10 +45,10 @@ DAILY_RUNNING_LIMIT = 40
 
 @pytest.fixture(autouse=True)
 def disable_climate_decency_waits(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("src.data.sources.climate.fetch.common._decency_wait", lambda *args, **kwargs: None)
-    monkeypatch.setattr("src.data.sources.climate.fetch.common._worker_wait", lambda *args, **kwargs: None)
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", TOTAL_MONTHLY_BATCHES + 10)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common._decency_wait", lambda *args, **kwargs: None)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common._worker_wait", lambda *args, **kwargs: None)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", TOTAL_MONTHLY_BATCHES + 10)
 
 
 def test_load_cds_credentials_reads_project_secret(tmp_path: Path) -> None:
@@ -121,7 +121,7 @@ def test_fetch_era5_land_hourly_builds_expected_yearly_requests(
             return DummyRemote(f"req-{len(submit_calls)}")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
 
@@ -215,7 +215,7 @@ def test_fetch_era5_land_daily_skips_existing_files(
             return DummyRemote(f"req-{len(submit_calls)}")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
 
@@ -264,7 +264,7 @@ def test_fetch_era5_land_daily_does_not_skip_without_success_manifest(
             return DummyRemote(f"req-{len(submit_calls)}")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
 
@@ -334,11 +334,11 @@ def test_fetch_era5_land_daily_resumes_and_downloads_successful_job(
             )()
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.era5_land_daily.verify_era5_grib_batch",
+        "river_pollution_brazil.data.sources.climate.fetch.era5_land_daily.verify_era5_grib_batch",
         lambda path, bands: VerificationResult(ok=True),
     )
 
@@ -408,7 +408,7 @@ def test_fetch_era5_land_daily_survives_expired_results_and_resubmits(
             )()
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
 
@@ -477,7 +477,7 @@ def test_fetch_era5_land_daily_marks_rejected_and_retries_when_queue_allows(
             )()
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
 
@@ -531,7 +531,7 @@ def test_fetch_era5_land_daily_marks_missing_remote_job_rejected_and_retries(
             )()
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
 
@@ -578,11 +578,11 @@ def test_fetch_era5_land_daily_skips_additional_remote_checks_after_running_limi
             raise AssertionError("submit should not be called when 150-slot logic is not under test")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 3)
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 3)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
 
     # fetch_era5_land_daily hardcodes max_running_remote_requests=1 (see
     # era5_land_daily.py), which overrides DATASET_RUNNING_REMOTE_REQUEST_LIMITS
@@ -634,11 +634,11 @@ def test_fetch_era5_land_hourly_stops_remote_checks_after_running_limit(
             raise AssertionError("submit should not be called when remote checks are being short-circuited")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 3)
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 3)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
 
     fetch_era5_land_hourly(root_dir=tmp_path)
 
@@ -719,14 +719,14 @@ def test_stale_remote_status_running_does_not_starve_other_batches(
             raise AssertionError("submit should not be called in this scenario")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
     # Only the genuinely-submitted batch is active, so capping the active
     # budget at 1 keeps the submit loop from touching the other ~478 batches
     # without manifests.
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 1)
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 1)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
 
     fetch_era5_land_hourly(root_dir=tmp_path)
 
@@ -779,18 +779,18 @@ def test_fetch_era5_land_hourly_skips_fresh_remote_checks(
             raise AssertionError("submit should not be called for active requests")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.ENABLE_PERIODIC_RECHECKS", False)
     # Only one manifest (active/submitted) exists among the full year-month
     # range this fetch covers; without capping the active-request budget at
     # that single manifest, the submit loop would try to submit every other
     # (manifest-less) batch in range, which DummyClient.submit rejects --
     # unrelated to what this test actually exercises (skipping a fresh check).
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 1)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 1)
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.datetime",
+        "river_pollution_brazil.data.sources.climate.fetch.common.datetime",
         type(
             "FixedDateTime",
             (),
@@ -841,10 +841,10 @@ def test_fetch_era5_land_daily_defers_new_submissions_when_queue_is_full(
             raise AssertionError("submit should not be called when the queue is full")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
-    monkeypatch.setattr("src.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 1)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common.MAX_ACTIVE_REMOTE_REQUESTS", 1)
 
     fetch_era5_land_daily(root_dir=tmp_path)
 
@@ -871,15 +871,15 @@ def test_climate_fetch_routes_supported_subtypes(
     arco_output = Sentinel(["arco"])
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.era5_land_hourly.fetch_era5_land_hourly",
+        "river_pollution_brazil.data.sources.climate.fetch.era5_land_hourly.fetch_era5_land_hourly",
         lambda root_dir=".": hourly_output,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.era5_land_daily.fetch_era5_land_daily",
+        "river_pollution_brazil.data.sources.climate.fetch.era5_land_daily.fetch_era5_land_daily",
         lambda root_dir=".": daily_output,
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.era5_land_arco.fetch_era5_land_arco",
+        "river_pollution_brazil.data.sources.climate.fetch.era5_land_arco.fetch_era5_land_arco",
         lambda root_dir=".": arco_output,
     )
 
@@ -909,7 +909,7 @@ def test_climate_preprocess_is_not_split_by_subtype(
         return worker_output
 
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land.preprocess_era5_land_worker",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land.preprocess_era5_land_worker",
         fake_worker,
     )
 
@@ -926,7 +926,7 @@ def test_climate_fetch_era5_land_arco_does_the_real_work(
     arco_output = object()
 
     monkeypatch.setattr(
-        "src.data.sources.climate.preprocess.era5_land_arco.preprocess_era5_land_arco",
+        "river_pollution_brazil.data.sources.climate.preprocess.era5_land_arco.preprocess_era5_land_arco",
         lambda root_dir=".": arco_output,
     )
 
@@ -956,7 +956,7 @@ def test_verify_era5_grib_batch_passes_for_reasonable_values(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     dataset = _era5_dataset({"2t": np.full((1, 2, 2), 290.0), "2d": np.full((1, 2, 2), 280.0)})
-    monkeypatch.setattr("src.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
 
     result = verify_era5_grib_batch(tmp_path / "fake.grib", bands=["2t", "2d"])
 
@@ -969,7 +969,7 @@ def test_verify_era5_grib_batch_flags_out_of_range_values(
 ) -> None:
     lo, hi = ERA5L_VALUE_RANGES["2t"]
     dataset = _era5_dataset({"2t": np.full((1, 2, 2), hi + 50.0)})
-    monkeypatch.setattr("src.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
 
     result = verify_era5_grib_batch(tmp_path / "fake.grib", bands=["2t"])
 
@@ -986,7 +986,7 @@ def test_verify_era5_grib_batch_tolerates_ocean_masked_nulls(
     values = np.full((1, 2, 5), 290.0)
     values[0, 0, :3] = np.nan  # 30% null -- comfortably below MAX_NULL_FRACTION
     dataset = _era5_dataset({"2t": values})
-    monkeypatch.setattr("src.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
 
     result = verify_era5_grib_batch(tmp_path / "fake.grib", bands=["2t"])
 
@@ -1000,7 +1000,7 @@ def test_verify_era5_grib_batch_flags_null_values_beyond_ocean_margin(
     values[0, :, :] = np.nan
     values[0, 0, 0] = 290.0  # 90% null -- well beyond plausible ocean coverage
     dataset = _era5_dataset({"2t": values})
-    monkeypatch.setattr("src.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
 
     result = verify_era5_grib_batch(tmp_path / "fake.grib", bands=["2t"])
 
@@ -1012,7 +1012,7 @@ def test_verify_era5_grib_batch_flags_missing_band(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     dataset = _era5_dataset({"2t": np.full((1, 2, 2), 290.0)})
-    monkeypatch.setattr("src.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.preprocess.era5_land._open_era5_dataset", lambda path: dataset)
 
     result = verify_era5_grib_batch(tmp_path / "fake.grib", bands=["2t", "swvl1"])
 
@@ -1065,12 +1065,12 @@ def test_retrieve_batched_dataset_reschedules_then_caps_verification_failures(
             )()
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
     # Bypass the remote-recheck cooldown so each run below re-checks the
     # batch immediately, simulating successive worker cycles.
-    monkeypatch.setattr("src.data.sources.climate.fetch.common._manifest_is_due_for_remote_check", lambda manifest: True)
+    monkeypatch.setattr("river_pollution_brazil.data.sources.climate.fetch.common._manifest_is_due_for_remote_check", lambda manifest: True)
 
     def run_once():
         retrieve_batched_dataset(
@@ -1158,13 +1158,13 @@ def test_retrieve_batched_dataset_resolves_active_requests_from_bulk_listing(
             raise AssertionError("submit should not be called for active requests")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
     # Force the cooldown open so both batches are candidates this cycle; the
     # point of the test is that they're still resolved without get_remote.
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common._manifest_is_due_for_remote_check",
+        "river_pollution_brazil.data.sources.climate.fetch.common._manifest_is_due_for_remote_check",
         lambda manifest: True,
     )
 
@@ -1228,13 +1228,13 @@ def test_retrieve_batched_dataset_downloads_finished_request_from_bulk_listing(
             raise AssertionError("submit should not be called")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
     # Cooldown firmly shut: a request the listing reports as finished must be
     # picked up anyway, rather than waiting the accepted-recheck cooldown out.
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common._manifest_is_due_for_remote_check",
+        "river_pollution_brazil.data.sources.climate.fetch.common._manifest_is_due_for_remote_check",
         lambda manifest: False,
     )
 
@@ -1285,11 +1285,11 @@ def test_retrieve_batched_dataset_falls_back_when_bulk_listing_errors(
             raise AssertionError("submit should not be called for active requests")
 
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common.create_datastores_client",
+        "river_pollution_brazil.data.sources.climate.fetch.common.create_datastores_client",
         lambda root_dir=".": DummyClient(),
     )
     monkeypatch.setattr(
-        "src.data.sources.climate.fetch.common._manifest_is_due_for_remote_check",
+        "river_pollution_brazil.data.sources.climate.fetch.common._manifest_is_due_for_remote_check",
         lambda manifest: True,
     )
 

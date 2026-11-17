@@ -3,14 +3,14 @@ from __future__ import annotations
 import pandas as pd
 from selenium.common.exceptions import InvalidSessionIdException
 
-from src.data.sources.sensor_data.fetch.data import download as download_module
-from src.data.sources.sensor_data.fetch.data.download import (
+from river_pollution_brazil.data.sources.sensor_data.fetch.data import download as download_module
+from river_pollution_brazil.data.sources.sensor_data.fetch.data.download import (
     _download_log_frame,
     _station_code_matches,
     _wait_for_download_completion,
     download_by_id,
 )
-from src.data.sources.sensor_data.fetch.database import (
+from river_pollution_brazil.data.sources.sensor_data.fetch.database import (
     SENSOR_DOWNLOADS_TABLE,
     append_dataframe_table,
     read_dataframe_table,

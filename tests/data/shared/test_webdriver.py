@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from src.data.shared.webdriver import ManagedBrowser
+from river_pollution_brazil.data.shared.webdriver import ManagedBrowser
 
 
 def test_managed_browser_exit_skips_quit_and_warns_when_keep_open_on_error(
@@ -14,7 +14,7 @@ def test_managed_browser_exit_skips_quit_and_warns_when_keep_open_on_error(
     quit_calls = []
     monkeypatch.setattr(browser, "quit", lambda: quit_calls.append(True))
 
-    with caplog.at_level("WARNING", logger="src.data.shared.webdriver"):
+    with caplog.at_level("WARNING", logger="river_pollution_brazil.data.shared.webdriver"):
         result = browser.__exit__(RuntimeError, RuntimeError("boom"), None)
 
     assert result is False

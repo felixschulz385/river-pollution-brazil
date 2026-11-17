@@ -4,7 +4,7 @@ import os
 
 import pytest
 
-from src.data.shared.batches import (
+from river_pollution_brazil.data.shared.batches import (
     load_manifest,
     manifest_path,
     update_manifest_entry,

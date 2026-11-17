@@ -3,7 +3,7 @@ import odc.geo.xr  # noqa: F401 -- registers the .odc xarray accessor
 import xarray as xr
 from shapely.geometry import box
 
-from src.data.shared.spatial_tabular import crop_unique_counts
+from river_pollution_brazil.data.shared.spatial_tabular import crop_unique_counts
 
 
 def _fixture_raster():

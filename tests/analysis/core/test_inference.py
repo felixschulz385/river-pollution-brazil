@@ -1,22 +1,15 @@
-"""Tests for the FE-demeaned wild-cluster bootstrap in src.analysis.core.inference."""
+"""Tests for the FE-demeaned wild-cluster bootstrap in river_pollution_brazil.analysis.core.inference."""
 
 from __future__ import annotations
-
-from pathlib import Path
-import sys
 
 import numpy as np
 import pandas as pd
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
 pf = pytest.importorskip("pyfixest")
 pytest.importorskip("wildboottest")
 
-from src.analysis.core.inference import poisson_score_bootstrap, wild_cluster_bootstrap
+from river_pollution_brazil.analysis.core.inference import poisson_score_bootstrap, wild_cluster_bootstrap
 
 
 def _panel(effect=0.0, n_basins=30, stations_per_basin=4, samples=12, seed=0):

@@ -2,18 +2,11 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-import sys
-
 import geopandas as gpd
 import pandas as pd
 from shapely.geometry import box
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from src.analysis.core import geography
+from river_pollution_brazil.analysis.core import geography
 
 
 def test_legal_amazon_takes_full_states_and_maranhao_west_of_44(tmp_path):

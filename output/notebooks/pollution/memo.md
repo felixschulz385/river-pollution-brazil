@@ -47,7 +47,7 @@ y ~ ALR(pasture, agriculture, unclassified farming, urban, other)
 
 `river_network_otto_basins.parquet` maps every river trench to its Otto Pfafstetter
 basin at levels 1–6, from the attributes of the BHO drainage-area layer
-(`python -m src.data.sources.river_network otto-basins`, about 10 s). `sensor_panel`
+(`python -m river_pollution_brazil.data.sources.river_network otto-basins`, about 10 s). `sensor_panel`
 carries levels 2–5. Cluster counts over sensor samples:
 
 | Level | Basins | Effective (inverse HHI) | Largest share |
@@ -60,7 +60,7 @@ carries levels 2–5. Cluster counts over sensor samples:
 
 Some outcome samples have only a few dozen basins, so every land-cover coefficient also
 gets a restricted wild-cluster bootstrap p-value (§5.7 of `02_analysis.ipynb`,
-`src/analysis/core/inference.py`). pyfixest's `wildboottest` builds a dense one-hot matrix of
+`src/river_pollution_brazil/analysis/core/inference.py`). pyfixest's `wildboottest` builds a dense one-hot matrix of
 the ~5,700 station FE and is infeasible here. The module bootstraps the FE-demeaned
 design instead, which is equivalent by Frisch–Waugh–Lovell.
 
@@ -113,6 +113,6 @@ imprecise nulls. There are modestly more significant results than chance would g
 
 ## Files
 
-- Model setup: `src/analysis/pollution/model.py`
-- Inference: `src/analysis/core/inference.py`
+- Model setup: `src/river_pollution_brazil/analysis/pollution/model.py`
+- Inference: `src/river_pollution_brazil/analysis/core/inference.py`
 - Coefficients and bootstrap: `output/analysis/pollution/`

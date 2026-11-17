@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 from scipy.sparse import csr_matrix
 
-from src.data.sources.climate import assembly
+from river_pollution_brazil.data.sources.climate import assembly
 
 
 def test_annual_aggregate_sql_nulls_min_max_for_partial_year_coverage():
@@ -184,7 +184,7 @@ def test_partitioned_trench_day_paths_warns_on_full_directory_fallback(tmp_path,
     climate_path = tmp_path / "climate"
     climate_path.mkdir()
 
-    with caplog.at_level("WARNING", logger="src.data.sources.climate.assembly"):
+    with caplog.at_level("WARNING", logger="river_pollution_brazil.data.sources.climate.assembly"):
         paths = assembly._partitioned_trench_day_paths(
             climate_path,
             start_date=pd.Timestamp("2021-01-01"),
@@ -200,7 +200,7 @@ def test_partitioned_trench_day_paths_uses_existing_partitions_without_warning(t
     partition_dir = climate_path / "year=2021" / "month=01"
     partition_dir.mkdir(parents=True)
 
-    with caplog.at_level("WARNING", logger="src.data.sources.climate.assembly"):
+    with caplog.at_level("WARNING", logger="river_pollution_brazil.data.sources.climate.assembly"):
         paths = assembly._partitioned_trench_day_paths(
             climate_path,
             start_date=pd.Timestamp("2021-01-01"),

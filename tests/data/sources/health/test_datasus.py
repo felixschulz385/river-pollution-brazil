@@ -3,8 +3,8 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from src.data.shared.batches import load_manifest
-from src.data.sources.health.fetch import datasus as datasus_module
+from river_pollution_brazil.data.shared.batches import load_manifest
+from river_pollution_brazil.data.sources.health.fetch import datasus as datasus_module
 
 
 class _FakeDriver:

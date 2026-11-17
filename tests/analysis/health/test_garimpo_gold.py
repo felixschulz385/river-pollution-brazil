@@ -2,20 +2,13 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-import sys
-
 import numpy as np
 import pandas as pd
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from src.analysis.health import garimpo_gold as G
-from src.analysis.health import model as H
-from src.analysis.core import panels
+from river_pollution_brazil.analysis.health import garimpo_gold as G
+from river_pollution_brazil.analysis.health import model as H
+from river_pollution_brazil.analysis.core import panels
 
 
 def _panel_rows(mun_id, years, gold_50, biome="Amazônia", local=0.0):

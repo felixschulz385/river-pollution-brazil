@@ -5,8 +5,8 @@ import pandas as pd
 import pytest
 from scipy.sparse import csr_matrix
 
-from src.data.sources import river_network as rn_module
-from src.data.shared.adm2_upstream_buckets import build_adm2_upstream_bucket_table
+from river_pollution_brazil.data.sources import river_network as rn_module
+from river_pollution_brazil.data.shared.adm2_upstream_buckets import build_adm2_upstream_bucket_table
 
 
 class _FakeRiverNetwork:

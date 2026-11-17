@@ -5,9 +5,9 @@ import pandas as pd
 import pytest
 from shapely.geometry import box
 
-from src.data.sources.enforcement.constants import PRIORITY_COLUMNS, priority_path
-from src.data.sources.enforcement.preprocess import build_priority_list, fold_name, priority_list_adm2
-from src.data.verification.sources import _enforcement_priority_checks
+from river_pollution_brazil.data.sources.enforcement.constants import PRIORITY_COLUMNS, priority_path
+from river_pollution_brazil.data.sources.enforcement.preprocess import build_priority_list, fold_name, priority_list_adm2
+from river_pollution_brazil.data.verification.sources import _enforcement_priority_checks
 
 
 GADM = [

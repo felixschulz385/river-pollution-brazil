@@ -5,8 +5,8 @@ import math
 import pandas as pd
 import pytest
 
-from src.data.sources.land_cover.composition import compute_kernel_weighted_composition
-from src.data.sources.land_cover.constants import LAND_COVER_ALR_CLASSES, LAND_COVER_LEAF_CLASSES
+from river_pollution_brazil.data.sources.land_cover.composition import compute_kernel_weighted_composition
+from river_pollution_brazil.data.sources.land_cover.constants import LAND_COVER_ALR_CLASSES, LAND_COVER_LEAF_CLASSES
 
 
 def _rows_for_bucket(station_code, year, bucket, *, forest, nonforest_nat, pasture, agriculture, urban, mining, other_raw, water):

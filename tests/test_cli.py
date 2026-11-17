@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 def _run_cli(args: list[str], timeout: int = 60) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "src.cli", *args],
+        [sys.executable, "-m", "river_pollution_brazil.cli", *args],
         cwd=PROJECT_ROOT,
         capture_output=True,
         text=True,
@@ -89,10 +89,10 @@ def test_preprocess_passes_through_silently_once_prerequisites_are_satisfied(tmp
     import pandas as pd
     from shapely.geometry import Point
 
-    from src.data.sources.biomes.constants import archive_path
-    from src.data.sources.gadm.constants import DEFAULT_ADM0_LAYER, DEFAULT_ADM2_LAYER, DEFAULT_SIMPLIFIED_GADM_PATH
-    from src.data.sources.sensor_data.constants import get_raw_dir
-    from src.data.sources.sensor_data.schema import RAW_STATIONS_PARQUET
+    from river_pollution_brazil.data.sources.biomes.constants import archive_path
+    from river_pollution_brazil.data.sources.gadm.constants import DEFAULT_ADM0_LAYER, DEFAULT_ADM2_LAYER, DEFAULT_SIMPLIFIED_GADM_PATH
+    from river_pollution_brazil.data.sources.sensor_data.constants import get_raw_dir
+    from river_pollution_brazil.data.sources.sensor_data.schema import RAW_STATIONS_PARQUET
 
     stations = pd.DataFrame({"station_code": ["11111111"]})
     stations_geo = gpd.GeoDataFrame(
@@ -124,13 +124,13 @@ def test_preprocess_passes_through_silently_once_prerequisites_are_satisfied(tmp
 
 
 def test_slurm_uses_the_product_specific_job_spec(monkeypatch):
-    from src import cli
-    from src.data.shared import slurm
+    from river_pollution_brazil import cli
+    from river_pollution_brazil.data.shared import slurm
 
     rendered = {}
     monkeypatch.setattr(slurm, "render_sbatch_script", lambda spec, argv, log_dir: rendered.update(spec=spec) or "")
     monkeypatch.setattr(slurm, "submit_job", lambda script: "123")
-    monkeypatch.setattr(sys, "argv", ["src.cli", "data", "preprocess", "--slurm"])
+    monkeypatch.setattr(sys, "argv", ["river_pollution_brazil.cli", "data", "preprocess", "--slurm"])
 
     assert cli._submit_slurm("land_cover.preprocess.extract", "land_cover_preprocess", product="mining") == 0
     assert rendered["spec"]["job_name"] == "extract_land_cover_mining"
@@ -140,7 +140,7 @@ def test_slurm_uses_the_product_specific_job_spec(monkeypatch):
 
 
 def test_extract_flag_reads_both_spellings():
-    from src.cli import _extract_flag
+    from river_pollution_brazil.cli import _extract_flag
 
     assert _extract_flag(["--product", "mining"], "--product") == "mining"
     assert _extract_flag(["--product=mining"], "--product") == "mining"

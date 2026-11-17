@@ -5,8 +5,8 @@ import pandas as pd
 import pytest
 from shapely.geometry import Point, box
 
-from src.data.sources.geology.constants import OTTO_GROUPS, UPSTREAM_COLUMNS, otto_column, upstream_count_column
-from src.data.sources.geology.upstream import (
+from river_pollution_brazil.data.sources.geology.constants import OTTO_GROUPS, UPSTREAM_COLUMNS, otto_column, upstream_count_column
+from river_pollution_brazil.data.sources.geology.upstream import (
     assign_trench,
     load_occurrence_groups,
     otto_exposure,
@@ -14,7 +14,7 @@ from src.data.sources.geology.upstream import (
     reach_counts,
     trench_counts,
 )
-from src.data.verification.sources import _geology_upstream_checks
+from river_pollution_brazil.data.verification.sources import _geology_upstream_checks
 
 
 @pytest.mark.parametrize(

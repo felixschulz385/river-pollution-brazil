@@ -3,7 +3,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from src.data.shared.sensor_upstream import (
+from river_pollution_brazil.data.shared.sensor_upstream import (
     collapse_same_period_observations,
     explode_list_matches,
     prepare_trench_adm2_matches,

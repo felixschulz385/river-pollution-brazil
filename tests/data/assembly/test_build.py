@@ -4,14 +4,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.data.assembly.build import (
+from river_pollution_brazil.data.assembly.build import (
     _aggregate_grouped_sum_source,
     _compute_kernel_weighted_bucket_values,
     _pivot_long_source,
     assemble_dataset,
     write_dataset,
 )
-from src.data.assembly.constants import (
+from river_pollution_brazil.data.assembly.constants import (
     ADM2_MODE,
     CLIMATE_BUCKETED_SOURCE_TYPE,
     GROUPED_SUM_SOURCE_TYPE,
@@ -21,7 +21,7 @@ from src.data.assembly.constants import (
     MINING_BUCKETED_SOURCE_TYPE,
     SENSOR_MODE,
 )
-from src.data.assembly.schema import AssemblyDataset, AssemblySource
+from river_pollution_brazil.data.assembly.schema import AssemblyDataset, AssemblySource
 
 
 def _bucket_rows(entity_key, entity_value, year, bucket):

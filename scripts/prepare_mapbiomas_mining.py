@@ -4,7 +4,7 @@
 Input: the 41-band tiles written by `scripts/gee_export_mapbiomas_mining.js`
 (`<prefix>-<row offset>-<col offset>.tif`, all on the asset's grid).
 
-Output, for the land-cover pipeline (`src/data/sources/land_cover/mining.py`):
+Output, for the land-cover pipeline (`src/river_pollution_brazil/data/sources/land_cover/mining.py`):
   - `mapbiomas_mining_substances_c11_<year>.tif`: one band, uint16, no nodata
     value, so pixels without mining (and tiles Earth Engine skipped as empty)
     read as class 0;
@@ -31,10 +31,10 @@ from joblib import Parallel, delayed
 from rasterio.transform import Affine
 from rasterio.windows import Window
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from src.data.shared.slurm import resolve_n_jobs  # noqa: E402
-from src.data.sources.land_cover.mining import (  # noqa: E402
+from river_pollution_brazil.data.shared.slurm import resolve_n_jobs  # noqa: E402
+from river_pollution_brazil.data.sources.land_cover.mining import (  # noqa: E402
     MINING_BAND_TEMPLATE,
     MINING_DATADIR,
     MINING_FILENAME_TEMPLATE,
