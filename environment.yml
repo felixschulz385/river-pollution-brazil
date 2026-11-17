@@ -1,0 +1,69 @@
+# The dependency input: edit this file, then regenerate the lock in the same commit:
+#   conda-lock lock -f environment.yml -p linux-64 -p osx-64 \
+#     --pypi_to_conda_lookup_file orchestration/configs/pypi_to_conda.yaml
+# (run from the repository root, which holds virtual-packages.yml).
+# New machines and CI install from conda-lock.yml:
+#   conda-lock install -n river_pollution_brazil conda-lock.yml
+#   conda activate river_pollution_brazil && pip install -e .
+# Python and the repository tools come from conda-forge; the scientific and geospatial
+# stack comes from PyPI wheels, pinned to the versions of the scicore environment the
+# results were run in (conda env 311). The code reads pyfixest internals that 0.70
+# removed, so raise a pin only together with the code and tests that depend on it.
+name: river_pollution_brazil
+channels:
+  # By URL rather than "conda-forge": scicore's condarc aliases channel names to an
+  # internal mirror, whose URLs would end up in the lock and fail everywhere else.
+  - https://conda.anaconda.org/conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pytest
+  - ruff
+  - conda-lock
+  - ipykernel
+  - nbconvert
+  - unixodbc            # libodbc for the pyodbc wheel (the sensor_data Access reader)
+  - pip:
+      - numpy==2.4.6
+      - pandas==3.0.5
+      - pyarrow==25.0.0
+      - geopandas==1.1.4
+      - shapely==2.1.2
+      - pyproj==3.7.2
+      - rasterio==1.4.4
+      - rioxarray==0.19.0
+      - xarray==2026.7.0
+      - odc-geo==0.5.3
+      - zarr==3.1.6
+      - dask==2026.7.1
+      - networkx==3.6.1
+      - numpy-groupies==0.11.3
+      - joblib==1.5.3
+      - tqdm==4.69.1
+      - duckdb==1.5.5
+      - openpyxl==3.1.5
+      - scipy==1.17.1
+      - scikit-learn==1.9.0
+      - pyfixest==0.60.0
+      # pyfixest's dependencies that compute (demeaning) or format (tables) its results
+      - numba==0.66.0
+      - llvmlite==0.48.0
+      - maketables==0.1.8
+      - great-tables==0.22.0
+      - wildboottest==0.3.2
+      - statsmodels==0.14.6
+      - selenium==4.46.0
+      - webdriver-manager==4.1.2
+      - requests==2.34.2
+      - cdsapi==0.7.7
+      - ecmwf-datastores-client==0.5.1
+      - earthkit-data==1.1.0
+      # eckitlib 2.3+ (through earthkit-data) has osx-64 wheels only for macOS 15, which
+      # conda-lock cannot lock.
+      - eckitlib==2.1.0.21
+      - pyodbc==5.3.0
+      - google-cloud-bigquery==3.42.2
+      - pandas-gbq==0.35.0
+      - matplotlib==3.11.1
+      - pyyaml==6.0.3
+      - rich==15.0.0

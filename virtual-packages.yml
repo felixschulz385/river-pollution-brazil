@@ -1,0 +1,7 @@
+# Platform baselines conda-lock assumes when locking environment.yml (it reads this file
+# from the working directory). The PyPI wheels of the ECMWF libraries (through
+# earthkit-data) are built for glibc >= 2.28; scicore has glibc 2.35.
+subdirs:
+  linux-64:
+    packages:
+      __glibc: "2.28"

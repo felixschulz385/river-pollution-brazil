@@ -59,12 +59,19 @@ presentations and thesis figures) is preserved at the `thesis-archive` tag.
 
 ## Environment
 
-Python ≥ 3.11. `pyproject.toml` lists the dependencies; install the package in editable
+Python 3.11. `environment.yml` lists the dependencies (Python and the tools from
+conda-forge, the scientific and geospatial stack from PyPI wheels), and `conda-lock.yml`
+locks them for linux-64 and osx-64. Install from the lock, then the package in editable
 mode:
 
 ```bash
+conda-lock install -n river_pollution_brazil conda-lock.yml
+conda activate river_pollution_brazil
 pip install -e .
 ```
+
+After changing `environment.yml`, regenerate the lock in the same commit with the command
+at its top. On scicore the results were run in the conda env `311`, which the lock mirrors.
 
 The fetch pipelines that scrape web forms (DATASUS TabNet, the water-quality portal)
 need Chrome; `webdriver-manager` fetches the matching chromedriver on first use. A

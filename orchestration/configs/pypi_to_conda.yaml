@@ -1,0 +1,4 @@
+# PyPI-to-conda name mapping for conda-lock (--pypi_to_conda_lookup_file). Its default
+# mapping URL (regro/cf-graph-countyfair) no longer exists; with this empty mapping a
+# PyPI package is matched to the conda package of the same name.
+{}
