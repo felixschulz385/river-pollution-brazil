@@ -6,7 +6,7 @@ Three arms, each with its write-up; results and status are recorded there, not h
 |---|---|---|---|
 | `pollution/` | Does upstream land-cover change degrade water quality? | `data/assembly/sensor_panel.parquet` (`station_code`, `datetime`) | [`pollution/memo.md`](pollution/memo.md) |
 | `health/` | Does upstream land-cover change affect health downstream? | `data/assembly/adm2_panel.parquet` (`mun_id`, `year`) | [`health/memo.md`](health/memo.md) |
-| `garimpo/` | What drives garimpo supply, who responds, and which lever reduces it? | `adm2_panel` and monthly source tables | [`mining_economics_leads.md`](../research/mining_economics_leads.md) (Summary, Evidence) |
+| `garimpo/` | What drives garimpo supply, who responds, and which lever reduces it? | `adm2_panel` and monthly source tables | [`mining_economics_leads.md`](../output/research/mining_economics_leads.md) (Summary, Evidence) |
 
 In the pollution and health arms, land cover enters in 25 km rings upstream of the
 station or municipality.

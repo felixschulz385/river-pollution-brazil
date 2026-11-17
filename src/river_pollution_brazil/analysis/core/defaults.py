@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 # Otto Pfafstetter level-3 basins: errors are correlated along rivers, and level 3
-# leaves enough effective clusters (output/notebooks/pollution/memo.md, Clustering).
+# leaves enough effective clusters (notebooks/pollution/memo.md, Clustering).
 CLUSTER = "otto_basin_l3"
 
 # Municipality-year designs.

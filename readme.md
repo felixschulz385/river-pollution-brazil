@@ -14,8 +14,8 @@ The project has three linked arms:
 
 | Arm | Question | Panel | Write-up |
 |---|---|---|---|
-| Pollution | Does upstream land-cover change degrade river water quality? | `data/assembly/sensor_panel.parquet` (station × sample date) | `output/notebooks/pollution/memo.md` |
-| Health | Does upstream land-cover change affect health in downstream municipalities? | `data/assembly/adm2_panel.parquet` (municipality × year) | `output/notebooks/health/memo.md` |
+| Pollution | Does upstream land-cover change degrade river water quality? | `data/assembly/sensor_panel.parquet` (station × sample date) | `notebooks/pollution/memo.md` |
+| Health | Does upstream land-cover change affect health in downstream municipalities? | `data/assembly/adm2_panel.parquet` (municipality × year) | `notebooks/health/memo.md` |
 | Garimpo | What drives garimpo supply, who responds, and which policy lever reduces it? | `adm2_panel` and monthly tables of the sources | `output/research/mining_economics_leads.md` |
 
 ## Repository Layout
@@ -30,7 +30,7 @@ The project has three linked arms:
 - `src/river_pollution_brazil/config/`: reads the unified config (below).
 - `src/river_pollution_brazil/analysis/`: estimators used by the notebooks, in one package per arm
   (`pollution/`, `health/`, `garimpo/`) and `core/` for what the arms share.
-- `output/notebooks/`: analysis notebooks in `pollution/`, `health/` and `garimpo/`.
+- `notebooks/`: analysis notebooks in `pollution/`, `health/` and `garimpo/`.
 - `output/research/`: the garimpo research design and evidence, and the literature
   search.
 - `output/figures/`: figures used in this readme.
@@ -53,8 +53,8 @@ presentations and thesis figures) is preserved at the `thesis-archive` tag.
 | `src/river_pollution_brazil/data/output_file_formats.md` | Columns, keys and construction of every processed table |
 | `src/river_pollution_brazil/data/sources/climate/README.md` | The ERA5-Land variants and how to run them |
 | `orchestration/scripts/README.md` | Slurm submission and the remaining scripts |
-| `output/notebooks/README.md` | Index of the notebooks and the code behind them |
-| `output/notebooks/pollution/memo.md`, `output/notebooks/health/memo.md` | Model, results and caveats of each arm |
+| `notebooks/README.md` | Index of the notebooks and the code behind them |
+| `notebooks/pollution/memo.md`, `notebooks/health/memo.md` | Model, results and caveats of each arm |
 | `output/research/mining_economics_leads.md` | The garimpo research design: summary, leads, work plan, Evidence E1–E17, data inventory |
 
 ## Environment
@@ -189,7 +189,7 @@ grep -c '"pending"\|"failed"' data/health/raw/SIH_*/manifest.jsonl   # expect 0
 grep -c '"completed"' data/health/raw/birth_outcome_*/manifest.jsonl data/health/raw/mortality_age_*/manifest.jsonl data/health/raw/infant_deaths_icd10/manifest.jsonl
 ```
 
-Then preprocess, rebuild `adm2_panel` and re-run `output/notebooks/health/01_descriptives.ipynb`.
+Then preprocess, rebuild `adm2_panel` and re-run `notebooks/health/01_descriptives.ipynb`.
 
 Derived health outputs, in `data/health/processed/`:
 
@@ -487,17 +487,17 @@ Output: `data/nightlights/processed/nightlights_adm2.parquet`.
 
 ## Analysis
 
-The analysis runs in notebooks under `output/notebooks/` (index in
-`output/notebooks/README.md`). The three arms, `pollution`, `health` and `garimpo`,
+The analysis runs in notebooks under `notebooks/` (index in
+`notebooks/README.md`). The three arms, `pollution`, `health` and `garimpo`,
 are named by their outcome, and the same names organise the code
 (`src/river_pollution_brazil/analysis/<arm>/`), the tests (`tests/analysis/<arm>/`), the notebooks
-(`output/notebooks/<arm>/`) and the tables (`output/analysis/<arm>/`). A design belongs
+(`notebooks/<arm>/`) and the tables (`output/analysis/<arm>/`). A design belongs
 to the arm of its outcome: the health effects of gold mining are in `health`.
 `src/river_pollution_brazil/analysis/core/` holds what the arms share. Notebooks are executed in place on
 Slurm:
 
 ```bash
-sbatch orchestration/scripts/execute_notebook.sh output/notebooks/garimpo/06_raids.ipynb
+sbatch orchestration/scripts/execute_notebook.sh notebooks/garimpo/06_raids.ipynb
 ```
 
 Tables go to `output/analysis/<arm>/` (not tracked); the executed notebooks carry them.

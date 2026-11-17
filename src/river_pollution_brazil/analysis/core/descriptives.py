@@ -1,4 +1,4 @@
-"""Descriptive-statistics helpers shared by the `output/notebooks/*/01_descriptives` notebooks."""
+"""Descriptive-statistics helpers shared by the `notebooks/*/01_descriptives` notebooks."""
 
 from __future__ import annotations
 

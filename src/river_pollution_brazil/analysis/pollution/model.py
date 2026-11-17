@@ -1,10 +1,10 @@
 """Model setup for the pollution (sensor-panel) analysis.
 
 Implements the decisions recorded in §11 of
-`output/notebooks/pollution/01_descriptives.ipynb`: sample rules, outcome cleaning,
+`notebooks/pollution/01_descriptives.ipynb`: sample rules, outcome cleaning,
 the combined fecal-indicator series, CONAMA 357 exceedance outcomes, and land cover
 recomputed with a capped upstream reach. `build_pollution_panel` applies all of them
-and returns the estimation frame used by `output/notebooks/pollution/02_analysis.ipynb`.
+and returns the estimation frame used by `notebooks/pollution/02_analysis.ipynb`.
 """
 
 from __future__ import annotations

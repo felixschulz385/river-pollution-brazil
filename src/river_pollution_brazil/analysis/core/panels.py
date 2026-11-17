@@ -1,6 +1,6 @@
 """Loaders and variable groups for the assembled analysis panels.
 
-Shared by the notebooks under `output/notebooks/` so that the pollution
+Shared by the notebooks under `notebooks/` so that the pollution
 (sensor-indexed) and health (ADM2-indexed) workflows read the same columns
 the same way. Variable groups are derived from the unified config's `datasets`
 where possible rather than hard-coded, so they track the assembly config.

@@ -1,7 +1,7 @@
 # Garimpo supply in the Brazilian Amazon: research design
 
 *Living document; status as of 2026-11-04. It builds on the project's pollution and
-health arms (`output/notebooks/pollution/memo.md`, `output/notebooks/health/memo.md`).
+health arms (`notebooks/pollution/memo.md`, `notebooks/health/memo.md`).
 The evidence behind each claim is collected in the [Evidence](#evidence) section, with
 the location of its code.*
 
@@ -1088,7 +1088,7 @@ the code exists only outside the repo.
 
 ### E1. Pollution arm and mercury data
 
-*Code: `src/river_pollution_brazil/analysis/pollution/model.py`, `output/notebooks/pollution/` (memo).*
+*Code: `src/river_pollution_brazil/analysis/pollution/model.py`, `notebooks/pollution/` (memo).*
 
 - **Results.** Pasture raises lead (+5 pp) and cadmium (+4 pp) violations, and
   agriculture raises COD (+4% per SD). Upstream mining raises lead violations by about
@@ -1111,9 +1111,9 @@ the code exists only outside the repo.
 
 ### E2. The Amazon mining-presence result
 
-*Code: `src/river_pollution_brazil/analysis/health/model.py`, `output/notebooks/health/02_analysis.ipynb`; the gold
+*Code: `src/river_pollution_brazil/analysis/health/model.py`, `notebooks/health/02_analysis.ipynb`; the gold
 and 2020 diagnostics in `src/river_pollution_brazil/analysis/health/garimpo_gold.py` and
-`output/notebooks/health/03_garimpo_gold.ipynb`.*
+`notebooks/health/03_garimpo_gold.ipynb`.*
 
 - **Result.** Where mining (C10, class 30) appears within 50 km upstream, Amazon infant
   deaths rise by 0.21 log points, about 23% (bootstrap p = 0.0015). It rests on 36
@@ -1140,7 +1140,7 @@ and 2020 diagnostics in `src/river_pollution_brazil/analysis/health/garimpo_gold
 
 *Code: `scripts/prepare_mapbiomas_mining.py`, `src/river_pollution_brazil/data/sources/land_cover/mining.py`
 (`data preprocess --source land_cover --product mining`), `panels.adm2_upstream_mining`;
-checks in `output/notebooks/garimpo/01_measurement.ipynb`.*
+checks in `notebooks/garimpo/01_measurement.ipynb`.*
 
 - **Build checks.**
   - Per-trench totals are constant across years, and groups and phases add up.
@@ -1173,7 +1173,7 @@ checks in `output/notebooks/garimpo/01_measurement.ipynb`.*
 
 ### E4. Gate: upstream garimpo-gold share and health
 
-*Code: `src/river_pollution_brazil/analysis/health/garimpo_gold.py`, `output/notebooks/health/03_garimpo_gold.ipynb`;
+*Code: `src/river_pollution_brazil/analysis/health/garimpo_gold.py`, `notebooks/health/03_garimpo_gold.ipynb`;
 tables in `output/analysis/health/garimpo_gold/`.* Municipality and state×year FE,
 clustered by Otto-3 basin (38–57 clusters), wild-cluster bootstrap. Controls: other
 upstream mining, the local C10 mining terms, the health arm's controls. Sample:
@@ -1224,7 +1224,7 @@ upstream mining, the local C10 mining terms, the health arm's controls. Sample:
 ### E5. SIVEP as a measure of garimpo workers
 
 *Code: `src/river_pollution_brazil/data/sources/malaria` (the sample rules); checks in
-`output/notebooks/garimpo/01_measurement.ipynb`, tables in
+`notebooks/garimpo/01_measurement.ipynb`, tables in
 `output/analysis/garimpo/measurement/`.*
 
 - **Sample.** 5.38 million positive exams, excluding cure-verification slides. 312,276
@@ -1288,7 +1288,7 @@ upstream mining, the local C10 mining terms, the health arm's controls. Sample:
 ### E6. SGB gold geology
 
 *Code: `src/river_pollution_brazil/data/sources/geology`; checks in
-`output/notebooks/garimpo/01_measurement.ipynb`.*
+`notebooks/garimpo/01_measurement.ipynb`.*
 
 - **Fit to C11 garimpo gold in 2020.**
   - 96% of garimpo-gold area lies inside a gold province, 44% inside a gold district,
@@ -1332,7 +1332,7 @@ from other sources.
 
 ### E9. Moreno-Louzada's design
 
-*Code: `src/river_pollution_brazil/analysis/health/moreno_louzada.py`, `output/notebooks/health/04_moreno_louzada.ipynb`;
+*Code: `src/river_pollution_brazil/analysis/health/moreno_louzada.py`, `notebooks/health/04_moreno_louzada.ipynb`;
 tables in `output/analysis/health/moreno_louzada/`.*
 
 - **Design.**
@@ -1400,7 +1400,7 @@ tables in `output/analysis/health/moreno_louzada/`.*
 
 ### E10. Garimpo supply and the gold price
 
-*Code: `src/river_pollution_brazil/analysis/garimpo/supply.py`, `output/notebooks/garimpo/02_price_supply.ipynb`;
+*Code: `src/river_pollution_brazil/analysis/garimpo/supply.py`, `notebooks/garimpo/02_price_supply.ipynb`;
 tables in `output/analysis/garimpo/price_supply/`.*
 
 - **Design.** Lead 1's γ term on its own.
@@ -1446,7 +1446,7 @@ tables in `output/analysis/garimpo/price_supply/`.*
 
 ### E11. Garimpo and the laundering rules
 
-*Code: `src/river_pollution_brazil/analysis/garimpo/laundering.py`, `output/notebooks/garimpo/03_laundering.ipynb`;
+*Code: `src/river_pollution_brazil/analysis/garimpo/laundering.py`, `notebooks/garimpo/03_laundering.ipynb`;
 tables in `output/analysis/garimpo/laundering/`.*
 
 - **Design.** Lead 1's main equation.
@@ -1536,7 +1536,7 @@ tables in `output/analysis/garimpo/laundering/`.*
 
 ### E12. The 2019–20 shift: Roraima and the enforcement collapse
 
-*Code: `src/river_pollution_brazil/analysis/garimpo/shift.py`, `output/notebooks/garimpo/04_shift_2019.ipynb`;
+*Code: `src/river_pollution_brazil/analysis/garimpo/shift.py`, `notebooks/garimpo/04_shift_2019.ipynb`;
 tables in `output/analysis/garimpo/shift_2019/`.*
 
 - **Question.** Garimpo cases, gold PLG requests and non-garimpo malaria all break
@@ -1662,7 +1662,7 @@ tables in `output/analysis/garimpo/shift_2019/`.*
 
 ### E13. Night lights as a garimpo activity measure
 
-*Code: `src/river_pollution_brazil/analysis/garimpo/nightlights.py`, `output/notebooks/garimpo/05_nightlights.ipynb`;
+*Code: `src/river_pollution_brazil/analysis/garimpo/nightlights.py`, `notebooks/garimpo/05_nightlights.ipynb`;
 tables in `output/analysis/garimpo/nightlights/`.*
 
 - **Question.** C11 stops in 2019 and SIVEP counts infections. Do VIIRS night lights
@@ -1714,7 +1714,7 @@ tables in `output/analysis/garimpo/nightlights/`.*
 
 ### E14. Raids and displacement
 
-*Code: `src/river_pollution_brazil/analysis/garimpo/raids.py`, `output/notebooks/garimpo/06_raids.ipynb`; tables
+*Code: `src/river_pollution_brazil/analysis/garimpo/raids.py`, `notebooks/garimpo/06_raids.ipynb`; tables
 in `output/analysis/garimpo/raids/`. Monthly cases: `malaria_adm2_monthly.parquet`.*
 
 - **Question.** Do IBAMA's garimpo raids reduce garimpo where they happen, and does it
@@ -1767,7 +1767,7 @@ in `output/analysis/garimpo/raids/`. Monthly cases: `malaria_adm2_monthly.parque
 
 ### E15. Who responds to what: local and incoming workers
 
-*Code: `src/river_pollution_brazil/analysis/garimpo/groups.py`, `output/notebooks/garimpo/07_groups.ipynb`;
+*Code: `src/river_pollution_brazil/analysis/garimpo/groups.py`, `notebooks/garimpo/07_groups.ipynb`;
 tables in `output/analysis/garimpo/groups/`.*
 
 - **Question.** Lead 2's prediction 5: do outside crews respond to the returns to a site
@@ -1817,7 +1817,7 @@ tables in `output/analysis/garimpo/groups/`.*
 
 ### E16. Demarcation and garimpo inside Indigenous lands
 
-*Code: `src/river_pollution_brazil/analysis/garimpo/demarcation.py`, `output/notebooks/garimpo/08_demarcation.ipynb`;
+*Code: `src/river_pollution_brazil/analysis/garimpo/demarcation.py`, `notebooks/garimpo/08_demarcation.ipynb`;
 tables in `output/analysis/garimpo/demarcation/`. Overlaps:
 `protected_areas_trenches.parquet`.*
 
@@ -1860,7 +1860,7 @@ tables in `output/analysis/garimpo/demarcation/`. Overlaps:
 
 ### E17. Raid intensity
 
-*Code: `src/river_pollution_brazil/analysis/garimpo/intensity.py`, `output/notebooks/garimpo/09_raid_intensity.ipynb`;
+*Code: `src/river_pollution_brazil/analysis/garimpo/intensity.py`, `notebooks/garimpo/09_raid_intensity.ipynb`;
 tables in `output/analysis/garimpo/raid_intensity/`.*
 
 - **Question.** E14's episodes need 12 raid-free months, so the campaigns of 2023–25, which

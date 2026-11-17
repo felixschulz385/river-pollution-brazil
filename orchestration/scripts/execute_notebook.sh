@@ -8,7 +8,7 @@
 #SBATCH --mem=64G
 
 # Execute notebooks in place, in order, so their outputs are committed with them:
-#   sbatch orchestration/scripts/execute_notebook.sh output/notebooks/health/03_garimpo_gold.ipynb [...]
+#   sbatch orchestration/scripts/execute_notebook.sh notebooks/health/03_garimpo_gold.ipynb [...]
 # Submit from the project root (the log directory is relative to it). Raise
 # --time/--mem on the sbatch command line for heavier notebooks.
 

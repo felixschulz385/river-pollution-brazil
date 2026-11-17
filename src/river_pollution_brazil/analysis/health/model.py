@@ -1,11 +1,11 @@
 """Model setup for the health (ADM2-panel) analysis.
 
 Implements the decisions recorded in §9 of
-`output/notebooks/health/01_descriptives.ipynb`: the 2000-2024 window, the
+`notebooks/health/01_descriptives.ipynb`: the 2000-2024 window, the
 municipality sample, outcome counts with their exposure offsets, upstream land
 cover recomputed with a capped reach next to the local block, local climate,
 and the fixed-effect keys. `build_health_panel` applies all of them and returns
-the estimation frame used by `output/notebooks/health/02_analysis.ipynb`.
+the estimation frame used by `notebooks/health/02_analysis.ipynb`.
 """
 
 from __future__ import annotations
