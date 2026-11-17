@@ -1,7 +1,7 @@
-# Slurm resource specs for `python -m river_pollution_brazil.cli data <verb> --source X --slurm`.
+# Slurm resource specs for `river_pollution_brazil data <verb> --source X --slurm`.
 #
 # Keyed by "<source>.<verb>" or "<source>.<verb>.<phase>", matching the
-# SOURCE_REGISTRY / phase names in src/river_pollution_brazil/cli.py. Each entry is merged on top of
+# SOURCE_REGISTRY / phase names in src/river_pollution_brazil/data/sources/registry.py. Each entry is merged on top of
 # `defaults`. To add Slurm support for a source/verb combo that isn't listed
 # here yet, add a new key -- `--slurm` will otherwise fail with a clear error
 # pointing back at this file.
@@ -201,7 +201,7 @@ jobs:
     cpus_per_task: 4
     mem: 64G
 
-  # `python -m river_pollution_brazil.cli data assemble --dataset <sensor_panel|adm2_panel> --slurm`.
+  # `river_pollution_brazil data assemble --dataset <sensor_panel|adm2_panel> --slurm`.
   # One key covers both dataset ids -- `river_pollution_brazil.data.assembly.build` just merges
   # already-aggregated per-station/per-ADM2 parquet files in pandas (no raw
   # hydrology/raster work), so this is comparatively light; conservative

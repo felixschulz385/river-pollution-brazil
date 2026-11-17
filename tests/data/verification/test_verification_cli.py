@@ -14,7 +14,7 @@ def test_cli_summary_on_empty_root_reports_not_present_locally(tmp_path):
         [
             sys.executable,
             "-m",
-            "river_pollution_brazil.cli",
+            "river_pollution_brazil",
             "data",
             "summary",
             "--root-dir",
@@ -108,7 +108,7 @@ def test_cli_verify_single_source_on_empty_root(tmp_path):
         [
             sys.executable,
             "-m",
-            "river_pollution_brazil.cli",
+            "river_pollution_brazil",
             "data",
             "verify",
             "--root-dir",
@@ -129,7 +129,7 @@ def test_cli_verify_single_source_on_empty_root(tmp_path):
 
 
 def test_standalone_module_invocation(tmp_path):
-    """The module must also work outside the top-level `river_pollution_brazil.cli` dispatcher."""
+    """The module must also work outside the top-level `river_pollution_brazil` command line."""
     result = subprocess.run(
         [
             sys.executable,

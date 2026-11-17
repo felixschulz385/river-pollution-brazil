@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from river_pollution_brazil.cli import main as data_cli_main
+from river_pollution_brazil.cli.main import main as data_cli_main
 from river_pollution_brazil.data.sources.climate.core import Climate
 from river_pollution_brazil.data.sources.climate.fetch.common import ClimateCredentialsError, ERA5_YEARS, load_cds_credentials
 from river_pollution_brazil.data.sources.climate.fetch.common import (

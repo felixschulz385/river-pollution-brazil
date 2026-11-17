@@ -69,11 +69,11 @@ _SINGLE_STAGE_LABELS = {"biomes": "aggregate", "geology": "aggregate"}
 def _latest_stage(name, report) -> str:
     """Which processing phase this source has most recently reached.
 
-    Sources with `phases` in `river_pollution_brazil.cli.SOURCE_REGISTRY` (climate, land_cover,
+    Sources with `phases` in `river_pollution_brazil.data.sources.registry.SOURCE_REGISTRY` (climate, land_cover,
     sensor_data) split preprocessing into extract -> aggregate; everything
     else is a single step, labeled via `_SINGLE_STAGE_LABELS`.
     """
-    from river_pollution_brazil.cli import SOURCE_REGISTRY
+    from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
 
     spec = SOURCE_REGISTRY.get(name)
     phases = spec["phases"] if spec else None

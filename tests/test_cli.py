@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 def _run_cli(args: list[str], timeout: int = 60) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "river_pollution_brazil.cli", *args],
+        [sys.executable, "-m", "river_pollution_brazil", *args],
         cwd=PROJECT_ROOT,
         capture_output=True,
         text=True,
@@ -124,13 +124,13 @@ def test_preprocess_passes_through_silently_once_prerequisites_are_satisfied(tmp
 
 
 def test_slurm_uses_the_product_specific_job_spec(monkeypatch):
-    from river_pollution_brazil import cli
+    from river_pollution_brazil.cli.data import handlers as cli
     from river_pollution_brazil.data.shared import slurm
 
     rendered = {}
     monkeypatch.setattr(slurm, "render_sbatch_script", lambda spec, argv, log_dir: rendered.update(spec=spec) or "")
     monkeypatch.setattr(slurm, "submit_job", lambda script: "123")
-    monkeypatch.setattr(sys, "argv", ["river_pollution_brazil.cli", "data", "preprocess", "--slurm"])
+    monkeypatch.setattr(sys, "argv", ["river_pollution_brazil", "data", "preprocess", "--slurm"])
 
     assert cli._submit_slurm("land_cover.preprocess.extract", "land_cover_preprocess", product="mining") == 0
     assert rendered["spec"]["job_name"] == "extract_land_cover_mining"
@@ -140,8 +140,41 @@ def test_slurm_uses_the_product_specific_job_spec(monkeypatch):
 
 
 def test_extract_flag_reads_both_spellings():
-    from river_pollution_brazil.cli import _extract_flag
+    from river_pollution_brazil.cli.data.handlers import _extract_flag
 
     assert _extract_flag(["--product", "mining"], "--product") == "mining"
     assert _extract_flag(["--product=mining"], "--product") == "mining"
     assert _extract_flag(["--root-dir", "."], "--product") is None
+
+
+def test_console_script_lists_every_registered_source():
+    from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
+
+    script = Path(sys.executable).parent / "river_pollution_brazil"
+    result = subprocess.run(
+        [str(script), "data", "list"], cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=60
+    )
+
+    assert result.returncode == 0, result.stderr
+    listed = {line.split()[0] for line in result.stdout.splitlines() if line.strip()}
+    assert listed == set(SOURCE_REGISTRY)
+    assert "requires: river_network.preprocess, sensor_data.preprocess" in result.stdout
+
+
+def test_main_returns_one_instead_of_raising(monkeypatch, capsys):
+    from river_pollution_brazil.cli.data import handlers
+    from river_pollution_brazil.cli.main import main
+
+    def broken(args):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(handlers, "run_verification", broken)
+
+    assert main(["data", "summary"]) == 1
+    assert "boom" in capsys.readouterr().err
+
+
+def test_fetch_of_a_manual_source_exits_with_one():
+    from river_pollution_brazil.cli.main import main
+
+    assert main(["data", "fetch", "--source", "gadm", "--skip-dependency-check"]) == 1

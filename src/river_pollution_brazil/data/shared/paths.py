@@ -53,7 +53,7 @@ def processed_dir(root_dir: str | Path, source: str, stage: str | None = None) -
 
     ``stage`` should match the source's own processing phase names (e.g.
     ``"extract"``/``"aggregate"`` for sources with `phases` in
-    ``river_pollution_brazil.cli.SOURCE_REGISTRY``); omit it for single-stage sources.
+    ``river_pollution_brazil.data.sources.registry.SOURCE_REGISTRY``); omit it for single-stage sources.
     """
     base = source_root(root_dir, source) / "processed"
     return base / stage if stage else base

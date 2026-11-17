@@ -14,8 +14,8 @@ variant only -- `preprocess` always drains every GRIB-origin variant
 neither is a choice worth splitting on downstream of fetch:
 
 ```
-python -m river_pollution_brazil.cli data fetch --source climate --subtype <subtype> [--root-dir .]
-python -m river_pollution_brazil.cli data preprocess --source climate [--root-dir .]
+river_pollution_brazil data fetch --source climate --subtype <subtype> [--root-dir .]
+river_pollution_brazil data preprocess --source climate [--root-dir .]
 ```
 
 `--root-dir` defaults to the current working directory and should point at the
@@ -59,7 +59,7 @@ live ARCO store, slicing to our area, aggregating hourly -> daily, and
 writing into the local store all happen in one place, under `fetch`:
 
 ```
-python -m river_pollution_brazil.cli data fetch --source climate --subtype era5_land_arco --root-dir .
+river_pollution_brazil data fetch --source climate --subtype era5_land_arco --root-dir .
 ```
 
 `era5_land_arco` has no separate `preprocess` step - opening the live store,
@@ -84,8 +84,8 @@ Notes:
 Two steps, since this path still goes through CDS's async job queue:
 
 ```
-python -m river_pollution_brazil.cli data fetch --source climate --subtype era5_land_hourly --root-dir .
-python -m river_pollution_brazil.cli data preprocess --source climate --root-dir .
+river_pollution_brazil data fetch --source climate --subtype era5_land_hourly --root-dir .
+river_pollution_brazil data preprocess --source climate --root-dir .
 ```
 
 `fetch` submits one job per (year, month) batch (480 total), polls CDS, and
@@ -111,8 +111,8 @@ run in the background and resume if interrupted.
 ### CDS daily-mean (`era5_land_daily`) - temporary cross-check, not required
 
 ```
-python -m river_pollution_brazil.cli data fetch --source climate --subtype era5_land_daily --root-dir .
-python -m river_pollution_brazil.cli data preprocess --source climate --root-dir .
+river_pollution_brazil data fetch --source climate --subtype era5_land_daily --root-dir .
+river_pollution_brazil data preprocess --source climate --root-dir .
 ```
 
 This duplicates `2t`/`2d`/`swvl1`/`swvl2` via a second CDS product that

@@ -1,4 +1,4 @@
-"""Render and submit Slurm jobs equivalent to a `river_pollution_brazil.cli data` invocation.
+"""Render and submit Slurm jobs equivalent to a `river_pollution_brazil data` invocation.
 
 Resource specs live in `setup/slurm_jobs.yaml`, keyed by `<source>.<verb>`
 or `<source>.<verb>.<phase>` (see that file for the `defaults` block merged
@@ -41,7 +41,7 @@ def load_job_spec(key: str, config_path: Path = DEFAULT_JOB_CONFIG_PATH) -> dict
 
 
 def render_sbatch_script(spec: dict, command_argv: Sequence[str], log_dir: str) -> str:
-    """Render an sbatch script that runs `python -m river_pollution_brazil.cli <command_argv>`."""
+    """Render an sbatch script that runs `python -m river_pollution_brazil <command_argv>`."""
     # `#SBATCH` lines are directives read by Slurm's own parser, not bash, but a
     # value containing a newline could still forge an extra directive; reject
     # that up front. Values used on lines bash actually executes (`eval`,
@@ -100,7 +100,7 @@ def render_sbatch_script(spec: dict, command_argv: Sequence[str], log_dir: str) 
     if spec.get("extra_env"):
         lines.append("")
 
-    command = "python -m river_pollution_brazil.cli " + " ".join(shlex.quote(arg) for arg in command_argv)
+    command = "python -m river_pollution_brazil " + " ".join(shlex.quote(arg) for arg in command_argv)
     lines.append(command)
     lines.append("")
     return "\n".join(lines)

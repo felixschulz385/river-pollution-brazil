@@ -42,6 +42,9 @@ dependencies = [
     "rich>=13.0",
 ]
 
+[project.scripts]
+river_pollution_brazil = "river_pollution_brazil.cli.main:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

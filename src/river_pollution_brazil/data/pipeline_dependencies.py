@@ -1,12 +1,12 @@
 """Structured cross-source dependency graph gating `data fetch`/`data preprocess`/`data assemble`.
 
 Real data dependencies exist between sources (e.g. `sensor_data.preprocess()`
-hard-requires `river_network` and `gadm`, deep inside `preprocess/assembly.py`)
-but nothing in `src/river_pollution_brazil/cli.py` checks them before
-dispatching -- running a source out of order today just crashes inside its
-own preprocessing code. This module declares those dependencies explicitly,
-answers "what's blocking this stage" (`unmet_prerequisites`), and builds a
-topologically-ordered run plan for `--chain` (`build_chain`).
+hard-requires `river_network` and `gadm`, deep inside `preprocess/assembly.py`);
+run out of order, a source would crash inside its own preprocessing code. This
+module declares those dependencies explicitly, answers "what's blocking this
+stage" (`unmet_prerequisites`, which the command line checks before
+dispatching), and builds a topologically-ordered run plan for `--chain`
+(`build_chain`).
 
 "Fetched" is read from `SourceReport.fetch_status` (verification's raw
 fetched-artifact check): anything other than "not_present_locally" counts.
@@ -68,7 +68,7 @@ PIPELINE_DEPENDENCIES: dict[tuple[str, str], StagePrerequisites] = {
 }
 
 # Pseudo-source name for the global `data assemble` step, reused as a graph
-# node alongside the 7 real SOURCE_REGISTRY names.
+# node alongside the real SOURCE_REGISTRY names.
 ASSEMBLY_NODE = "assembly"
 
 
@@ -83,7 +83,7 @@ def assembly_prerequisites(root_dir: str = ".") -> StagePrerequisites:
     how `src/river_pollution_brazil/data/verification/sources.py`'s `_load_assembly_datasets_safe`
     already treats those cases.
     """
-    from river_pollution_brazil.cli import SOURCE_REGISTRY
+    from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
     from river_pollution_brazil.data.assembly.constants import DEFAULT_CONFIG_PATH
     from river_pollution_brazil.data.assembly.schema import load_assembly_config
 
@@ -116,7 +116,7 @@ def _has_automated_fetch(name: str) -> bool:
     `SOURCE_REGISTRY` entirely (e.g. `gadm`, a shared file with no owning
     source module) are treated the same as a registered `fetch=False`
     source: manual placement only."""
-    from river_pollution_brazil.cli import SOURCE_REGISTRY
+    from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
 
     return SOURCE_REGISTRY.get(name, {}).get("fetch", False)
 
@@ -129,7 +129,7 @@ def _self_fetch_problem(source: str, root_dir: str, verification) -> str | None:
     if report.fetch_status != "not_present_locally":
         return None
     if _has_automated_fetch(source):
-        return f"'{source}' has no raw data fetched yet (run: python -m river_pollution_brazil.cli data fetch --source {source})"
+        return f"'{source}' has no raw data fetched yet (run: river_pollution_brazil data fetch --source {source})"
     return f"'{source}' has no raw data present locally -- it must be placed manually (see readme.md)."
 
 
@@ -153,13 +153,13 @@ def unmet_prerequisites(source: str, verb: str, root_dir: str = ".") -> list[str
         if reports[name].fetch_status != "not_present_locally":
             continue
         if _has_automated_fetch(name):
-            problems.append(f"'{name}' has not been fetched yet (run: python -m river_pollution_brazil.cli data fetch --source {name})")
+            problems.append(f"'{name}' has not been fetched yet (run: river_pollution_brazil data fetch --source {name})")
         else:
             problems.append(f"'{name}' has no raw data present locally -- it must be placed manually (see readme.md).")
     for name in prereqs.requires_preprocessed:
         if not reports[name].preprocess_complete:
             problems.append(
-                f"'{name}' has not finished preprocessing yet (run: python -m river_pollution_brazil.cli data preprocess --source {name})"
+                f"'{name}' has not finished preprocessing yet (run: river_pollution_brazil data preprocess --source {name})"
             )
     return problems
 

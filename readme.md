@@ -20,7 +20,7 @@ The project has three linked arms:
 
 ## Repository Layout
 
-- `src/river_pollution_brazil/cli.py`: the command-line entry point.
+- `src/river_pollution_brazil/cli/`: the command line (`river_pollution_brazil <domain> <verb>`, also `python -m river_pollution_brazil`).
 - `src/river_pollution_brazil/data/`: data pipelines.
   - `sources/<source>/`: one package per data source (fetch, preprocess).
   - `assembly/`: joins processed sources into the panels defined in
@@ -84,18 +84,19 @@ Google BigQuery and needs Google Cloud credentials.
 ## Command-Line Interface
 
 ```bash
-python -m river_pollution_brazil.cli --help
+river_pollution_brazil --help
 ```
 
 `data` exposes a verb-first API, with `--source` picking which pipeline source a verb
 applies to:
 
 ```bash
-python -m river_pollution_brazil.cli data summary                       # pipeline completeness overview
-python -m river_pollution_brazil.cli data verify     --source <source>  # verify one source's outputs
-python -m river_pollution_brazil.cli data fetch      --source <source> [source flags...]
-python -m river_pollution_brazil.cli data preprocess --source <source> [--phase extract|aggregate] [source flags...]
-python -m river_pollution_brazil.cli data assemble   --dataset <id>     # join preprocessed sources
+river_pollution_brazil data list                          # sources, their steps and prerequisites
+river_pollution_brazil data summary                       # pipeline completeness overview
+river_pollution_brazil data verify     --source <source>  # verify one source's outputs
+river_pollution_brazil data fetch      --source <source> [source flags...]
+river_pollution_brazil data preprocess --source <source> [--phase extract|aggregate] [source flags...]
+river_pollution_brazil data assemble   --dataset <id>     # join preprocessed sources
 ```
 
 `--source` and `--phase` must precede any source-specific flags. `--source` is one of
@@ -112,13 +113,16 @@ preprocessed first), printing which prerequisites are missing and how to fix the
 `--chain` to run whatever is missing first, in the correct order, or
 `--skip-dependency-check` to bypass the check.
 
+Every verb takes `--log-level` and `--debug`. The command exits with 0 on success and 1
+on any error.
+
 Add `--slurm` to `fetch`/`preprocess`/`assemble` to submit the same invocation as a
 Slurm job instead of running it locally (see `setup/slurm_scripts/README.md`).
 Prerequisite steps run via `--chain` always run locally; only the requested step is
 submitted as a job.
 
 Each source package also has its own entry point, e.g.
-`python -m river_pollution_brazil.data.sources.climate --help`; `src/river_pollution_brazil/cli.py` delegates to these.
+`python -m river_pollution_brazil.data.sources.climate --help`; the `river_pollution_brazil` command delegates to these.
 
 The panels are rebuilt with `data assemble --dataset adm2_panel` and
 `--dataset sensor_panel`, and checked with `data verify --source assembly`.
@@ -135,9 +139,9 @@ sensor-data sources share. The biomes source downloads IBGE's biome polygons and
 each municipality and monitoring station to a biome.
 
 ```bash
-python -m river_pollution_brazil.cli data preprocess --source gadm
-python -m river_pollution_brazil.cli data fetch      --source biomes
-python -m river_pollution_brazil.cli data preprocess --source biomes
+river_pollution_brazil data preprocess --source gadm
+river_pollution_brazil data fetch      --source biomes
+river_pollution_brazil data preprocess --source biomes
 ```
 
 Outputs: `data/gadm/processed/gadm_simplified.gpkg`,
@@ -149,8 +153,8 @@ DATASUS data through TabNet: SIH hospitalizations, SINASC births and SIM deaths,
 municipality and year.
 
 ```bash
-python -m river_pollution_brazil.cli data fetch      --source health --subtype all
-python -m river_pollution_brazil.cli data preprocess --source health --subtype all
+river_pollution_brazil data fetch      --source health --subtype all
+river_pollution_brazil data preprocess --source health --subtype all
 ```
 
 Supported subtypes are `hospitalization`, `birth` and `mortality`. The fetch scrapes
@@ -195,9 +199,9 @@ each station and municipality. The fetch variants and their caveats are in
 `src/river_pollution_brazil/data/sources/climate/README.md`.
 
 ```bash
-python -m river_pollution_brazil.cli data fetch      --source climate --subtype <subtype>
-python -m river_pollution_brazil.cli data preprocess --source climate --phase extract --slurm
-python -m river_pollution_brazil.cli data preprocess --source climate --phase aggregate --slurm
+river_pollution_brazil data fetch      --source climate --subtype <subtype>
+river_pollution_brazil data preprocess --source climate --phase extract --slurm
+river_pollution_brazil data preprocess --source climate --phase aggregate --slurm
 ```
 
 Outputs: `data/climate/processed/extract/climate_era5_land.parquet`,
@@ -211,8 +215,8 @@ export it to parquet) and a single preprocess stage (clean the raw parquet,
 then join it with GADM/river_network into the final panel):
 
 ```bash
-python -m river_pollution_brazil.cli data fetch      --source sensor_data --root-dir .
-python -m river_pollution_brazil.cli data preprocess --source sensor_data --root-dir .
+river_pollution_brazil data fetch      --source sensor_data --root-dir .
+river_pollution_brazil data preprocess --source sensor_data --root-dir .
 ```
 
 `fetch` has no GADM/river_network dependency; `preprocess` does (it needs
@@ -236,9 +240,9 @@ transformation metadata of the cleaning step,
 Land-cover processing is also organized into fetch and preprocess (extract, then aggregate) stages:
 
 ```bash
-python -m river_pollution_brazil.cli data fetch      --source land_cover
-python -m river_pollution_brazil.cli data preprocess --source land_cover --phase extract --river-network-path data/river_network/processed
-python -m river_pollution_brazil.cli data preprocess --source land_cover --phase aggregate --river-network-path data/river_network/processed
+river_pollution_brazil data fetch      --source land_cover
+river_pollution_brazil data preprocess --source land_cover --phase extract --river-network-path data/river_network/processed
+river_pollution_brazil data preprocess --source land_cover --phase aggregate --river-network-path data/river_network/processed
 ```
 
 `fetch` downloads the MapBiomas Collection 10 annual coverage GeoTIFFs
@@ -262,8 +266,8 @@ Outputs:
 phases, ADM2 only:
 
 ```bash
-python -m river_pollution_brazil.cli data preprocess --source land_cover --phase extract   --product mining --slurm
-python -m river_pollution_brazil.cli data preprocess --source land_cover --phase aggregate --product mining --slurm
+river_pollution_brazil data preprocess --source land_cover --phase extract   --product mining --slurm
+river_pollution_brazil data preprocess --source land_cover --phase aggregate --product mining --slurm
 ```
 
 Its rasters are not downloadable directly. They are staged in two manual steps:
@@ -283,8 +287,8 @@ Outputs: `data/land_cover/processed/extract/land_cover_mining.parquet` and
 Population data is processed through:
 
 ```bash
-python -m river_pollution_brazil.cli data fetch      --source population --root-dir .
-python -m river_pollution_brazil.cli data preprocess --source population --root-dir .
+river_pollution_brazil data fetch      --source population --root-dir .
+river_pollution_brazil data preprocess --source population --root-dir .
 ```
 
 The population fetch step pulls raw data from BigQuery and therefore requires appropriate Google Cloud credentials and access to the configured billing project.
@@ -299,7 +303,7 @@ The river-network workflow has no automated fetch (raw hydrography/GADM files
 are placed manually) and is exposed through a single preprocess step:
 
 ```bash
-python -m river_pollution_brazil.cli data preprocess --source river_network \
+river_pollution_brazil data preprocess --source river_network \
   --output-dir data/river_network/processed
 ```
 
@@ -331,9 +335,9 @@ not answer from the HPC, so its `tis_poligonais_portarias` layer is downloaded
 by hand over a Brazilian VPN into `data/protected_areas/raw/funai_<date>/`.
 
 ```bash
-python -m river_pollution_brazil.cli data fetch      --source protected_areas
-python -m river_pollution_brazil.cli data preprocess --source protected_areas --slurm
-python -m river_pollution_brazil.cli data preprocess --source protected_areas --slurm --product trenches
+river_pollution_brazil data fetch      --source protected_areas
+river_pollution_brazil data preprocess --source protected_areas --slurm
+river_pollution_brazil data preprocess --source protected_areas --slurm --product trenches
 ```
 
 Outputs: `data/protected_areas/processed/protected_areas.parquet`,
@@ -351,9 +355,9 @@ protected areas that bar mining and were in force by 2012 (lead 1's IGD) are
 counted separately, from the `protected_areas` output:
 
 ```bash
-python -m river_pollution_brazil.cli data fetch      --source geology
-python -m river_pollution_brazil.cli data preprocess --source geology --slurm
-python -m river_pollution_brazil.cli data preprocess --source geology --product upstream --slurm
+river_pollution_brazil data fetch      --source geology
+river_pollution_brazil data preprocess --source geology --slurm
+river_pollution_brazil data preprocess --source geology --product upstream --slurm
 ```
 
 Outputs: `data/geology/processed/geology_adm2.parquet` and
@@ -368,8 +372,8 @@ residence and notification municipality, with garimpo cases split into local
 and incoming workers and infections abroad:
 
 ```bash
-python -m river_pollution_brazil.cli data fetch      --source malaria
-python -m river_pollution_brazil.cli data preprocess --source malaria
+river_pollution_brazil data fetch      --source malaria
+river_pollution_brazil data preprocess --source malaria
 ```
 
 Outputs: `data/malaria/processed/malaria_adm2.parquet`, cases by infection
@@ -382,8 +386,8 @@ The World Bank Pink Sheet gold price and the Banco Central do Brasil's
 BRL/USD rate (SGS series 1), both downloaded on every fetch:
 
 ```bash
-python -m river_pollution_brazil.cli data fetch      --source commodity_prices
-python -m river_pollution_brazil.cli data preprocess --source commodity_prices
+river_pollution_brazil data fetch      --source commodity_prices
+river_pollution_brazil data preprocess --source commodity_prices
 ```
 
 Outputs: monthly and annual gold prices in USD and BRL, with logs,
@@ -399,7 +403,7 @@ downloaded in a browser and placed in
 `data/mining/raw/anm_scm_microdados_<date>/`; the newest snapshot is used.
 
 ```bash
-python -m river_pollution_brazil.cli data preprocess --source mining --slurm
+river_pollution_brazil data preprocess --source mining --slurm
 ```
 
 Outputs: `data/mining/processed/mining_permits_adm2.parquet` (municipality × year) and
@@ -416,7 +420,7 @@ schema and checksum files, in `data/enforcement/raw/ibama_<YYYY-MM-DD>/`; the
 newest complete snapshot is used.
 
 ```bash
-python -m river_pollution_brazil.cli data preprocess --source enforcement --slurm
+river_pollution_brazil data preprocess --source enforcement --slurm
 ```
 
 Outputs: `data/enforcement/processed/ibama_records.parquet` and
@@ -428,8 +432,8 @@ those that left it, for 2008–2022 (Zenodo record 8412144, transcribed from the
 Diário Oficial), recoded to municipalities against GADM:
 
 ```bash
-python -m river_pollution_brazil.cli data fetch --source enforcement
-python -m river_pollution_brazil.cli data preprocess --source enforcement --product priority_list
+river_pollution_brazil data fetch --source enforcement
+river_pollution_brazil data preprocess --source enforcement --product priority_list
 ```
 
 Output: `data/enforcement/processed/priority_list_adm2.parquet`.
@@ -446,8 +450,8 @@ for all classes, clear-cut deforestation and mining, from the shapefile
 download placed as `data/cloud_cover/raw/deter-amz-<DD>-<MM>-<YYYY>-*.zip`.
 
 ```bash
-python -m river_pollution_brazil.cli data preprocess --source cloud_cover --slurm
-python -m river_pollution_brazil.cli data preprocess --source cloud_cover --product deter_alerts --slurm
+river_pollution_brazil data preprocess --source cloud_cover --slurm
+river_pollution_brazil data preprocess --source cloud_cover --product deter_alerts --slurm
 ```
 
 Outputs: `data/cloud_cover/processed/deter_clouds_adm2_month.parquet` and
@@ -464,7 +468,7 @@ downloaded by hand and placed, as served, in `data/nightlights/raw/`. The
 preprocess reads the `protected_areas` output and the `geology` occurrences.
 
 ```bash
-python -m river_pollution_brazil.cli data preprocess --source nightlights --slurm
+river_pollution_brazil data preprocess --source nightlights --slurm
 ```
 
 Output: `data/nightlights/processed/nightlights_adm2.parquet`.
@@ -488,7 +492,7 @@ sbatch setup/slurm_scripts/execute_notebook.sh output/notebooks/garimpo/06_raids
 Tables go to `output/analysis/<arm>/` (not tracked); the executed notebooks carry them.
 
 An earlier regression pipeline for the sensor panel (`src/river_pollution_brazil/analysis/sensor_data/`, run
-as `python -m river_pollution_brazil.cli analysis sensor-data`) is preserved at the
+as `river_pollution_brazil analysis sensor-data`) is preserved at the
 `sensor-analysis-archive` tag.
 
 ![Project workflow](/output/figures/data_workflow.png)

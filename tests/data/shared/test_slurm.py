@@ -68,7 +68,7 @@ def test_render_sbatch_script_includes_directives_and_command(config_path):
     assert "conda activate 311" in script
     assert "cd /project" in script
     assert "export OMP_NUM_THREADS=1" in script
-    assert "python -m river_pollution_brazil.cli data preprocess --source climate --phase extract" in script
+    assert "python -m river_pollution_brazil data preprocess --source climate --phase extract" in script
 
 
 def test_render_sbatch_script_quotes_shell_metacharacters_in_spec_values(config_path):

@@ -165,7 +165,7 @@ def load_protected_areas(root_dir=".", path=None):
     path = Path(root_dir) / (path or DEFAULT_AREAS_OUTPUT_PATH)
     if not path.exists():
         raise FileNotFoundError(
-            f"{path} is missing; run `python -m river_pollution_brazil.cli data preprocess --source protected_areas` first."
+            f"{path} is missing; run `river_pollution_brazil data preprocess --source protected_areas` first."
         )
     return gpd.read_parquet(path)
 
