@@ -16,8 +16,6 @@ import subprocess
 from pathlib import Path
 from typing import Sequence
 
-import yaml
-
 from river_pollution_brazil.config import settings
 
 _ENV_VAR_NAME_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -29,9 +27,18 @@ class SlurmJobSpecError(Exception):
     """Raised when `orchestration/configs/slurm_jobs.yaml` has no entry for a requested key."""
 
 
-def load_job_spec(key: str, config_path: Path = DEFAULT_JOB_CONFIG_PATH) -> dict:
-    """Return the resource spec for `key`, merged with the config's `defaults` block."""
-    config = yaml.safe_load(Path(config_path).read_text()) or {}
+# Per-run overrides (`--slurm-<name>` flags) and the spec field each one sets.
+OVERRIDE_FIELDS = {"time": "time", "mem": "mem", "cpus": "cpus_per_task", "qos": "qos", "partition": "partition"}
+
+
+def load_job_spec(key: str, config_path: Path = DEFAULT_JOB_CONFIG_PATH, overrides: dict | None = None) -> dict:
+    """Return the resource spec for `key`, merged with the config's `defaults` block.
+
+    A `slurm_jobs.local.yaml` next to the config is applied on top (per-machine
+    values), `project_dir` defaults to this project's root, and `overrides`
+    (keys of `OVERRIDE_FIELDS`, None for unset) replace single fields for one run.
+    """
+    config = settings.read(config_path)
     jobs = config.get("jobs", {})
     if key not in jobs:
         available = ", ".join(sorted(jobs)) or "(none defined)"
@@ -39,7 +46,11 @@ def load_job_spec(key: str, config_path: Path = DEFAULT_JOB_CONFIG_PATH) -> dict
             f"No Slurm job defined for '{key}' in {config_path}. "
             f"Available keys: {available}. Add an entry or run without --slurm."
         )
-    return {**config.get("defaults", {}), **jobs[key]}
+    spec = {"project_dir": str(settings.PROJECT_ROOT), **config.get("defaults", {}), **jobs[key]}
+    for name, value in (overrides or {}).items():
+        if value is not None:
+            spec[OVERRIDE_FIELDS[name]] = value
+    return spec
 
 
 def render_sbatch_script(spec: dict, command_argv: Sequence[str], log_dir: str) -> str:
@@ -70,6 +81,9 @@ def render_sbatch_script(spec: dict, command_argv: Sequence[str], log_dir: str) 
     lines = [
         "#!/bin/bash",
         f"#SBATCH --job-name={job_name}",
+        # The job's working directory, against which Slurm resolves the
+        # relative --output path, whatever directory it was submitted from.
+        f"#SBATCH --chdir={spec['project_dir']}",
         # A single combined log, not a separate --error file: this repo's
         # CLI reports routine progress via `logging.info(...)` (see
         # `configure_logging()`), and Python's logging module defaults to

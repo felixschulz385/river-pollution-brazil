@@ -127,7 +127,10 @@ on any error.
 Add `--slurm` to `fetch`/`preprocess`/`assemble` to submit the same invocation as a
 Slurm job instead of running it locally (see `orchestration/scripts/README.md`).
 Prerequisite steps run via `--chain` always run locally; only the requested step is
-submitted as a job.
+submitted as a job. `--dry-run` prints the job script instead of submitting it (and only
+lists the `--chain` steps), and `--slurm-time`, `--slurm-mem`, `--slurm-cpus`,
+`--slurm-qos` and `--slurm-partition` override the spec for one run. Logs go to
+`log/data/<source>/` (`orchestration/scripts/LOGGING.md`).
 
 Each source package also has its own entry point, e.g.
 `python -m river_pollution_brazil.data.sources.climate --help`; the `river_pollution_brazil` command delegates to these.

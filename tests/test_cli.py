@@ -5,6 +5,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+import pytest
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -123,20 +125,36 @@ def test_preprocess_passes_through_silently_once_prerequisites_are_satisfied(tmp
     assert "prerequisites not satisfied" not in result.stderr
 
 
-def test_slurm_uses_the_product_specific_job_spec(monkeypatch):
-    from river_pollution_brazil.cli.data import handlers as cli
+def _dry_run(capsys, *flags):
+    from river_pollution_brazil.cli.main import main
+
+    argv = ["data", "preprocess", "--source", "land_cover", "--phase", "extract", "--skip-dependency-check",
+            "--slurm", "--dry-run", *flags]
+    assert main(argv) == 0
+    return capsys.readouterr().out
+
+
+def test_slurm_uses_the_product_specific_job_spec(monkeypatch, capsys):
     from river_pollution_brazil.data.shared import slurm
 
-    rendered = {}
-    monkeypatch.setattr(slurm, "render_sbatch_script", lambda spec, argv, log_dir: rendered.update(spec=spec) or "")
-    monkeypatch.setattr(slurm, "submit_job", lambda script: "123")
-    monkeypatch.setattr(sys, "argv", ["river_pollution_brazil", "data", "preprocess", "--slurm"])
+    monkeypatch.setattr(slurm, "submit_job", lambda script: pytest.fail("a dry run must not submit"))
 
-    assert cli._submit_slurm("land_cover.preprocess.extract", "land_cover_preprocess", product="mining") == 0
-    assert rendered["spec"]["job_name"] == "extract_land_cover_mining"
+    assert "#SBATCH --job-name=extract_land_cover_mining" in _dry_run(capsys, "--product", "mining")
+    assert "#SBATCH --job-name=extract_land_cover\n" in _dry_run(capsys, "--product", "land_cover")
 
-    assert cli._submit_slurm("land_cover.preprocess.extract", "land_cover_preprocess", product="land_cover") == 0
-    assert rendered["spec"]["job_name"] == "extract_land_cover"
+
+def test_slurm_overrides_resources_and_drops_submission_flags(capsys):
+    script = _dry_run(capsys, "--slurm-mem", "8G", "--slurm-time=0-01:00:00", "--product", "mining")
+
+    assert "#SBATCH --mem=8G" in script
+    assert "#SBATCH --time=0-01:00:00" in script
+    assert "#SBATCH --output=log/data/land_cover/slurm-%j.log" in script
+    assert f"#SBATCH --chdir={PROJECT_ROOT}" in script
+    command = script.strip().splitlines()[-1]
+    assert command == (
+        "python -m river_pollution_brazil data preprocess --source land_cover --phase extract "
+        "--skip-dependency-check --product mining"
+    )
 
 
 def test_extract_flag_reads_both_spellings():

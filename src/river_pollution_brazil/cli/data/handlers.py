@@ -5,8 +5,9 @@ from __future__ import annotations
 import argparse
 import importlib
 import logging
-import sys
+from pathlib import Path
 
+from river_pollution_brazil.cli.common import SLURM_OVERRIDES
 from river_pollution_brazil.config import settings
 from river_pollution_brazil.data.sources.registry import SOURCE_REGISTRY
 
@@ -71,29 +72,51 @@ def _extract_flag(remainder: list[str], flag: str) -> str | None:
     return None
 
 
-def _submit_slurm(job_key: str, log_dir_name: str, product: str | None = None) -> int:
-    """Submit the current invocation under `job_key`'s resource spec.
+def _job_command(argv: list[str]) -> list[str]:
+    """`argv` without the flags that only shape the submission (`--slurm`,
+    `--dry-run`, `--slurm-<name> value` or `--slurm-<name>=value`)."""
+    value_flags = {f"--slurm-{name}" for name in SLURM_OVERRIDES}
+    command, skip = [], False
+    for token in argv:
+        if skip:
+            skip = False
+        elif token in ("--slurm", "--dry-run"):
+            continue
+        elif token in value_flags:
+            skip = True
+        elif token.split("=", 1)[0] not in value_flags:
+            command.append(token)
+    return command
+
+
+def _submit_slurm(args: argparse.Namespace, job_key: str, log_dir: str, product: str | None = None) -> int:
+    """Submit this invocation under `job_key`'s resource spec (or print it, with --dry-run).
 
     With a `--product` (e.g. land_cover's `mining`), the spec
     `<job_key>.<product>` is used when it exists, else `job_key`.
     """
     from river_pollution_brazil.data.shared.slurm import SlurmJobSpecError, load_job_spec, render_sbatch_script, submit_job
 
-    command_argv = [arg for arg in sys.argv[1:] if arg != "--slurm"]
+    overrides = {name: getattr(args, f"slurm_{name}") for name in SLURM_OVERRIDES}
     spec = None
     if product is not None:
         try:
-            spec = load_job_spec(f"{job_key}.{product}")
+            spec = load_job_spec(f"{job_key}.{product}", overrides=overrides)
             job_key = f"{job_key}.{product}"
         except SlurmJobSpecError:
             spec = None
     try:
-        spec = spec or load_job_spec(job_key)
+        spec = spec or load_job_spec(job_key, overrides=overrides)
     except SlurmJobSpecError as exc:
         logger.error("%s", exc)
         return 1
 
-    script = render_sbatch_script(spec, command_argv, log_dir=f"log/{log_dir_name}")
+    script = render_sbatch_script(spec, _job_command(args.argv), log_dir=log_dir)
+    if args.dry_run:
+        print(script)
+        return 0
+    # Slurm does not create the --output directory; a missing one loses the log.
+    (Path(spec["project_dir"]) / log_dir).mkdir(parents=True, exist_ok=True)
     job_id = submit_job(script)
     logger.info("Submitted Slurm job %s for '%s' (job-name=%s)", job_id, job_key, spec["job_name"])
     print(job_id)
@@ -127,7 +150,9 @@ def _dispatch_source_step(source: str, verb: str, root_dir: str) -> None:
         logger.info("Chain: completed %s %s (%s) successfully", source, verb, action)
 
 
-def _enforce_dependencies(source: str, verb: str, root_dir: str, *, chain: bool, config_path=None) -> bool:
+def _enforce_dependencies(
+    source: str, verb: str, root_dir: str, *, chain: bool, config_path=None, dry_run: bool = False
+) -> bool:
     """Check `(source, verb)`'s prerequisites. Returns True if the caller
     should stop (hard-blocked). When `chain` is True, runs every unmet
     prerequisite step first (locally, regardless of --slurm) instead of
@@ -150,6 +175,9 @@ def _enforce_dependencies(source: str, verb: str, root_dir: str, *, chain: bool,
 
     chain_steps = build_chain(source, verb, root_dir=root_dir, config_path=config_path)
     for chain_source, chain_verb in chain_steps[:-1]:
+        if dry_run:
+            logger.info("Chain (dry run): would run %s %s first", chain_source, chain_verb)
+            continue
         logger.info("Chain: running %s %s (prerequisite of %s %s)", chain_source, chain_verb, source, verb)
         _dispatch_source_step(chain_source, chain_verb, root_dir)
     return False
@@ -177,7 +205,9 @@ def run_source_verb(args: argparse.Namespace) -> int:
 
     if not args.skip_dependency_check:
         try:
-            if _enforce_dependencies(source, verb, root_dir, chain=args.chain, config_path=args.config):
+            if _enforce_dependencies(
+                source, verb, root_dir, chain=args.chain, config_path=args.config, dry_run=args.slurm and args.dry_run
+            ):
                 return 1
         except ValueError as exc:
             logger.error("%s", exc)
@@ -185,8 +215,9 @@ def run_source_verb(args: argparse.Namespace) -> int:
 
     if args.slurm:
         return _submit_slurm(
+            args,
             _slurm_job_key(source, verb, phase),
-            log_dir_name=f"{source}_{verb}",
+            log_dir=f"log/data/{source}",
             product=_extract_flag(args.remainder, "--product"),
         )
 
@@ -202,14 +233,17 @@ def run_assemble(args: argparse.Namespace) -> int:
     root_dir = str(settings.load(args.config, root_dir=args.root_dir).root_dir)
     if not args.skip_dependency_check:
         try:
-            if _enforce_dependencies(ASSEMBLY_NODE, "assemble", root_dir, chain=args.chain, config_path=args.config):
+            if _enforce_dependencies(
+                ASSEMBLY_NODE, "assemble", root_dir, chain=args.chain, config_path=args.config,
+                dry_run=args.slurm and args.dry_run,
+            ):
                 return 1
         except ValueError as exc:
             logger.error("%s", exc)
             return 1
 
     if args.slurm:
-        return _submit_slurm(_slurm_job_key(None, "assemble", None), log_dir_name="assemble")
+        return _submit_slurm(args, _slurm_job_key(None, "assemble", None), log_dir="log/data/assembly")
 
     run_assembly(args)
     logger.info("Completed assemble successfully")

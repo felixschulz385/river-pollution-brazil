@@ -5,12 +5,16 @@
 # `defaults`. To add Slurm support for a source/verb combo that isn't listed
 # here yet, add a new key -- `--slurm` will otherwise fail with a clear error
 # pointing back at this file.
+#
+# Jobs run in the project root (`project_dir`, set it only to run elsewhere).
+# Per-machine values go in slurm_jobs.local.yaml next to this file (git-ignored,
+# applied on top); `--slurm-time`, `--slurm-mem`, `--slurm-cpus`, `--slurm-qos`
+# and `--slurm-partition` override a field for one run.
 
 defaults:
   partition: scicore
   conda_hook: /scicore/home/meiera/schulz0022/miniforge-pypy3/bin/conda
   conda_env: "311"
-  project_dir: /scicore/home/meiera/schulz0022/projects/river-pollution-brazil
 
 jobs:
   climate.preprocess.extract:

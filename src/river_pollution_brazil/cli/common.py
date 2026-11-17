@@ -36,5 +36,13 @@ def add_source_arg(parser: argparse.ArgumentParser, choices: list[str]) -> None:
     parser.add_argument("--source", required=True, choices=choices, help="a registered data source")
 
 
+# Flags that only shape a submission; they are dropped from the command the job runs.
+SLURM_OVERRIDES = ("time", "mem", "cpus", "qos", "partition")
+
+
 def add_slurm_arg(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--slurm", action="store_true", help="Submit as a Slurm job instead of running locally.")
+    group = parser.add_argument_group("Slurm (resources from orchestration/configs/slurm_jobs.yaml)")
+    group.add_argument("--slurm", action="store_true", help="Submit as a Slurm job instead of running locally.")
+    group.add_argument("--dry-run", action="store_true", help="With --slurm: print the job script instead of submitting it.")
+    for name in SLURM_OVERRIDES:
+        group.add_argument(f"--slurm-{name}", default=None, help=f"With --slurm: override the job's {name} for this run.")

@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
         args.remainder = extra
     elif extra:
         parser.error(f"unrecognized arguments: {' '.join(extra)}")
+    args.argv = argv
     setup_logging(args.log_level, args.debug)
 
     try:
