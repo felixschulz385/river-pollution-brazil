@@ -130,7 +130,7 @@ def _self_fetch_problem(source: str, root_dir: str, verification) -> str | None:
         return None
     if _has_automated_fetch(source):
         return f"'{source}' has no raw data fetched yet (run: river_pollution_brazil data fetch --source {source})"
-    return f"'{source}' has no raw data present locally -- it must be placed manually (see readme.md)."
+    return f"'{source}' has no raw data present locally -- it must be placed manually (see docs/data/{source}/README.md)."
 
 
 def unmet_prerequisites(source: str, verb: str, root_dir: str = ".", config_path=None) -> list[str]:
@@ -155,7 +155,7 @@ def unmet_prerequisites(source: str, verb: str, root_dir: str = ".", config_path
         if _has_automated_fetch(name):
             problems.append(f"'{name}' has not been fetched yet (run: river_pollution_brazil data fetch --source {name})")
         else:
-            problems.append(f"'{name}' has no raw data present locally -- it must be placed manually (see readme.md).")
+            problems.append(f"'{name}' has no raw data present locally -- it must be placed manually (see docs/data/{name}/README.md).")
     for name in prereqs.requires_preprocessed:
         if not reports[name].preprocess_complete:
             problems.append(
@@ -202,7 +202,7 @@ def build_chain(source: str, verb: str, root_dir: str = ".", config_path=None) -
             if not _has_automated_fetch(name):
                 raise ValueError(
                     f"'{name}' has no automated fetch step and its raw data is not present "
-                    "locally -- it must be placed manually (see readme.md)."
+                    f"locally -- it must be placed manually (see docs/data/{name}/README.md)."
                 )
             resolve(name, "fetch", next_path)
         for name in prereqs.requires_preprocessed:

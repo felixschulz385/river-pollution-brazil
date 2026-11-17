@@ -68,6 +68,12 @@ river_pollution_brazil data assemble   --dataset <id>     # join preprocessed so
 - The panels are rebuilt with `data assemble --dataset adm2_panel` and `--dataset sensor_panel`,
   and checked with `data verify --source assembly`.
 
+**Scrapers and credentials.** The fetches that scrape web forms (DATASUS TabNet, the
+water-quality portal) need Chrome; `webdriver-manager` fetches the matching chromedriver on first
+use, and a minimal Selenium image is in `orchestration/docker/Dockerfile`. The population fetch
+reads from Google BigQuery and needs Google Cloud credentials; the climate fetch needs a CDS key
+([`data/climate/`](../data/climate/README.md)).
+
 **Running on scicore.**
 
 - Compute nodes have no internet access. Every `data fetch` and every scraper runs on a node
@@ -87,6 +93,8 @@ and a design belongs to the line of its outcome: the health effects of gold mini
 outputs are rebuilt only through `data preprocess` and `data assemble`. Each source's page in
 [`data/`](../data/README.md) says whether its raw data are fetched, read from BigQuery or placed
 by hand.
+
+![Project workflow](../../output/figures/data_workflow.png)
 
 ## Reasoning
 
