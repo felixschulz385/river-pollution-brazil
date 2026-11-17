@@ -1,4 +1,32 @@
-# Climate data pipeline
+---
+type: source
+state: current
+updated: 2026-11-17
+summary: "ERA5-Land temperature, precipitation, soil moisture, runoff and evaporation, extracted per river trench and aggregated upstream of stations and municipalities"
+---
+
+# Climate (ERA5-Land)
+
+**Source key:** `climate`. **Module:** `src/river_pollution_brazil/data/sources/climate/`.
+**Steps:** fetch, preprocess (extract, aggregate). **Requires:** [`river_network.preprocess`](../river_network/README.md), [`sensor_data.preprocess`](../sensor_data/README.md).
+
+## What it is and how to run it
+
+ERA5-Land variables (temperature, precipitation, soil moisture, runoff, evaporation),
+fetched into a local Zarr store, extracted per river trench and aggregated upstream of
+each station and municipality. The fetch variants and their caveats are below.
+
+```bash
+river_pollution_brazil data fetch      --source climate --subtype <subtype>
+river_pollution_brazil data preprocess --source climate --phase extract --slurm
+river_pollution_brazil data preprocess --source climate --phase aggregate --slurm
+```
+
+Outputs: `data/climate/processed/extract/climate_era5_land.parquet`,
+`data/climate/processed/aggregate/climate_sensor_upstream.parquet` and
+`climate_adm2_upstream_yearly.parquet`.
+
+## Fetch variants
 
 Fetches and preprocesses climate variables for the project's Colombia/Brazil
 area of interest (`ERA5_AREA = [5.27, -73.99, -33.75, -34.78]`, i.e. N/W/S/E)
@@ -21,7 +49,7 @@ river_pollution_brazil data preprocess --source climate [--root-dir .]
 `--root-dir` defaults to the `root_dir` of the unified config (the project root, the
 folder containing `data/`).
 
-## Prerequisites
+### Prerequisites
 
 - **CDS account + API key** at `orchestration/secrets/.cdsapi` under the root (git-ignored),
   or at `~/.cdsapirc`:
@@ -33,13 +61,11 @@ folder containing `data/`).
   Zarr Bearer-token access below - no separate credential needed.
 - **Python environment** with, at minimum: `numpy`, `pandas`, `xarray`, `dask`,
   `zarr`, `cdsapi`, `ecmwf-datastores-client`, `earthkit-data`, `eccodes`,
-  `cfgrib`, `odc-geo`, plus `aiohttp`/`requests` (listed in
-  [`requirements.txt`](../../../requirements.txt), required by `xarray.open_zarr`
-  for the ARCO `https://` store). On this machine, the validated environment is the
-  `311` conda env (`C:\Users\schulz0022\conda-envs\311`); otherwise point
-  any Python 3.11 env with the packages above at the same secrets file.
+  `cfgrib`, `odc-geo` and `requests`, all in `environment.yml`. The ARCO `https://`
+  store is read through `aiohttp` (required by `xarray.open_zarr` for an `https://`
+  store), which `environment.yml` does not include: install it for that subtype.
 
-## Data sources
+### Data sources
 
 | Subtype | CDS dataset | Variables | Mechanism |
 |---|---|---|---|
@@ -51,7 +77,7 @@ folder containing `data/`).
 variables **not** offered by CDS's ARCO product, so they're the only ones
 still going through the GRIB path.
 
-## Running each subtype
+### Running each subtype
 
 ### ARCO (`era5_land_arco`) - recommended for 2t/2d/swvl1/swvl2/tp
 
@@ -123,7 +149,7 @@ been done for a few months, this subtype is expected to be retired. Note that
 `preprocess` is the same command as for `era5_land_hourly` above - it always
 processes whatever GRIB input is ready across both subtypes in one pass.
 
-## Known caveat: historical data needs reprocessing after the reshape-bug fix
+### Known caveat: historical data needs reprocessing after the reshape-bug fix
 
 `era5_land.zarr_nobackup` currently contains data written by an older version of the
 GRIB reader that had a field-ordering bug (cross-contaminated variables -
@@ -148,3 +174,37 @@ differs by variable:
 `era5_land_daily`'s 480 manifests were **not** reset - that subtype only ever
 fed `2t`/`2d`/`swvl1`/`swvl2`, already superseded by `era5_land_arco` above,
 so there's nothing to gain from re-running it.
+## Outputs and columns
+
+### `data/climate/processed/extract/climate_era5_land.parquet`
+
+One row per (`trench_id`, `date`) produced from the processed ERA5-Land store.
+
+Semantics:
+
+- The Zarr store (`data/climate/raw/era5_land.zarr_nobackup`) remains the
+  internal daily raster intermediate.
+- This parquet is the analysis-facing preprocess output.
+- Values are polygon means over drainage areas for each trench and day.
+
+### `data/climate/processed/aggregate/climate_sensor_upstream.parquet`
+
+One row per station-day sensor observation, indexed by (`station_code`, `datetime`).
+
+Semantics:
+
+- Same-day duplicate water-quality rows are collapsed before assembly.
+- Includes a single matched `trench_id` per station plus upstream distance-bucket
+  climate features.
+- Daily and trailing 7/30/90/180/365 day means are computed from the trench/day
+  climate table.
+
+### `data/climate/processed/aggregate/climate_adm2_upstream_yearly.parquet`
+
+One row per (`adm2_id`, `year`) produced by upstream aggregation.
+
+Semantics:
+
+- Daily trench climate is first rolled up to trench/year using variable-specific
+  annual summaries.
+- Upstream aggregation then uses the saved river-network trench matrices.

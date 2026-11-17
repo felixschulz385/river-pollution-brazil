@@ -85,7 +85,7 @@ each source is reached.
       panel), `malaria_adm2_monthly.parquet` (by notification month) and
       `malaria_garimpo_flows.parquet` (Brazilian residents only). Outputs stop at the
       last complete month, the yearly tables at the last complete year.
-    - Formats are in `src/river_pollution_brazil/data/output_file_formats.md`.
+    - Formats are in the source pages in [`docs/data/`](../../../data/README.md).
 - **SGB gold geology** (fetched 2026-10-27), in `data/geology/raw/sgb_gold.gpkg`.
   - *Source:* the SGB geoportal's ArcGIS REST services:
     - all 36,484 Geobank mineral occurrences (4,478 gold);

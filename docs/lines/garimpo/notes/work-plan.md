@@ -28,7 +28,7 @@ next one.
   - malaria cases by notification month, through the last complete month
     (`malaria_adm2_monthly`).
 - *Record-level tables:* the IBAMA records and the SIVEP flow table.
-- *Formats:* `src/river_pollution_brazil/data/output_file_formats.md`.
+- *Formats:* the source pages in [`docs/data/`](../../../data/README.md).
 
 **Next, toward initial evidence for every lead.**
 
