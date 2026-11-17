@@ -1,10 +1,6 @@
 # Slurm scripts
 
-The per-source data-pipeline jobs that used to live here as hand-written
-`.sh` files (`extract_climate.sh`, `assemble_climate.sh`,
-`extract_land_cover.sh`, `assemble_land_cover_adm2.sh`,
-`assemble_land_cover_sensor.sh`, `assemble_sensor_data.sh`,
-`generate_river_network.sh`) are now submitted directly by the CLI:
+Pipeline steps are submitted by the CLI, not by scripts here:
 
 ```bash
 river_pollution_brazil data fetch      --source <source> --slurm [source flags...]
@@ -16,10 +12,6 @@ river_pollution_brazil data assemble   --dataset <id> --slurm
 command minus `--slurm`. Resource specs (partition/time/mem/cpus/conda env)
 live in `orchestration/configs/slurm_jobs.yaml`, keyed by `<source>.<verb>[.<phase>]`.
 
-The remaining scripts in this directory are unrelated to `river_pollution_brazil data`:
+The one script in this directory is for work outside the CLI:
 `execute_notebook.sh` executes analysis notebooks in place
-(`sbatch orchestration/scripts/execute_notebook.sh <notebook.ipynb> [...]`);
-`vscode-server.sh` starts a dev server. `compute_extraction_matrices.sh`,
-`compute_reachability_graph.sh`, `extract_drainage_polygons.sh`, and
-`fix_drainage_polygons.sh` are orphaned/non-functional legacy scripts, kept
-pending a decision on whether to retire them.
+(`sbatch orchestration/scripts/execute_notebook.sh <notebook.ipynb> [...]`).

@@ -30,7 +30,7 @@ from river_pollution_brazil.data.sources.climate.fetch.verify import ERA5L_VALUE
 
 
 def _write_cdsapi(root: Path, contents: str) -> None:
-    credentials_path = root / "setup" / "secrets" / ".cdsapi"
+    credentials_path = root / "orchestration" / "secrets" / ".cdsapi"
     credentials_path.parent.mkdir(parents=True, exist_ok=True)
     credentials_path.write_text(contents, encoding="utf-8")
 

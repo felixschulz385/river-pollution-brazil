@@ -18,12 +18,13 @@ river_pollution_brazil data fetch --source climate --subtype <subtype> [--root-d
 river_pollution_brazil data preprocess --source climate [--root-dir .]
 ```
 
-`--root-dir` defaults to the current working directory and should point at the
-repo root (the folder containing `data/`, `setup/`, `code/`).
+`--root-dir` defaults to the `root_dir` of the unified config (the project root, the
+folder containing `data/`).
 
 ## Prerequisites
 
-- **CDS account + API key** at `setup/secrets/.cdsapi`:
+- **CDS account + API key** at `orchestration/secrets/.cdsapi` under the root (git-ignored),
+  or at `~/.cdsapirc`:
   ```
   url: https://cds.climate.copernicus.eu/api
   key: <your-personal-access-token>

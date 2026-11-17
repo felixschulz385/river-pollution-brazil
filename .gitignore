@@ -51,7 +51,6 @@ log/
 output/analysis/
 data/*/**
 api_creds
-setup/miniforge3/*
 **/scratch
 scratch_nobackup/
 src/river_pollution_brazil/data/output/manual_*/

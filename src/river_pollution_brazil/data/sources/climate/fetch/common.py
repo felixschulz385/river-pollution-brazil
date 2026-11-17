@@ -258,7 +258,7 @@ def load_cds_credentials(root_dir="."):
     # Project-local path takes priority; fall back to the standard cdsapi
     # config location (`~/.cdsapirc`, same "key: value" format) so credentials
     # set up the conventional way don't need duplicating into the repo.
-    credentials_path = Path(root_dir) / "setup" / "secrets" / ".cdsapi"
+    credentials_path = Path(root_dir) / "orchestration" / "secrets" / ".cdsapi"
     if not credentials_path.exists():
         home_credentials_path = Path.home() / ".cdsapirc"
         if home_credentials_path.exists():

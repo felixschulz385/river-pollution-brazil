@@ -13,7 +13,6 @@ defaults:
   project_dir: /scicore/home/meiera/schulz0022/projects/river-pollution-brazil
 
 jobs:
-  # Formerly setup/slurm_scripts/extract_climate.sh
   climate.preprocess.extract:
     job_name: extract_climate
     time: "0-12:00:00"
@@ -26,7 +25,7 @@ jobs:
       MKL_NUM_THREADS: 1
       NUMEXPR_NUM_THREADS: 1
 
-  # Formerly setup/slurm_scripts/assemble_climate.sh. Default --variant is
+  # Default --variant is
   # "all", running sensor and ADM2 upstream panels sequentially in one job;
   # pass --variant explicitly to submit just one. Time budget covers both.
   climate.preprocess.aggregate:
@@ -36,7 +35,6 @@ jobs:
     cpus_per_task: 4
     mem: 128G
 
-  # Formerly setup/slurm_scripts/extract_land_cover.sh
   land_cover.preprocess.extract:
     job_name: extract_land_cover
     time: "0-12:00:00"
@@ -44,8 +42,7 @@ jobs:
     cpus_per_task: 4
     mem: 128G
 
-  # Formerly setup/slurm_scripts/assemble_land_cover_adm2.sh and
-  # assemble_land_cover_sensor.sh. Default --variant is "all", running the
+  # Default --variant is "all", running the
   # sensor and ADM2 upstream panels sequentially in one job; pass --variant
   # explicitly to submit just one. Time budget covers both.
   land_cover.preprocess.aggregate:
@@ -72,7 +69,7 @@ jobs:
     cpus_per_task: 4
     mem: 64G
 
-  # Formerly setup/slurm_scripts/assemble_sensor_data.sh. sensor_data has a
+  # sensor_data has a
   # single preprocess step (cleaning + the GADM/river_network trench-join and
   # streamflow matching); the resource profile below covers the latter, the
   # heavy part.
@@ -193,7 +190,6 @@ jobs:
     cpus_per_task: 8
     mem: 64G
 
-  # Formerly setup/slurm_scripts/generate_river_network.sh
   river_network.preprocess:
     job_name: preprocess_river_network
     time: "0-00:30:00"
