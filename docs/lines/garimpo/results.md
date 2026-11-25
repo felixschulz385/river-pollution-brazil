@@ -73,6 +73,7 @@ from it is in [`outline.md`](outline.md), updated in the same commit as this pag
   - Against other malaria, a year of raiding changes garimpo by −0.04 (p 0.71) at the
     site, and nothing in bordering municipalities or the other municipalities within
     150 km. From 2023, the sustained campaigns: +0.02 (p 0.62).
+- **Clouds do not identify an enforcement effect** ([E18](#e18-the-cloud-cover-instrument-for-enforcement)): DETER cloud share does not predict IBAMA fines in 2006–2016 (F 0.002); it lowers malaria, other malaria more than garimpo.
 - **Residents do not respond to the shocks the model gives them** ([E15](#e15-who-responds-to-what-local-and-incoming-workers)).
   - This year's drought raises local and incoming garimpo cases alike (+0.03 per SD),
     as it raises other malaria: transmission.
@@ -951,6 +952,37 @@ tables in `output/analysis/garimpo/raid_intensity/`.*
     2019, not the raids themselves. Crews may move farther than 150 km or across
     borders, return after raids, or keep infections up while operations stop.
 
+### E18. The cloud-cover instrument for enforcement
+
+*Code: `src/river_pollution_brazil/analysis/garimpo/cloud_instrument.py`, `notebooks/garimpo/10_cloud_instrument.ipynb`;
+tables in `output/analysis/garimpo/cloud_instrument/`; rules in [`prespec-cloud-cover-instrument.md`](prespec-cloud-cover-instrument.md), fixed before the outcomes were loaded.*
+
+- **Question.** Does the cloud-driven part of IBAMA enforcement move next year's garimpo
+  malaria, against other malaria as the check for rain (Assunção, Gandour & Rocha 2023)?
+- **Design.** Legal Amazon, 772 municipalities, 2006–2016 (8,492 rows, 143 Otto-3 basins).
+  DETER's PRODES-year cloud share instruments log(1 + all IBAMA fines); outcomes dated t+1;
+  municipality and state × year FE; `local_tp` in t and t+1; basin clusters with the
+  wild-cluster bootstrap. Checks: calendar-year share, gold municipalities, municipality
+  and year FE, Priority and monitored municipalities excluded.
+- **First stage.** None: −0.006 (bootstrap p 0.97), F 0.002. The four checks give F of 0.8,
+  0.5, 1.1 and 0.006, and the signs flip between them.
+- **Reduced form.** Garimpo cases −0.151 (p 0.086); other malaria −0.678 (p 0.009). Clouds
+  go with less malaria, other malaria more than garimpo. The checks keep both negative
+  (municipality and year FE: −0.19 and −0.98, p 0.0002 and 0.0001).
+- **Labels.** A1 weak, A2 no reduced-form effect, A3 not specific to garimpo, A4 not
+  identified by clouds, A5 not robust.
+- **Reading.**
+  - Clouds do not move fines here, so the instrument does not identify an enforcement
+    effect and the second stage is not reported. The reduced form on malaria is a
+    rain or transmission channel, not enforcement.
+  - Fines are not scarce (6,100–10,700 a year) and the cloud share varies, so this is not a
+    data gap. The within-municipality correlation of fines and clouds is −0.02. One
+    reading, untested: the authors' first stage is for deforestation fines, which
+    satellite detection drives; all IBAMA fines include many types that clouds do not
+    hide. The fine types and dates were not re-derived.
+  - E12's 2019 collapse stays the only enforcement result for garimpo; this step adds no
+    second one.
+
 ## 3. Limitations
 
 - **Unverified sources.** Several sources behind the original brainstorm are from
@@ -976,7 +1008,7 @@ The charter's next step and the [work plan](notes/work-plan.md).
 
 ## 5. Reproduction
 
-- Notebooks, in order: `notebooks/garimpo/01_measurement.ipynb` to `09_raid_intensity.ipynb`,
+- Notebooks, in order: `notebooks/garimpo/01_measurement.ipynb` to `10_cloud_instrument.ipynb`,
   and `notebooks/health/03_garimpo_gold.ipynb` and `04_moreno_louzada.ipynb` for E2, E4 and E9,
   executed with `sbatch orchestration/scripts/execute_notebook.sh <notebook>`.
 - Code: each entry above names its module under `src/river_pollution_brazil/analysis/`.

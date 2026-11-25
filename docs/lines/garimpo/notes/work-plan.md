@@ -1,7 +1,7 @@
 ---
 type: note
 state: current
-updated: 2026-11-16
+updated: 2026-11-25
 line: garimpo
 summary: "What is in place for the garimpo line, and the next steps toward evidence for every lead"
 ---
@@ -46,9 +46,10 @@ next one.
 4. **Lead 3, continued.**
    - Substitute sites beyond 150 km (river distance, residence flows), the large
      operations (Yanomami 2023, the Madeira dredges) as events, and the crew logit.
-   - The cloud-cover instrument for fines in 2006–2016, from `cloud_cover`: clouds
-     predict all IBAMA fines, with next year's garimpo against other malaria as the
-     outcome. After 2016: DETER's cloud masks from INPE on request, or monthly MODIS
+   - The cloud-cover instrument has run ([E18](../results.md#e18-the-cloud-cover-instrument-for-enforcement)):
+     no first stage for all IBAMA fines. Open: the same design on deforestation-type
+     fines only (the authors' first stage), which needs the fine types in the record
+     tables; after 2016, DETER's cloud masks from INPE on request, or monthly MODIS
      cloud cover by municipality from Earth Engine.
    - DETER-B mining alerts as a monthly garimpo outcome for
      [E14](../results.md#e14-raids-and-displacement) and [E17](../results.md#e17-raid-intensity).

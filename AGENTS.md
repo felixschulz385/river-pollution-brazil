@@ -19,7 +19,7 @@ index`; edit a charter, not this table. Each line's next step is in its charter.
 <!-- docs:end -->
 
 - **Start of a session:** read the charter of the line you work on, then its record
-  (`docs/lines/<slug>/results.md`). The garimpo record holds Evidence E1–E17 and is the
+  (`docs/lines/<slug>/results.md`). The garimpo record holds Evidence E1–E18 and is the
   reference for what has been run and found.
 - **New work** starts as a new line: `python scripts/docs.py new line <slug>`, a branch
   `line/<slug>` from `master`, and a pre-spec (`new prespec <slug> <name>`) before anything

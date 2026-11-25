@@ -35,7 +35,7 @@ descriptive ([`results.md`](results.md)).
 | Lead 1: gold price | done | Garimpo does not follow the price within municipalities | E10 |
 | Lead 1: laundering rules | done | Permits move by year, but not when the 2013 rule starts; garimpo follows neither date | E11 |
 | Lead 3: enforcement collapse | done | Where IBAMA had been present, fines fell after 2019 and garimpo cases rose, mostly incoming crews; not the Priority List, and it holds through 2025 | E12 |
-| Lead 3: raids and displacement | first pass | Neither a single raid nor sustained raiding measurably lowers garimpo malaria at the site, next door or within 150 km; neighbours with garimpo are not deterred | E14, E17 |
+| Lead 3: raids and displacement | first pass | Neither a single raid nor sustained raiding measurably lowers garimpo malaria at the site, next door or within 150 km; neighbours with garimpo are not deterred | E14, E17, E18 |
 | Lead 2: crews and residents | first pass | Drought and upstream garimpo do not move local workers more than incoming ones; incoming workers gain on local ones in deposit municipalities as the price rises, which cannot be told from a trend | E5, E12, E15 |
 | Lead 4: demarcation | first pass | Declaration and homologation do not move garimpo inside lands; garimpo sits in a few large, long-regularised lands and surges after 2019 | E16 |
 | Pollution and health lines | done | No credible downstream health effect of mining; metal violations rise with upstream pasture and mining; mercury is not measured in the Amazon | E1, E2, E4, E9 |
@@ -62,11 +62,11 @@ descriptive ([`results.md`](results.md)).
 | [prespec-two-group-model](prespec-two-group-model.md) | prespec | recorded (written after results) | 2026-11-16 | Lead 2: a two-group model of garimpo supply. First pass: residents do not respond to the shocks the model gives them |
 | [prespec-enforcement-displacement](prespec-enforcement-displacement.md) | prespec | recorded (written after results) | 2026-11-16 | Lead 3: enforcement displacement. Garimpo rose where IBAMA's deterrence collapsed after 2019; neither single raids nor sustained raiding lowers it |
 | [prespec-demarcation](prespec-demarcation.md) | prespec | recorded (written after results) | 2026-11-16 | Lead 4: Indigenous-land demarcation. Declaration and homologation do not move garimpo inside lands |
-| [prespec-cloud-cover-instrument](prespec-cloud-cover-instrument.md) | prespec | confirmed | 2026-11-25 | Step 5, lead 3: DETER cloud cover instruments IBAMA fines in 2006-2016, with next year's garimpo malaria against other malaria as the outcome |
+| [prespec-cloud-cover-instrument](prespec-cloud-cover-instrument.md) | prespec | recorded | 2026-11-25 | Step 5, lead 3: DETER cloud cover instruments IBAMA fines in 2006-2016, with next year's garimpo malaria against other malaria as the outcome |
 | [literature](literature.md) | literature | current | 2026-11-16 | The two papers that sit directly on the question (Pereira & Pucci; Moreno-Louzada), what is taken from each, and the wider close work |
 | [data-inventory](notes/data-inventory.md) | note | current | 2026-11-16 | Every dataset the garimpo line uses or plans, its source, use and status, and how each is accessed |
 | [screening](notes/literature-search/screening.md) | note | record | 2026-11-02 | Systematic literature search on gold mining, enforcement and downstream health in Brazil: novelty claims checked, close papers, follow-ups; ranking in ranked.md |
-| [work-plan](notes/work-plan.md) | note | current | 2026-11-16 | What is in place for the garimpo line, and the next steps toward evidence for every lead |
+| [work-plan](notes/work-plan.md) | note | current | 2026-11-25 | What is in place for the garimpo line, and the next steps toward evidence for every lead |
 <!-- docs:end -->
 
 ## Related
