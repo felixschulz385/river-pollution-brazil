@@ -1,14 +1,14 @@
 ---
 type: results
 state: current
-updated: 2026-11-16
+updated: 2026-11-25
 line: garimpo
 summary: "Garimpo is measured only by SIVEP after 2019; it follows neither the gold price nor the laundering rules; the 2019 enforcement collapse raised it where IBAMA had been present; raids and demarcation stages show no effect"
 ---
 
 # Garimpo: Results
 
-**This page is the record.** It collects the evidence behind each lead, E1–E17, with the
+**This page is the record.** It collects the evidence behind each lead, E1–E19, with the
 location of its code, and adds no estimate of its own. The leads' pre-specs were written while
 this evidence came in, so every result here is descriptive, not confirmatory. The story told
 from it is in [`outline.md`](outline.md), updated in the same commit as this page.
@@ -74,6 +74,7 @@ from it is in [`outline.md`](outline.md), updated in the same commit as this pag
     site, and nothing in bordering municipalities or the other municipalities within
     150 km. From 2023, the sustained campaigns: +0.02 (p 0.62).
 - **Clouds do not identify an enforcement effect** ([E18](#e18-the-cloud-cover-instrument-for-enforcement)): DETER cloud share does not predict IBAMA fines in 2006–2016 (F 0.002); it lowers malaria, other malaria more than garimpo.
+- **Enforcement presence does not move garimpo inside Indigenous lands in 2019** ([E19](#e19-enforcement-presence-and-garimpo-inside-indigenous-lands)): fines fell more in lands where IBAMA had been present, but garimpo hectares inside lands show no response to presence (+0.0003 per SD, SE 0.004), with little room to detect one.
 - **Residents do not respond to the shocks the model gives them** ([E15](#e15-who-responds-to-what-local-and-incoming-workers)).
   - This year's drought raises local and incoming garimpo cases alike (+0.03 per SD),
     as it raises other malaria: transmission.
@@ -982,6 +983,45 @@ tables in `output/analysis/garimpo/cloud_instrument/`; rules in [`prespec-cloud-
     hide. The fine types and dates were not re-derived.
   - E12's 2019 collapse stays the only enforcement result for garimpo; this step adds no
     second one.
+
+### E19. Enforcement presence and garimpo inside Indigenous lands
+
+*Code: `src/river_pollution_brazil/analysis/garimpo/land_enforcement.py`, `notebooks/garimpo/11_land_enforcement.ipynb`;
+tables in `output/analysis/garimpo/land_enforcement/`; rules in [`prespec-land-enforcement.md`](prespec-land-enforcement.md), fixed before presence was joined to any land-level outcome.*
+
+- **Question.** Does E12's result hold inside Indigenous lands: more garimpo in 2019 where
+  IBAMA had been present before the collapse?
+- **Design.** 407 Legal Amazon Indigenous lands, 2015–2019 (74 Otto-3 basins of the centroid
+  municipalities, 9 states). A land's presence is its municipalities' E12 presence weighted
+  by area share, standardised over lands. Presence × 2019 against 2018 with land and year FE
+  and gold-inside × gold price; outcome log(1 + garimpo hectares) from C11. Inference: basin
+  clusters, wild-cluster bootstrap, and presence permuted across lands within state.
+- **First stage.** Land-weighted log(1 + fines) falls −0.184 per SD of presence in 2019
+  (basin p 0.009, bootstrap p 0.033, randomization p 0.001). The pre-trend is not rejected
+  (joint p 0.128). Across presence quintiles the fall is −0.17, −0.62, −0.38 and −0.64.
+- **Garimpo inside lands.** +0.0003 per SD (SE 0.004; bootstrap p 0.93, randomization p
+  0.97). The pre-period is flat (joint p 0.227). The share of land (pp) gives −0.00005; any
+  garimpo gives 0 with SE 0, so no land changes status in 2015–19 (inferred from the zero).
+  - *Checks:* centroid presence −0.0009; non-mining presence +0.0003; state × year FE
+    −0.004 (p 0.74); without Kayapó, Munduruku and Yanomami +0.0001 (p 0.97).
+  - *Gold lands only* (25 lands, 19 basins): +0.037 (SE 0.043, bootstrap p 0.48), and the first
+    stage disappears there (−0.022, p 0.85).
+  - *Dose:* −0.012, −0.016, −0.006 and −0.009 across quintiles (SE about 0.015).
+  - *Extension to 2024* (descriptive, not claimed because of the 2020 step): +0.010 (2020),
+    +0.016, +0.012, +0.009 and +0.005 (2024), SE 0.007–0.013.
+- **Labels.** A1 holds (fines fell more where IBAMA was present); A2 no pre-trend; A3
+  not detectable at the land level; A4 not robust (the signs of near-zero estimates
+  disagree, and A3 is not claimed); A5 no claim after 2019.
+- **Reading.**
+  - The enforcement collapse is visible in fines at the land level but not in garimpo inside
+    lands. The estimate is tightly zero in average log hectares across all lands, but most lands
+    have no garimpo, so this rules out little for the few that matter.
+  - The test has one post year: C11 garimpo inside the large lands was already growing along a
+    smooth trend, so a 2019 response is small against it. The post-2019 rise in the extension
+    carries C11's 2020 step, which scales with garimpo area.
+  - The municipal fines are a weak proxy for presence in a land: among gold lands the first stage
+    is nil. Garimpo after 2019 inside lands needs SIVEP or DETER-B at the land level to be tested
+    with more post-2019 years.
 
 ## 3. Limitations
 

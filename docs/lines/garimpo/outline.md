@@ -1,7 +1,7 @@
 ---
 type: outline
 state: current
-updated: 2026-11-16
+updated: 2026-11-25
 line: garimpo
 depends_on: [results.md]
 summary: "The paper: which lever against garimpo works once displacement and relapse are counted; its parts, how they fit, and the role of health"
@@ -54,7 +54,9 @@ every lead has initial evidence (see the [charter](README.md)).
    - Residents respond to lost fishing and drought, and relapse.
    - Only contamination produces a downstream asymmetry in the spread of mining.
 3. **Leads 3 and 4 complete each other's geography.** Lead 3 shows crews leaving
-   targeted areas; lead 4 shows where weak protection lets them land.
+   targeted areas; lead 4 shows where weak protection lets them land. So far lead 4 finds
+   garimpo in a few large lands and no response inside them to the 2019 enforcement presence
+   (E19, one post year), so the link is untested.
 4. **One data layer serves all parts.** It links to the project's river-stretch and
    municipality IDs:
    - C11 mining substances;

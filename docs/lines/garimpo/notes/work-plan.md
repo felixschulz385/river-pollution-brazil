@@ -36,8 +36,10 @@ next one.
    - Anticipation around PL 191/2020: permit requests over Indigenous lands (ANM
      microdata, SIGMINE polygons), and garimpo inside lands from 2020 with C11's step
      absorbed by year FE.
-   - Garimpo inside lands against enforcement presence and the 2019 collapse (E12 at
-     the land level).
+   - Garimpo inside lands against enforcement presence and the 2019 collapse has run
+     ([E19](../results.md#e19-enforcement-presence-and-garimpo-inside-indigenous-lands)): no
+     response in 2019, with one post year. More post-2019 years need SIVEP or DETER-B mining
+     alerts at the land level.
 2. **Malaria importation.** Novelty check first, then the test with the flow table.
 3. **Lead 2, continued.** Prediction 5 has a first pass ([E15](../results.md#e15-who-responds-to-what-local-and-incoming-workers)).
    - Prediction 2: a downstream aggregation of mining, for the spread test.
