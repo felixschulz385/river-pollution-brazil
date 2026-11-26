@@ -15,7 +15,7 @@ Generated from each line's charter in [`docs/lines/`](docs/lines/):
 <!-- docs:begin lines -->
 | Line of work | State | Branch | Updated | Summary |
 |---|---|---|---|---|
-| [Garimpo](docs/lines/garimpo/) | active | mining-leads | 2026-11-25 | What drives garimpo supply in the Amazon, who responds, and which lever reduces it; every lead has initial evidence and the framing call is open |
+| [Garimpo](docs/lines/garimpo/) | active | line/garimpo | 2026-11-25 | What drives garimpo supply in the Amazon, who responds, and which lever reduces it; every lead has initial evidence and the framing call is open |
 | [Health](docs/lines/health/) | complete | master | 2026-11-17 | No measurable health effect of broad upstream land-cover change; the Amazon infant-mortality rise where mining appears upstream is robust but not about gold, and no gold design shows a credible effect |
 | [Pollution](docs/lines/pollution/) | complete | master | 2026-11-17 | Upstream land cover moves water quality only a little: agriculture raises COD, pasture raises lead and cadmium violations, mining raises lead violations; mercury is not measured in the Amazon |
 <!-- docs:end -->

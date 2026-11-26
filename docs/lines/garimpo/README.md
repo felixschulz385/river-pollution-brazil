@@ -3,7 +3,7 @@ type: charter
 state: active
 updated: 2026-11-25
 line: garimpo
-branch: mining-leads
+branch: line/garimpo
 summary: "What drives garimpo supply in the Amazon, who responds, and which lever reduces it; every lead has initial evidence and the framing call is open"
 ---
 
@@ -49,7 +49,7 @@ descriptive ([`results.md`](results.md)).
   events), and the cloud-cover instrument for fines (DETER's cloud masks are in the pipeline
   for 2005–2016 only).
 
-**Branch.** `mining-leads`, from `master`.
+**Branch.** `line/garimpo`, from `master`.
 
 ## Documents
 
