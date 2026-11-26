@@ -21,8 +21,8 @@ index`; edit a charter, not this table. Each line's next step is in its charter.
 - **Start of a session:** read the charter of the line you work on, then its record
   (`docs/lines/<slug>/results.md`). The garimpo record holds Evidence E1–E19 and is the
   reference for what has been run and found.
-- **New work** starts as a new line: `python scripts/docs.py new line <slug>`, a branch
-  `line/<slug>` from `master`, and a pre-spec (`new prespec <slug> <name>`) before anything
+- **New work** starts as a new line: `python scripts/docs.py new line <slug>`, a worktree
+  on branch `line/<slug>` from `master` (see below), and a pre-spec (`new prespec <slug> <name>`) before anything
   runs.
 - **Datasets:** `docs/data/<source>/README.md`; the panels are `data/assembly/adm2_panel.parquet`
   (municipality × year) and the sensor panel, built from the `datasets` of
@@ -40,8 +40,25 @@ index`; edit a charter, not this table. Each line's next step is in its charter.
   commit.
 - **Commits:** only when asked, in logical units. The message is a summary sentence followed
   directly by "- feat/fix/refactor/docs/test/chore: ..." bullets, in the style of the history.
-- **Branches:** work on the current feature branch (the charter's `branch`); never force-push.
-  On `master`, branch first for anything that is not documentation.
+- **Branches:** never force-push. Branches and worktrees: see the next section.
+
+## Branches and worktrees
+
+- **The main checkout stays on `master` and clean.** Do no work there except documentation.
+- **One worktree per active line of work:** `../river-pollution-brazil-<slug>` on `line/<slug>`
+  (`git worktree add ../river-pollution-brazil-<slug> -b line/<slug> master`); the line's
+  charter names the branch. Claude works there. The sandbox blocks `git worktree add|remove`
+  from an agent; run them yourself, bare.
+- **A second agent (e.g. Gemini) gets its own worktree per line:**
+  `../river-pollution-brazil-<slug>-gemini`, with branches `gemini/<slug>-<task>` cut from
+  `line/<slug>`. An agent never switches branches in a worktree it does not own, and never works
+  in another agent's tree.
+- **Merge** agent branches into `line/<slug>` after review, then `line/<slug>` into `master`.
+  Delete merged branches and remove a line's worktrees when the line is merged.
+- **The cluster has one checkout.** `hpc sync` pushes the whole local tree, so run it only from
+  the worktree whose branch the cluster holds (print it with a small `hpc submit` job running
+  `git branch --show-current`). To send a fix from any other tree use `hpc upload <file>`.
+  Never sync from a tree with uncommitted files of another line.
 
 ## Environment
 
